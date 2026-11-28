@@ -36,7 +36,17 @@ def _method_names() -> dict[str, str]:
 
     tex = (ROOT / "paper" / "macros.tex").read_text()
     pat = r"\\newcommand\{\\(\w+)\}\{\\(?:textsf|ensuremath)\{(?:\\mathsf\{)?([^{}]+)\}"
-    return {m.group(1): m.group(2) for m in re.finditer(pat, tex)}
+    names = {m.group(1): m.group(2) for m in re.finditer(pat, tex)}
+    # aliases such as \newcommand{\BF}{\NonPrivOpt} (the advisors' renaming keeps the old macros)
+    alias = {m.group(1): m.group(2) for m in re.finditer(r"\\newcommand\{\\(\w+)\}\{\\(\w+)\}", tex)}
+    for a in list(alias):
+        t, seen = alias[a], set()
+        while t in alias and t not in seen:
+            seen.add(t)
+            t = alias[t]
+        if t in names:
+            names[a] = names[t]
+    return names
 
 
 NAME = _method_names()

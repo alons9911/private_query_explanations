@@ -69,6 +69,12 @@ English (file captions written in Hebrew showed in Hebrew; screenshot 2026-11-28
   (our 26, ACSIncome 10, Healthcare 4); Healthcare is a regular dataset (own row, bullet, attributes, pairs HC1-HC4,
   running time only because its outputs hold at most 89 tuples). Numbers: `scripts/runtime_numbers.py DIR` reports
   the 40 pairs of the paper; ignore EA*/EC* in the rt/pv results.
+* ADVISORS' VERSION (Overleaf v7 zip, synced 2026-11-28 22:40): Section 6 reframed, details in a new appendix section
+  (app:exp-details), methods renamed in macros.tex: NonPrivOpt (=BF/OPT), NonPrivPEEQ (=Bone/NonPrivate), BatchPEEQ
+  (=sysopt/OptPEEQ), ExhPEEQ (=Btwo/TopTauExhaustive), ExhTopK (=TopKExh), ExhAll (=FullExh); the old macros are aliases,
+  and paper_figures.py resolves them for the legends. docs/overleaf_update.zip now holds only the files that differ from v7.
+  Open AG comments: abstract results sentence, Figure cases (top-2 of A2 and C1), Table 2 column (mean of per-pair
+  ratios), contributions item in the intro.
 * TopTau supplementary run merged (2026-11-28 18:20): results_toptau (tt-1..5, 92 jobs, 46 pairs; the paper uses 40).
   TopTauExhaustive over the limit from k = 6 on every pair; k = 5: median 133 s. In Figure 8 (k column) and one clause of
   the runtime paragraph; details in the LaTeX comment. The runtime grid is drawn from results_fig (results_preview +

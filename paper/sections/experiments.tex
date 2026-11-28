@@ -249,9 +249,13 @@ Privacy adds no measurable running time, since \sys{} and \NonPrivPEEQ{} are wit
 As Section~\ref{subsec:complexity-analysis} predicts, the time of \sys{} is linear in $N$ and $|\views|$ and flat in $k$ and $|\Attrs|$.
 At the defaults, \sys{} takes under half a second on five of the seven datasets and $24$\,s on ACSIncome, which has $1.7$ million tuples.
 \BatchPEEQ{} releases the same explanations about eight times faster, because it computes the statistics of all views on the same attributes in one pass.
-The exhaustive searches do not scale, and \ExhTopK{} and \ExhAll{} exceed the $30$-minute limit from $k=8$ and from $k=3$, respectively.
-\alon{\ExhPEEQ{} (every candidate of the retained views): numbers from the supplementary run, in progress.}
+The exhaustive searches do not scale, and \ExhTopK{}, \ExhPEEQ{} and \ExhAll{} exceed the $30$-minute limit from $k=8$, $k=6$ and $k=3$, respectively.
 % Detailed numbers (preview run), left out of the text for space; the full run updates them.
+% ExhPEEQ (TopTauExhaustive, every candidate of the retained views; supplementary run results_toptau, 10 runs per point, the 40 pairs):
+% k = 4: 0.8-29 s per pair (median 2.8 s); k = 5: 31-181 s (median 133 s); over the limit from k = 6 on every pair. At k = 5 against tau:
+% tau = 5: median 1.2 s, tau = 10: 19 s, tau = 15: 132 s, tau = 30: finishes on 8 of the 40 pairs (median 19 min), over the limit from tau = 60.
+% PEEQ and NonPrivOpt in that run take 1.10x their preview times (10-90%: 0.88-1.45): another machine, comparisons within runs only.
+% ExhAll finishes at k = 3 on Healthcare (869-1153 s) and exceeds the limit from k = 4 there; ExhTopK at k = 7 exceeds it from 11 or 12 attributes.
 % With Healthcare (40 pairs; Erica's copies of Adult and COMPAS are out): OptPEEQ 4.7-11.4x (median 7.8x), OPT/PEEQ 0.28-0.64 (median 0.34), identical releases in 120/120 runs; NonPrivate within 1.7% of PEEQ; median R^2 0.99 in N and |P|.
 % Healthcare: PEEQ 0.05 s at the defaults, 1.06-1.22x from a tenth of the data to all of it; FullExhaustive finishes at k=3 (869-1153 s) and exceeds the limit from k=4; TopKExhaustive from k=8.
 % We time all methods on every pair, one parameter varied at a time (Figure~\ref{fig:scalability}; Figure~\ref{fig:attrs}, top, for $|\Attrs|$).
