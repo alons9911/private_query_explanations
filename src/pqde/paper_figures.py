@@ -218,7 +218,8 @@ SWEEPS = [("k", r"$k$", False), ("data_fraction", r"$N$ (fraction)", False), ("e
 RT_METHODS = tuple(os.environ.get("PQDE_RT_METHODS", "PRIV_EXPL,B1,B2,OPT_PRIV_EXPL").split(","))
 RT_LABEL = {"PRIV_EXPL": NAME["sys"], "B1": NAME["Bone"], "B2": NAME["Btwo"], "B3": NAME["Bthree"],
             "OPT_PRIV_EXPL": NAME["sysopt"], "OPT": NAME["BF"], "SINGLE_STAGE": NAME["SingleStage"],
-            "EXH_ALL": NAME.get("TopKExh", "TopKExhaustive"), "EXH_NAIVE": NAME.get("FullExh", "FullExhaustive")}
+            "EXH_ALL": NAME.get("TopKExh", "TopKExhaustive"), "EXH_NAIVE": NAME.get("FullExh", "FullExhaustive"),
+            "EXH_TOPTAU": NAME["Btwo"]}
 
 
 def _rt_panel(ax, sub: pd.DataFrame, x: str, logx: bool, limit: float, logy: bool = True):
@@ -323,7 +324,7 @@ def fig_runtime_grid(raw_path: Path | None = None) -> Path:
         handles.append(matplotlib.lines.Line2D([], [], linestyle="none", marker="x", color=P.MUTED, markersize=4.5,
                                                markeredgewidth=1.3))
         labels.append(TIMEOUT_LABEL)
-    rows = 1 if len(labels) <= 9 else 2
+    rows = 1 if len(labels) <= 8 else 2
     top = 1 - (0.2 if rows == 1 else 0.34) / fig.get_figheight()
     fig.tight_layout(h_pad=0.15, w_pad=0.3, rect=(0, 0, 1, top))
     fig.legend(handles, labels, loc="upper center", ncol=-(-len(labels) // rows), bbox_to_anchor=(0.5, 1.0),

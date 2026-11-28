@@ -69,6 +69,10 @@ English (file captions written in Hebrew showed in Hebrew; screenshot 2026-11-28
   (our 26, ACSIncome 10, Healthcare 4); Healthcare is a regular dataset (own row, bullet, attributes, pairs HC1-HC4,
   running time only because its outputs hold at most 89 tuples). Numbers: `scripts/runtime_numbers.py DIR` reports
   the 40 pairs of the paper; ignore EA*/EC* in the rt/pv results.
+* TopTau supplementary run merged (2026-11-28 18:20): results_toptau (tt-1..5, 92 jobs, 46 pairs; the paper uses 40).
+  TopTauExhaustive over the limit from k = 6 on every pair; k = 5: median 133 s. In Figure 8 (k column) and one clause of
+  the runtime paragraph; details in the LaTeX comment. The runtime grid is drawn from results_fig (results_preview +
+  the EXH_TOPTAU rows of results_toptau), built by scripts/draw_chapter_figures.sh and not committed.
 * rt-12b (user, 2026-11-28 17:05): a new machine runs the 11 jobs of rt-12 that had not started (scripts/shards/rt-12b.jobs;
   e7t EA4 dropped), session session_01U646mc13jRJW1MCb3XoPED, branch ...-rt-12b. rt-12 keeps its four e7t7 jobs (M2, M4, CO1, CO3) and may later run the same 11 jobs:
   when merging the rt run, keep rt-12b's copy of those jobs and drop rt-12's duplicates.
