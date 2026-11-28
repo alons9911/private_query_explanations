@@ -628,7 +628,7 @@ The pair to explain is $(Q(D),Q_\Sigma(D))$: the analyst wants to know which par
 
 \begin{example}
 \label{ex:cqa}
-In the Tax-dirty dataset of Section~\ref{sec:experiments}, the consistent answer to a query that selects the taxpayers of the five Pacific states drops $12\%$ of the selected tuples under seven integrity rules, but Alaska loses half of its tuples and every other state at most $7\%$, which raises the average tax rate from $4.74$ to $5.23$ (Figure~\ref{fig:case-c1}).
+In the dirty version of the Tax dataset~\cite{MahdaviAFMOST19}, the consistent answer to a query that selects the taxpayers of the five Pacific states drops $12\%$ of the selected tuples under seven integrity rules, but Alaska loses half of its tuples and every other state at most $7\%$, which raises the average tax rate from $4.74$ to $5.23$.
 \end{example}
 
 \paragraph{Why the analysis does not carry over.}
@@ -649,8 +649,50 @@ The server holds the database $D^\Sigma$ in which every tuple carries a Boolean 
 Both outputs are then selections over $D^\Sigma$, so the measures, the sensitivities and the algorithms apply unchanged.
 What changes is the guarantee: \sys{} is $\epsilon$-differentially private with respect to neighbouring \emph{annotated} databases, so it protects the presence of a tuple given the flags of the other tuples, but not the effect of the tuple on those flags, whose privacy cost belongs to the annotation step and composes with ours.
 
-\section{Attributes of the Datasets}
-\label{app:attributes}
+\section{Additional Experimental Details}
+\label{app:exp-details}\label{app:attributes}
+
+\paratitle{Datasets.}
+Adult~\cite{adult-uci} holds $48{,}842$ records of the 1994 US census with age, education, occupation, marital status, weekly hours and income.
+ACSIncome~\cite{DingHMS21} holds $1{,}664{,}500$ records of the American Community Survey from all $50$ states and Puerto Rico, and it is the dataset of Erica~\cite{LMSJ23,ERICA}.
+Tax~\cite{BohannonFGJK07} holds $200{,}000$ synthetic personal tax records generated for data cleaning, and we use the clean file of Raha~\cite{MahdaviAFMOST19}.
+COMPAS~\cite{compas-propublica} holds ProPublica's $11{,}757$ defendants with their criminal history and risk scores, without the identifying columns.
+Law Students~\cite{lsac-wightman98} holds $21{,}791$ students of the LSAC bar-passage study, the dataset of~\cite{CSSM24}.
+MEPS~\cite{meps-hc181} holds the $35{,}427$ respondents of the 2015 Medical Expenditure Panel Survey with the attributes used in the fairness literature.
+Healthcare~\cite{ERICA} holds $887$ patients with their age group, race, county, income, number of children, smoking and complications.
+Missing and out-of-domain values are mapped to dedicated bins, and Table~\ref{tab:attributes} lists the attributes of every dataset.
+
+\paratitle{Query pairs.}
+The ten pairs on ACSIncome~\cite{LMSJ23} and the four on Healthcare~\cite{ERICA} use the queries, constraints and minimal refinements of the Erica experiments.
+For the other $26$ pairs, a base query has at most two conditions and an output of at least $1{,}500$ tuples, and a constraint asks for a minimum share of a group that lies between its share in the base query and its share in the data.
+The refined query is a minimal refinement in the sense of Erica, so no other refinement that satisfies the constraint is closer to $Q_1$ in every condition, and we compute it with our implementation of Erica's search.
+We measure quality only when both outputs hold more than $1{,}000$ tuples.
+Below that size neither stage can work, since on Healthcare a refinement changes at most $26$ tuples, so every candidate scores $\HD_\gamma\le26/\gamma\approx0.18$, far below the resolution of about one unit that the selection achieves (Eq.~\eqref{eq:gamma-rule}).
+Table~\ref{tab:pairs} lists all pairs.
+
+\paratitle{Methods for running time.}
+\BatchPEEQ{} runs the same stages and utilities as \sys{} but computes the statistics of all views on the same attributes in one pass over $D$, which takes $21$ passes instead of $1{,}144$ on Adult.
+\ExhPEEQ{} runs the view stage of \NonPrivPEEQ{} and then an exhaustive search for the $k$ candidates of the retained views with the largest $F_\lambda$.
+\ExhTopK{} searches all views exhaustively over the $k$ best candidates of each attribute, which loses nothing, because a set that used a worse candidate of an attribute could swap it for an unused better one.
+\ExhAll{} searches every candidate of every view.
+These searches are what one would run without Proposition~\ref{prop:greedy-exact}, so they show the time that it saves, and they also check it, since they select what \NonPrivPEEQ{} and \NonPrivOpt{} select (Table~\ref{tab:quality-all}).
+The methods without a view stage compute no usefulness and build the histograms of every view instead.
+A running time covers the statistics, the selection and the release, after the data is loaded and the two queries are evaluated.
+In each run all methods run one after the other on the same machine, and each machine runs four single-process jobs at a time.
+A point that reaches the limit of $30$ minutes is run three times, and \ExhAll{} runs only when the rate of its first block of sets shows that it can finish within the limit.
+
+\paratitle{Accuracy of the view stage.}
+We run the view stage alone with $\epsilon_P$ from $0.01$ to $10$ and measure the fraction of the $\tau$ retained views that belong to the exact top-$\tau$ by usefulness (Figure~\ref{fig:view-stage}).
+At the default $\epsilon_P=1/3$ this overlap is $0.83$ to $0.95$ on every dataset but MEPS, where it is $0.72$.
+This is because the noise of the view stage scales with the sensitivity $4/\bar N$ for every pair of a dataset, whereas usefulness shrinks with the outputs, so the views of a pair with small outputs are harder to tell apart.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/exp/view_stage.pdf}
+\caption{The view stage alone, as the overlap of the retained views with the exact top-$\tau$ views by usefulness.}
+\label{fig:view-stage}
+\end{figure}
+
 
 \input{sections/attributes_table}
 \input{sections/pairs_table}

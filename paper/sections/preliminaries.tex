@@ -100,7 +100,7 @@ Given a function $f:\mathcal{D}\rightarrow\mathbb{R}^d$ with global sensitivity 
 Given a set $Y$ of candidates and a utility function $u:Y\times \mathcal{D}\rightarrow\mathbb{R}$ with global sensitivity $\Delta_u$, the exponential mechanism selects a candidate $y\in Y$ with probability proportional to $\exp\big(\epsilon\, u(y,D)/(2\Delta_u)\big)$.
 \end{definition}
 
-Both mechanisms satisfy $\epsilon$-differential privacy, and both are more accurate for functions of lower sensitivity.
+Both mechanisms satisfy $\epsilon$-DP, and both are more accurate for functions of lower sensitivity.
 They compose as follows.
 
 \begin{theorem}[Composition and post-processing~\cite{TheAlgFoundDP2014,DBLP:series/synthesis/2016Li}]

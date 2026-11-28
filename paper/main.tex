@@ -269,12 +269,16 @@
 %  This work was supported by the [...] Research Fund of [...] (Number [...]). Additional funding was provided by [...] and [...]. We also thank [...] for contributing [...].
 % \end{acks}
 
+% References start on a new page, and their last page is balanced between the two columns.
+\clearpage
 \bibliographystyle{ACM-Reference-Format}
 \bibliography{sections/bibliography}
 
 \ifpaper\else
+\balance\clearpage\nobalance  % balance the last page of references before the appendix
 \appendix
 \input{sections/appendix}
+\clearpage  % flush the appendix floats before the final page is balanced
 \fi
 
 \end{document}

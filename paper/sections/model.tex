@@ -15,7 +15,7 @@ Since $D$ is private, the answer has to be released under differential privacy.
 
 \paratitle{Query refinement.}
 We focus on pairs in which $Q_2$ is a \emph{refinement} of $Q_1$.
-In such a pair, the output of $Q_1$ violates constraints on its composition, such as bounds on the number or the fraction of output tuples that belong to a group.
+Here, the output of $Q_1$ violates constraints on its composition, such as bounds on the number or the fraction of output tuples that belong to a group.
 The query $Q_2$ is obtained by relaxing, tightening, removing or replacing atomic conditions of $Q_1$ so that its output satisfies these constraints, typically with a minimal change to the predicate~\cite{MK09,LMSJ23,ERICA,CSSM24}.
 Example~\ref{ex:intro} is of this kind.
 We treat the refinement mechanism as a black box.
@@ -25,7 +25,7 @@ Section~\ref{subsec:ext-cqa} discusses outputs that are not selections.
 
 \paratitle{Workflow.}
 Figure~\ref{fig:framework} shows the interaction.
-The analyst submits the two queries, a collection $\views$ of candidate view predicates, the explanation attributes $\Attrs$, the reference attributes $\mathcal{A}_R$, the number $k$ of explanations, and a privacy budget $\epsilon$.
+The analyst submits the two queries, the candidate view predicates, $\views$, the explanation attributes $\Attrs$, the reference attributes $\mathcal{A}_R$, the number $k$ of explanations, and a privacy budget $\epsilon$.
 The server evaluates both queries, privately selects $k$ explanations, and releases them.
 Nothing else leaves the server.
 % Both queries are inputs, so 
@@ -96,7 +96,7 @@ We define the quality of an explanation next.
 \subsection{Measures of Explanation Quality}
 \label{sec:explanation-quality}
 
-The running example has roughly ten thousand candidates, and the analyst can inspect only a few of them.\yuval{add the most important reference for each one here?}
+The running example has roughly ten thousand candidates, and the analyst can inspect only a few of them.
 Following the literature on explanations, we ask that the two histograms differ substantially (\emph{interestingness}), that the view be typical of the database (\emph{representativeness}) and hold a substantial part of the two outputs (\emph{coverage}), and that the $k$ explanations not repeat one another (\emph{diversity}).
 The classical forms of these criteria fail in our setting for two reasons.
 First, they are undefined or zero on one-sided views.
@@ -126,18 +126,25 @@ where for $\gamma=0$ the sum is restricted to the bins with $\hist{\pD}{A}(v)>0$
 We write $\HD_\gamma(c)$ for short.
 \end{definition}
 
-Intuitively, for $\gamma=0$ a bin contributes the fraction of its tuples on which the two outputs disagree, so the score is defined on one-sided views as well.
-It is $1+1+0=2$ for $c$, where the outputs agree only on the executive, and $1+1=2$ for $c'$.
-The constant $\gamma$ acts as $\gamma$ additional tuples on which the outputs agree.
+Intuitively, for $\gamma = 0$, a bin contributes the change in its count between the two outputs, as a fraction of the view's tuples in that bin. As the denominator ignores the outputs, the score is also defined for one-sided views. 
+% Since the denominator does not depend on the outputs, the score is also defined for one-sided views. 
+% so the score is defined on one-sided views as well. 
+It is $1 + 1 + 0 = 2$ for $c$ of Example~\ref{ex:candidate}, where only
+the executive bin is unchanged, and $1 + 1 = 2$ for $c'$.
+% Intuitively, for $\gamma=0$ a bin contributes the fraction of its tuples on which the two outputs disagree, so the score is defined on one-sided views as well.
+% It is $1+1+0=2$ for $c$, where the outputs agree only on the executive, and $1+1=2$ for $c'$.
+The constant $\gamma$ acts as $\gamma$ additional tuples in every bin that both outputs treat alike.
+% on which the outputs agree.
 A bin with $n$ tuples thus keeps a fraction $n/(n+\gamma)$ of its contribution, which damps the sparse bins that a single tuple can swing and leaves well-populated bins almost unaffected.
 Section~\ref{subsec:explanation-generation} sets $\gamma$ from public quantities.
-Note that $\HD_\gamma$ measures change \emph{relative} to the population of the view, so the $1{,}579$ Master's degree holders that the refinement adds ($59\%$ of those in the data) weigh more than the $2{,}181$ Bachelor's degree holders that it removes ($27\%$).
+$\HD_\gamma$ measures change \emph{relative} to the population of the view, so the $1{,}579$ Master's degree holders that the refinement adds ($59\%$ of those in the data) weigh more than the $2{,}181$ Bachelor's degree holders that it removes ($27\%$).
 The absolute size of a change enters through coverage.
 
 \paratitle{Representativeness.}
-A difference inside an unusual subset of the data may reflect the particular people in that subset rather than the change of the query, so we prefer views that are \emph{typical} of the database, the opposite of the unusualness that subgroup discovery rewards~\cite{Wrobel97,HerreraCGJ11}.
-The natural score for a reference attribute $A$ is $1-\TVD\big(P_{\pD,A},\,P_{D,A}\big)$, and it has the same two defects.
-It is undefined for an empty view, and it is unstable on a small one. In Figure~\ref{fig:intro-records},
+A difference within an unusual subset of the data may reflect the particular people in that subset rather than a change in the query, so we prefer views that are \emph{typical} of the database, the opposite of the unusualness that subgroup discovery rewards~\cite{Wrobel97,HerreraCGJ11}.
+The natural score for a reference attribute $A$ is $1-\TVD\big(P_{\pD,A},\,P_{D,A}\big)$, which has analogous defects: it is undefined for an empty view and unstable on a small one.
+%and it has the same two defects. It is undefined for an empty view, and it is unstable on a small one. 
+On the records of Figure~\ref{fig:intro-records},
 % In Table~\ref{tab:intro-records}, 
 the view $\texttt{hoursPerWeek}\ge 60$, which holds a single man, scores $0.6$ with \texttt{gender} as the reference attribute, and its score jumps to $1$ when one woman who works $60$ hours a week joins the database.
 We apply the same remedy.
@@ -165,7 +172,7 @@ A larger $\gamma_R$ stabilizes the score but lowers the fidelity of every view (
 \end{equation}
 and a view is read at fidelity $\tfrac12$ once it holds a fraction $\alpha$ of the database.
 % \ag{Alon: no experiment varies $\alpha$ (the default $\gamma_R=N/100$ is used throughout Section~\ref{sec:experiments}). Please add a small sensitivity experiment, e.g.\ $\alpha\in\{1/1000,1/100,1/10\}$, under ``Other parameters'' in Section~\ref{subsec:quality}, and reference it here in one sentence, as we do for $\tau$ and for the budget split in Section~\ref{subsec:explanation-generation}.}
-Unlike $\alpha$, the constant $\gamma_R$ is not public, because $N=|D|$ differs between neighboring databases, and Section~\ref{subsec:dp-proof} accounts for this.
+Unlike $\alpha$, $\gamma_R$ is not public, because $N=|D|$ differs between neighboring databases, and Section~\ref{subsec:dp-proof} accounts for this.
 
 \paratitle{Coverage.}
 A difference on a handful of tuples is weak evidence, so explanation frameworks pair deviation with a measure of mass, such as support~\cite{AgrawalIS93,MacroBase,DIFF,Anchors,ExplanationTables}.

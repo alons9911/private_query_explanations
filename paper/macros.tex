@@ -47,7 +47,7 @@
 % --- system name ---
 % Write \sys{} in running text so that the following space is kept.
 \newcommand{\sys}{\textsf{PEEQ}}
-\newcommand{\sysopt}{\textsf{OptPEEQ}}
+\newcommand{\sysopt}{\BatchPEEQ}
 
 % --- C. privacy budget and parameters ---
 \newcommand{\eps}{\epsilon}
@@ -66,13 +66,19 @@
 % (the figure legends are drawn by src/pqde/paper_figures.py and must be redrawn after a rename)
 \newcommand{\PrivExpl}{\textsf{PrivExpl}}
 \newcommand{\OptPrivExpl}{\textsf{OptPrivExpl}}
-\newcommand{\BF}{\textsf{OPT}}
-\newcommand{\SingleStage}{\textsf{SingleStage}}
-\newcommand{\RandomExpl}{\textsf{Random}}
-\newcommand{\Bone}{\ensuremath{\mathsf{NonPrivate}}}
-\newcommand{\Btwo}{\ensuremath{\mathsf{TopTauExhaustive}}}  % exhaustive search over the retained (top-tau) views; was Exhaustive
-% exhaustive search over the candidates of every view: TopKExhaustive with the pruning of \Btwo{} to the k best
-% candidates of each attribute, FullExhaustive without it (names chosen by the user, 2026-11-28)
-\newcommand{\TopKExh}{\ensuremath{\mathsf{TopKExhaustive}}}
-\newcommand{\FullExh}{\ensuremath{\mathsf{FullExhaustive}}}
+% Baselines (Section 6). The legends of the figures are drawn by the scripts and are renamed separately.
+\newcommand{\NonPrivOpt}{\textsf{NonPrivOpt}}     % non-private optimum over all views (no view stage)
+\newcommand{\NonPrivPEEQ}{\textsf{NonPrivPEEQ}}   % both stages of PEEQ without noise
+\newcommand{\SingleStage}{\textsf{SingleStage}}   % private explanation stage over all views
+\newcommand{\RandomExpl}{\textsf{Random}}         % k uniformly drawn candidates
+\newcommand{\BatchPEEQ}{\textsf{BatchPEEQ}}       % PEEQ with the statistics of a group of views computed in one pass
+\newcommand{\ExhPEEQ}{\textsf{ExhPEEQ}}           % NonPrivPEEQ with an exhaustive explanation stage
+\newcommand{\ExhTopK}{\textsf{ExhTopK}}           % exhaustive search over the k best candidates of each attribute
+\newcommand{\ExhAll}{\textsf{ExhAll}}             % exhaustive search over every candidate of every view
+% Old names, kept as aliases for the generated appendix tables.
+\newcommand{\BF}{\NonPrivOpt}
+\newcommand{\Bone}{\NonPrivPEEQ}
+\newcommand{\Btwo}{\ExhPEEQ}
+\newcommand{\TopKExh}{\ExhTopK}
+\newcommand{\FullExh}{\ExhAll}
 \newcommand{\Bthree}{\ensuremath{\mathsf{B3}}}
