@@ -126,11 +126,11 @@ Equality holds at $o_1=o_2=m=N$, that is when the view is the whole database and
 \label{app:greedy}
 
 \begin{proof}
-Let $w_j=\lambda^{\,j-1}$. We prove (1)~that the score of Line~\added{5} is the marginal gain of its candidate in $F_w$, and (2)~that the greedy algorithm maximises $F_w$ over the subsets of $\mathcal{E}'$ of size $k$, for every non-increasing $w$.
+Let $w_j=\lambda^{\,j-1}$. We prove (1)~that the score of Line~5 is the marginal gain of its candidate in $F_w$, and (2)~that the greedy algorithm maximises $F_w$ over the subsets of $\mathcal{E}'$ of size $k$, for every non-increasing $w$.
 
 (1) In a given round all candidates carrying an attribute $A$ share the factor $\lambda^{Counts[A]}$, and every round selects a candidate of the highest score, so whenever a round selects from that group it selects the member of largest $\HD_\gamma$; after $c$ selections from $A$ the members taken are therefore its $c$ highest-scoring ones.
 Every remaining candidate of $A$ thus scores no higher than any already taken, so adding it places it at rank $c+1$ of its group and leaves the ranks of the existing members unchanged.
-The group term of Eq.~\eqref{eq:set-objective} gains exactly $w_{c+1}h=\lambda^{c}h$, which is the score of Line~\added{5}, and no other group term changes.
+The group term of Eq.~\eqref{eq:set-objective} gains exactly $w_{c+1}h=\lambda^{c}h$, which is the score of Line~5, and no other group term changes.
 
 (2) By Definition~\ref{def:setobj}, $F_w(E)=\sum_A g_A(E)$ where $g_A$ depends only on the members of $E$ whose attribute is $A$.
 There is therefore no interaction between groups, and a solution is determined by how many candidates $n_A\ge0$ it takes from each group, subject to $\sum_A n_A=k$, together with which ones.
@@ -160,7 +160,7 @@ Taking the two best scores of the first group instead, $9$ and $4$, together wit
 \label{app:proof-utility}
 
 \begin{proof}
-Fix the retained views, write $\mathcal{E}'$ for the set of their candidates and $h_c=\HD_\gamma(c)$ for the score of a candidate $c$, and let $c_i$ be the candidate selected in round $i$, $u_i$ the utility of Line~\added{5} and $C_i$ the candidate set of that round, so that $|C_i|\le\tau|\Attrs|$.
+Fix the retained views, write $\mathcal{E}'$ for the set of their candidates and $h_c=\HD_\gamma(c)$ for the score of a candidate $c$, and let $c_i$ be the candidate selected in round $i$, $u_i$ the utility of Line~5 and $C_i$ the candidate set of that round, so that $|C_i|\le\tau|\Attrs|$.
 
 \emph{Each round.}
 Round $i$ applies the exponential mechanism with budget $\epsilon_i$ and sensitivity parameter $1/(1+\gamma)$.
@@ -453,7 +453,7 @@ Sequential composition over the two stages gives $\epsilon_P+\epsilon_S+\epsilon
 The size $N=|D|$ still appears inside the measures, in $\Cov$ and in $\gamma_R$, and Proposition~\ref{prop:stage-sensitivity} accounts for its change between neighbouring databases, so only $\bar N$ is assumed to be public.
 The size of a dataset is often published with it, as for the datasets of our experiments, where we set $\bar N=|D|$.
 When only a rough size is known, a conservative bound costs little, since with $\bar N=|D|/2$ the noise of the view stage doubles and the other two steps are unaffected.
-For the histograms, one tuple changes each of the two histograms of a candidate in at most one bin and by at most one, which gives the scale $2k/\epsilon_H$ of Line~\added{8} of Algorithm~\ref{alg:topk}.
+For the histograms, one tuple changes each of the two histograms of a candidate in at most one bin and by at most one, which gives the scale $2k/\epsilon_H$ of Line~8 of Algorithm~\ref{alg:topk}.
 Releasing only the difference of the two histograms would halve this scale (Lemma~\ref{prop:histogram-release-sensitivity}), at the price of hiding the two profiles from the analyst.
 
 \subsection{Proof of Proposition~\ref{prop:cqa-sensitivity}}
