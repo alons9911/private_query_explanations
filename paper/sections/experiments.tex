@@ -9,7 +9,7 @@ We evaluate \sys{} on seven datasets and $40$ query refinements, $14$ of them fr
 \paratitle{Summary of findings.}
 Every release describes the tuples that the refinement adds or removes, which neither query states.
 At $\epsilon=1$, \sys{} keeps \added{$88\%$} of the utility of its noise-free counterpart, so privacy costs little once the views are fixed.
-The larger loss comes from the view stage, which keeps $72\%$ of the non-private optimum ut explains views that hold twice as much of both outputs.
+The larger loss comes from the view stage, which keeps $72\%$ of the non-private optimum \added{but explains views with twice the coverage ($0.20$ against $0.10$)}.
 %and in exchange explains views that hold twice as much of the two outputs.
 Privacy adds no measurable running time, and the time of \sys{} grows linearly with the size of the database and the number of views.
 
@@ -229,7 +229,7 @@ This is because their best candidates score close to the resolution of about one
 The view stage itself is accurate and retains most of the exact top-$\tau$ views on every dataset but MEPS\ifpaper\else{} (Figure~\ref{fig:view-stage} in \Cref{app:exp-details})\fi.
 
 \paratitle{The view stage trades difference score for coverage.}
-Restricting the selection to the $\tau$ most useful views keeps $0.72$ of the score of \NonPrivOpt{} but doubles the coverage of the explained views.
+Restricting the selection to the $\tau$ most useful views keeps $0.72$ of the score of \NonPrivOpt{} but doubles the coverage of the explained views \added{(from $0.10$ to $0.20$ without noise and $0.18$ with it)}.
 This is because the largest differences lie in views that hold few output tuples, which \NonPrivOpt{} and \SingleStage{} favor since they ignore representativeness and coverage.
 The higher ApproxRatio of \SingleStage{} is therefore obtained on views that hold half as much of the outputs, and \RandomExpl{} stays far below every other method.
 
