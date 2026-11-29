@@ -39,15 +39,15 @@ The noise of every round would thus double, while the differences that it has to
 \label{alg:topk}
 \begin{algorithmic}[1]
 \Require $D$; $Q_1,Q_2$; selected views $\widehat{\mathcal{P}}$; attributes $\Attrs$; $k$; smoothing $\gamma$; diversity $\lambda$; budgets $\epsilon_S,\epsilon_H$
-\State $Counts\gets\emptyset$;\ \ $\mathcal{E}_{\mathrm{out}}\gets\emptyset$;\ \ $\epsilon_i \gets \epsilon_S/k$
+\State $\mathcal{E}_{\mathrm{out}}\gets\emptyset$;\ \ $\epsilon_i \gets \epsilon_S/k$
 \State \added{$\widehat{\mathcal{E}}\gets\{(p,A)\in\widehat{\mathcal{P}}\times\Attrs: A\notin\mathrm{attr}(p)\}$}
 \For{$i\gets 1$ to $k$}
   \State $C_i \gets \{(p,A)\in\added{\widehat{\mathcal{E}}}:\ (p,A,\cdot,\cdot)\notin\mathcal{E}_{\mathrm{out}}\}$
-  \State $u_i(p,A)\gets \HD_{\gamma}(D;p,A,Q_1,Q_2)\cdot \lambda^{Counts[A]}$
+  \State $u_i(p,A)\gets \HD_{\gamma}(D;p,A,Q_1,Q_2)\cdot \added{\DivS(A,\mathcal{E}_{\mathrm{out}})}$
   \State $(p_i,A_i)\gets \ExpMech(C_i,u_i,\epsilon_i,\Delta{=}\tfrac{1}{1+\gamma})$
   \State $H^1_i\gets \hist{Q_1(p_i(D))}{A_i}$;\ \ $H^2_i\gets \hist{Q_2(p_i(D))}{A_i}$
   \State $\hat H^j_i\gets H^j_i+\Lap(2k/\epsilon_H)$ \textbf{for} $j=1,2$
-  \State $\mathcal{E}_{\mathrm{out}}\gets\mathcal{E}_{\mathrm{out}}\cup\{(p_i,A_i,\hat H^1_i,\hat H^2_i)\}$;\ \ $Counts[A_i]{+}{+}$
+  \State $\mathcal{E}_{\mathrm{out}}\gets\mathcal{E}_{\mathrm{out}}\cup\{(p_i,A_i,\hat H^1_i,\hat H^2_i)\}$
 \EndFor
 \State \Return $\mathcal{E}_{\mathrm{out}}$
 \end{algorithmic}
@@ -97,7 +97,7 @@ Each of the $k$ rounds receives a share $\epsilon_S/k$ of the selection budget.
 A round forms its candidates from every retained view and every explanation attribute that the view does not constrain, excluding those that were already released (Line~4).
 All retained views take part in every round.
 Narrowing the pool would risk excluding the best remaining candidate, whereas the exponential mechanism pays for a larger pool only logarithmically in its size.
-The round scores each candidate by the utility of Eq.~\eqref{eq:selection-utility} (Line~5), selects one with the exponential mechanism (Line~6), releases its two histograms with Laplace noise of scale $2k/\epsilon_H$ (Lines~7 and~8), and increments the counter of its attribute, which is what makes the next round discount it (Line~9).
+The round scores each candidate by the utility of Eq.~\eqref{eq:selection-utility} (Line~5), selects one with the exponential mechanism (Line~6), releases its two histograms with Laplace noise of scale $2k/\epsilon_H$ (Lines~7 and~8), and \added{adds the explanation to $\mathcal{E}_{\mathrm{out}}$, which is what makes $\DivS$ discount its attribute in the next rounds} (Line~9).
 
 \paratitle{Setting $\tau$ and $\gamma$.}
 Rather than leaving the number $\tau$ of retained views and the smoothing constant $\gamma$ to the analyst, the algorithm derives both from public quantities.
@@ -144,7 +144,7 @@ The first round of Algorithm~\ref{alg:topk} selects the Master's view with the a
 At this scale the large bars of an explanation remain legible and the small ones are dominated by the noise (see Figure~\ref{fig:case-a2})
 %, as the release shown in Figure~\ref{fig:case-a2}
 %in Section~\ref{sec:usecase-results} illustrates.
-The counter of \texttt{occupation} is then incremented, so in the second round every candidate on \texttt{occupation} counts at half of its score, which moves the second explanation to a different attribute.
+\added{The explanation then joins $\mathcal{E}_{\mathrm{out}}$}, so in the second round every candidate on \texttt{occupation} counts at half of its score, which moves the second explanation to a different attribute.
 \end{example}
 
 \paratitle{Quality of the per-round selection.}

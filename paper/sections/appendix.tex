@@ -128,7 +128,7 @@ Equality holds at $o_1=o_2=m=N$, that is when the view is the whole database and
 \begin{proof}
 Let $w_j=\lambda^{\,j-1}$. We prove (1)~that the score of Line~5 is the marginal gain of its candidate in $F_w$, and (2)~that the greedy algorithm maximises $F_w$ over the subsets of $\mathcal{E}'$ of size $k$, for every non-increasing $w$.
 
-(1) In a given round all candidates carrying an attribute $A$ share the factor $\lambda^{Counts[A]}$, and every round selects a candidate of the highest score, so whenever a round selects from that group it selects the member of largest $\HD_\gamma$; after $c$ selections from $A$ the members taken are therefore its $c$ highest-scoring ones.
+(1) In a given round all candidates carrying an attribute $A$ share the factor $\added{\DivS(A,\mathcal{E}_{\mathrm{out}})}$, and every round selects a candidate of the highest score, so whenever a round selects from that group it selects the member of largest $\HD_\gamma$; after $c$ selections from $A$ the members taken are therefore its $c$ highest-scoring ones.
 Every remaining candidate of $A$ thus scores no higher than any already taken, so adding it places it at rank $c+1$ of its group and leaves the ranks of the existing members unchanged.
 The group term of Eq.~\eqref{eq:set-objective} gains exactly $w_{c+1}h=\lambda^{c}h$, which is the score of Line~5, and no other group term changes.
 
