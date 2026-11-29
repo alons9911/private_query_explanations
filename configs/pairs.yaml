@@ -109,7 +109,7 @@ H3:
 # `aggregate` is the attribute whose AVG the analyst is assumed to compute.
 
 R1:  # graduate degrees + long hours; >= 30% women
-  source: "ours: pair search of this stack (docs/CASE_STUDIES.md)"
+  source: "ours: pair search of this stack (pqde run search)"
   dataset: adult
   kind: refinement
   role: surprising
@@ -119,7 +119,7 @@ R1:  # graduate degrees + long hours; >= 30% women
   constraints: [{attr: gender, value: Female, min_share: 0.30}]
 
 R2:  # married professionals; >= 15% non-White
-  source: "ours: pair search of this stack (docs/CASE_STUDIES.md)"
+  source: "ours: pair search of this stack (pqde run search)"
   dataset: adult
   kind: refinement
   role: surprising
@@ -129,7 +129,7 @@ R2:  # married professionals; >= 15% non-White
   constraints: [{attr: race, values: [Black, Asian-Pac-Islander, Amer-Indian-Eskimo, Other], min_share: 0.15}]
 
 R3:  # married, 40+; >= 30% women -> the refinement moves to widows and divorcees over 60
-  source: "ours: pair search of this stack (docs/CASE_STUDIES.md)"
+  source: "ours: pair search of this stack (pqde run search)"
   dataset: adult
   kind: refinement
   role: surprising
@@ -139,7 +139,7 @@ R3:  # married, 40+; >= 30% women -> the refinement moves to widows and divorcee
   constraints: [{attr: gender, value: Female, min_share: 0.30}]
 
 R4:  # long-hours professionals; >= 25% under 30
-  source: "ours: pair search of this stack (docs/CASE_STUDIES.md)"
+  source: "ours: pair search of this stack (pqde run search)"
   dataset: adult
   kind: refinement
   role: surprising
@@ -149,7 +149,7 @@ R4:  # long-hours professionals; >= 25% under 30
   constraints: [{where: "age < 30", min_share: 0.25}]
 
 R5:  # low-income, low-tax filers; at least half must pay some tax
-  source: "ours: pair search of this stack (docs/CASE_STUDIES.md)"
+  source: "ours: pair search of this stack (pqde run search)"
   dataset: tax
   kind: refinement
   role: surprising
@@ -159,7 +159,7 @@ R5:  # low-income, low-tax filers; at least half must pay some tax
   constraints: [{where: "Rate > 0", min_share: 0.50}]
 
 R6:  # sanity check: dropping HasChild brings in parents and nothing else
-  source: "ours: pair search of this stack (docs/CASE_STUDIES.md)"
+  source: "ours: pair search of this stack (pqde run search)"
   dataset: tax
   kind: refinement
   role: sanity
