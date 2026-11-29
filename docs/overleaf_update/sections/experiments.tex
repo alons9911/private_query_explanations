@@ -86,7 +86,7 @@ We implemented all methods in Python~3.13 with Pandas and NumPy and timed them o
 \label{sec:usecase-results}
 
 We study three refinements, A2 (Adult, the running example), S1 (ACSIncome, from Erica) and C1 (COMPAS), and make ten releases of each at the defaults.
-\added{Figures~\ref{fig:case-a2} and~\ref{fig:case-co1} show two explanations of the first release of A2 and of C1\ifpaper\else, and Figure~\ref{fig:cases-all} in \Cref{app:exp-details} shows all five explanations of the three case studies\fi.}\yuval{Include the queries for the use case?}
+\added{Figure~\ref{fig:cases} shows two of the five explanations of the first release of each, and \ifpaper the full version~\cite{fullversion}\else Figure~\ref{fig:cases-all} in \Cref{app:exp-details}\fi{} shows all five.}\yuval{Include the queries for the use case?}
 
 % \begin{figure*}[t]
 % \centering
@@ -102,28 +102,33 @@ We study three refinements, A2 (Adult, the running example), S1 (ACSIncome, from
 \label{fig:case-a2}
 \end{subfigure}
 \begin{subfigure}{\linewidth}
+\includegraphics[width=\linewidth]{figures/exp/cases_top2_s1.pdf}
+\caption{S1 (ACSIncome)}
+\label{fig:case-acs}
+\end{subfigure}
+\begin{subfigure}{\linewidth}
 \includegraphics[width=\linewidth]{figures/exp/cases_top2_co1.pdf}
 \caption{C1 (COMPAS)}
 \label{fig:case-co1}
 \end{subfigure}
-\caption{Two explanations of the first of ten releases of A2 and of C1, the two that recur in the most releases. Bars show the released histograms of $Q_1$ and $Q_2$ and ticks the exact counts, which are not released, for at most the six bins with the largest exact difference. The number at the top right of each panel counts the releases that contain the same explanation.\ifpaper\else{} Figure~\ref{fig:cases-all} in \Cref{app:exp-details} shows all five explanations of the three case studies.\fi}
+\caption{Two of the five explanations of the first of ten releases of each case study. Bars show the released histograms of $Q_1$ and $Q_2$ and ticks the exact counts, which are not released, for at most the six bins with the largest exact difference. The number at the top right of each panel counts the releases that contain the same explanation. The occupation groups of S1 are office and administrative support (OASO), management (MBSA), sales (SRO), healthcare practitioners (HPTO), business operations (BOS), and computer and mathematical occupations (CMO). \ifpaper The full version~\cite{fullversion} shows all five explanations.\else Figure~\ref{fig:cases-all} in \Cref{app:exp-details} shows all five explanations.\fi}
 \label{fig:cases}
 \end{figure}
 % \ag{Alon: please regenerate Figure~\ref{fig:cases} to show only the top-2 explanations of each of the two strongest use cases (we suggest A2 and C1), as a compact figure.}
 
 \paratitle{The refinement of A2 reshapes the Master's holders.}
 In the running example, the refinement replaces the Bachelor's holders who work long hours with Master's holders who work fewer hours.
-Every release explains Master's holders by occupation, relationship or workclass, and shows, for instance, that the share of professional-specialty workers among them rises from $41\%$ to $49\%$.
+Every release explains Master's holders by occupation, relationship or workclass, and shows, for instance, that the share of professional-specialty workers among them rises from $41\%$ to $49\%$\added{ (Figure~\ref{fig:case-a2})}.
 The removed Bachelor's holders appear in only three of the ten releases, because $\HD_\gamma$ measures change relative to the population of a view and the removed tuples are a minority of the Bachelor's holders in $D$.
 
 \paratitle{The refinement of S1 adds a different workforce.}
 In S1, Erica adds the private sector to a query over government employees, and the output grows more than fourfold.
-Every explanation of every release is on a private-sector view and shows, for instance, that $39\%$ of the added workers who work $40$ to $49$ hours a week hold a bachelor's degree.
+Every explanation of every release is on a private-sector view and shows, for instance, that $39\%$ of the added workers who work $40$ to $49$ hours a week hold a bachelor's degree\added{ (Figure~\ref{fig:case-acs})}.
 The analyst thus learns who was added, which the change of a single predicate does not reveal.
 
 \paratitle{The refinement of C1 adds younger, lower-risk defendants.}
 In C1, the refinement lowers the threshold on prior convictions so that the share of Caucasian defendants exceeds $30\%$.
-Six of the ten releases explain the added defendants by age, risk score and race, and show that they are younger and have lower risk scores than those of $Q_1$.
+Six of the ten releases explain the added defendants by age, risk score and race, and show that they are younger and have lower risk scores than those of $Q_1$\added{ (Figure~\ref{fig:case-co1})}.
 The mean risk score of the output therefore falls from $6.89$ to $5.49$ because of who is counted, not because any defendant's risk changed.
 
 

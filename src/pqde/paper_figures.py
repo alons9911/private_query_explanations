@@ -624,6 +624,17 @@ ATTR_SHORT = {"OCCP_bucket": "occupation", "RAC1P": "race", "RELP": "relationshi
               "WKHP": "hours", "COW": "worker class", "decile_score": "risk score", "priors_count": "priors",
               "maritalStatus": "marital status", "is_recid": "reoffended", "hoursPerWeek": "hours"}
 CASE_TITLE = {"A2": "A2 (Adult)", "ACS_Q1C1": "S1 (ACSIncome)", "CO1": "C1 (COMPAS)"}
+CASE_FILE = {"A2": "a2", "ACS_Q1C1": "s1", "CO1": "co1"}
+# Figure 4: two of the five explanations of release 1 of each case study (rounds of the release). A2 and C1: the
+# two in the most releases; S1: occupation and education, since relationship, in all ten releases, says little
+# about the refinement (user, 2026-11-29)
+CASES_TOP2 = {"A2": [1, 4], "ACS_Q1C1": [1, 4], "CO1": [1, 2]}
+
+
+def fig_cases_top2() -> Path:
+    """Figure 4: one subfigure per case study (cases_top2_{a2,s1,co1}.pdf) and the whole (cases_top2.pdf)."""
+    return fig_cases_compact("pair", 2, 3.33, "cases_top2", cases=tuple(CASES_TOP2), row_parts=True,
+                             rounds=CASES_TOP2)
 BIN_SHORT = {"Prof-specialty": "Prof-spec.", "Exec-managerial": "Exec-man.", "Adm-clerical": "Adm-cler.",
              "Tech-support": "Tech-supp.", "Married-civ-spouse": "Married", "Married-spouse-absent": "Married-abs.", "Never-married": "Never-marr.",
              "Not-in-family": "Not-in-fam.", "Other-relative": "Other-rel.", "Self-emp-not-inc": "Self-emp.",
@@ -652,7 +663,7 @@ def _kfmt(v, _):
 
 def fig_cases_compact(mode: str = "pair", top: int | None = None, width: float = 7.05, name: str = "cases",
                       cases=("A2", "ACS_Q1C1", "CO1"), max_bins: int = 6, subdir: str = "e1",
-                      rank: str = "releases", row_parts: bool = False) -> Path:
+                      rank: str = "releases", row_parts: bool = False, rounds: dict | None = None) -> Path:
     """All case studies in one figure, one row per pair and one small panel per explanation of release 1.
 
     mode="pair": the released histograms of Q1 and Q2 side by side, exact counts as ticks.
@@ -666,7 +677,9 @@ def fig_cases_compact(mode: str = "pair", top: int | None = None, width: float =
     sel = {}
     for pid, rep in reps.items():
         ex = rep["explanations"]
-        if top:
+        if rounds and pid in rounds:  # an explicit choice, by the round of the release (user, 2026-11-29)
+            ex = [e for e in ex if e["round"] in rounds[pid]]
+        elif top:
             key = ((lambda e: -e["utility"]) if rank == "score"
                    else (lambda e: -e.get("share_of_releases_with_this_explanation", 0)))
             keep = sorted(ex, key=key)[:top]
@@ -732,7 +745,7 @@ def fig_cases_compact(mode: str = "pair", top: int | None = None, width: float =
     fig.legend(h, lab, loc="upper center", ncol=3, bbox_to_anchor=(0.5, 1.0), fontsize=5.6, handlelength=1.2,
                frameon=False)
     if row_parts:  # one file per case study, for subfigures
-        _save_rows(fig, name, [axes[i] for i in range(len(cases))], [c.lower() for c in cases])
+        _save_rows(fig, name, [axes[i] for i in range(len(cases))], [CASE_FILE.get(c, c.lower()) for c in cases])
     return _save(fig, name)
 
 

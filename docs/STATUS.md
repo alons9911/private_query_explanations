@@ -263,3 +263,6 @@ point); dense sweeps; 22 runtime pairs; eps up to 20; E1 with 10 releases.
 * 2026-11-29: Figures 4, 5 and 6 split into subfigures by rows (cases_top2_{a2,co1}, quality_{eps,gamma},
   attrs_{time,quality}; paper_figures._save_rows); references point to the subfigures (4a, 5a, 5b, 6a, 6b).
 * 2026-11-29: no \added in captions (user): removed from every caption of the chapter, the appendix and Table 5.
+* 2026-11-29: Figure 4 shows two of the five explanations of release 1 of all three case studies (subfigures a A2,
+  b S1, c C1; S1: occupation and education, the user accepted the recommendation); the caption says the appendix
+  (full version) has all five; each case-study paragraph cites its subfigure.
