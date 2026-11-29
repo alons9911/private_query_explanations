@@ -843,7 +843,7 @@ def fig_params() -> list[Path]:
     xs = cols + [x_all]
     out = []
     # (a) tau: two y axes
-    fig, ax = plt.subplots(figsize=(2.05, 1.32))
+    fig, ax = plt.subplots(figsize=(1.68, 1.32))
     ax2 = ax.twinx()
     ax.plot(xs, ar, color=P.BLUE, marker="o", label="ApproxRatio")
     ax2.plot(xs, cov, color=P.ORANGE, marker="s", linestyle="--", label="coverage")
@@ -852,7 +852,7 @@ def fig_params() -> list[Path]:
     ax.set_xticklabels(["5", "15", "50", "500", "all"])
     ax.xaxis.set_minor_formatter(NullFormatter())
     ax.axvspan(15 / 1.18, 15 * 1.18, color=P.MUTED, alpha=0.18, linewidth=0, zorder=0)
-    ax.set_xlabel(r"$\tau$ (views retained)", labelpad=1)
+    ax.set_xlabel(r"views retained $\tau$", labelpad=1)
     ax.set_ylabel("ApproxRatio", color=P.BLUE, labelpad=1)
     ax2.set_ylabel("coverage", color=P.ORANGE, labelpad=2)
     ax.set_ylim(0.4, 0.95)
@@ -866,21 +866,57 @@ def fig_params() -> list[Path]:
     # no legend: the colour of each y axis names its curve
     fig.tight_layout(pad=0.2)
     out.append(_save(fig, "params_tau"))
-    # (b) lambda: distinct attributes
+    # (b) lambda: ApproxRatio (left, as in (a)) and distinct attributes (right); same left scale as (a)
     raw = pd.read_csv(ROOT / "results" / "e8" / "raw" / "lambda.csv")
     da = _pair_means(raw, "lam", "distinct_attrs", pairs)
-    fig, ax = plt.subplots(figsize=(1.32, 1.32))
-    ax.plot(da.index, da.values, color=P.BLUE, marker="o")
-    ax.axhline(5, color=P.MUTED, linewidth=0.6, linestyle=":", zorder=0)
-    ax.text(0.98, 5 - 0.12, "$k=5$", ha="right", va="top", fontsize=5.6, color=P.MUTED,
-            transform=ax.get_yaxis_transform())
+    lam = pd.read_csv(R / "e8_lambda.csv")
+    arl = _pair_means(lam, "lam", "ratio_BF", pairs)
+    fig, ax = plt.subplots(figsize=(1.62, 1.32))
+    ax2 = ax.twinx()
+    ax.plot(arl.index, arl.values, color=P.BLUE, marker="o")
+    ax2.plot(da.index, da.values, color=P.ORANGE, marker="s", linestyle="--")
+    ax2.axhline(5, color=P.MUTED, linewidth=0.6, linestyle=":", zorder=0)
+    ax2.text(0.97, 5 - 0.1, "$k=5$", ha="right", va="top", fontsize=5.6, color=P.MUTED,
+             transform=ax2.get_yaxis_transform())
     ax.axvspan(0.5 - 0.04, 0.5 + 0.04, color=P.MUTED, alpha=0.18, linewidth=0, zorder=0)
     ax.set_xticks([0, 0.25, 0.5, 0.75, 1])
     ax.set_xticklabels(["0", ".25", ".5", ".75", "1"])
-    ax.set_ylim(0, 5.3)
+    ax.set_ylim(0.4, 0.95)
+    ax2.set_ylim(0, 5.3)
     ax.set_xlabel(r"diversity weight $\lambda$", labelpad=1)
-    ax.set_ylabel("distinct attributes", labelpad=1)
-    ax.tick_params(axis="both", pad=1.5)
+    ax.set_ylabel("ApproxRatio", color=P.BLUE, labelpad=1)
+    ax2.set_ylabel("distinct attributes", color=P.ORANGE, labelpad=2)
+    ax.tick_params(axis="y", colors=P.BLUE, pad=1)
+    ax2.tick_params(axis="y", colors=P.ORANGE, pad=1)
+    ax.tick_params(axis="x", pad=1.5)
+    ax2.grid(False)
+    for a_ in (ax, ax2):
+        a_.spines["right"].set_visible(True)
     fig.tight_layout(pad=0.2)
     out.append(_save(fig, "params_lambda"))
     return out
+
+
+def fig_split() -> Path:
+    """Appendix: ApproxRatio against the share of the budget that goes to the view stage (eps_P / eps, the splits
+    of Experiment E3), mean over the 36 pairs; the default (1/3) shaded (user, 2026-11-29: the split in the appendix)."""
+    import yaml
+    pairs = list(yaml.safe_load((ROOT / "configs" / "experiments.yaml").read_text())["pairs"])
+    e3 = pd.read_csv(ROOT / "results" / "rescored" / "e3.csv")
+    m = _pair_means(e3, "split", "ratio_BF", pairs)
+    xs = [float(k.split("/")[0]) for k in m.index]
+    order = np.argsort(xs)
+    xs, ys = np.asarray(xs)[order], m.values[order]
+    fig, ax = plt.subplots(figsize=(2.3, 1.25))
+    ax.plot(xs, ys, color=P.BLUE, marker="o")
+    ax.set_xscale("log")
+    ax.set_xticks([0.05, 0.1, 0.2, 1 / 3, 0.5])
+    ax.set_xticklabels(["0.05", "0.1", "0.2", "1/3", "0.5"])
+    ax.xaxis.set_minor_formatter(NullFormatter())
+    ax.axvspan(1 / 3 / 1.08, 1 / 3 * 1.08, color=P.MUTED, alpha=0.18, linewidth=0, zorder=0)
+    ax.set_ylim(0.4, 0.7)
+    ax.set_xlabel(r"view-stage share of the budget $\epsilon_P/\epsilon$", labelpad=1)
+    ax.set_ylabel("ApproxRatio", labelpad=1)
+    ax.tick_params(axis="both", pad=1.5)
+    fig.tight_layout(pad=0.2)
+    return _save(fig, "split")

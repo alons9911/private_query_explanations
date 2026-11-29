@@ -210,17 +210,17 @@ All $36$ pairs & 0.72 & 0.62 & 0.92 & 0.08 & 0.88 & 0.75 (0.36) & 0.20 & 0.18 & 
 
 \begin{figure}[t]
 \centering
-\begin{subfigure}{0.6\linewidth}
+\begin{subfigure}{0.5\linewidth}
 \includegraphics[width=\linewidth]{figures/exp/params_tau.pdf}
 \caption{Against $\tau$.}
 \label{fig:params-tau}
 \end{subfigure}\hfill
-\begin{subfigure}{0.38\linewidth}
+\begin{subfigure}{0.48\linewidth}
 \includegraphics[width=\linewidth]{figures/exp/params_lambda.pdf}
 \caption{Against $\lambda$.}
 \label{fig:params-lambda}
 \end{subfigure}
-\caption{The effect of $\tau$ and $\lambda$ on \sys{}, as the mean over the $36$ pairs, with the defaults shaded: (a)~the ApproxRatio against \NonPrivOpt{} (left axis) and the coverage (right axis), where $\tau=\mathrm{all}$ retains every view, and (b)~the number of distinct explanation attributes per release.}
+\caption{The effect of $\tau$ and $\lambda$ on \sys{}, as the mean over the $36$ pairs, with the defaults shaded: (a)~the ApproxRatio against \NonPrivOpt{} (left axis) and the coverage (right axis), where $\tau=\mathrm{all}$ retains every view, and (b)~the ApproxRatio (left axis) and the number of distinct explanation attributes per release (right axis).}
 \label{fig:params}
 \end{figure}
 % Replaced by Figure~\ref{fig:params} and the text (user, 2026-11-29):
@@ -310,8 +310,8 @@ Individual views rarely coincide, because many views are near-duplicates, such a
 
 \paratitle{The remaining parameters behave as designed.}
 Increasing $\tau$ raises the ApproxRatio toward that of \SingleStage{} and lowers the coverage toward that of \NonPrivOpt{} (Figure~\added{\ref{fig:params-tau}}), so $\tau$ sets the trade-off between score and coverage that Section~\ref{subsec:two-stages} leaves open.
-The equal budget split is as good as any split that we tried, and only view-stage shares of $10\%$ or less lower the ApproxRatio\added{ (to $0.57$ at $10\%$ and $0.50$ at $5\%$, against $0.63$ at the default)}, because the view stage then retains fewer of the exact top-$\tau$ views.
-Decreasing $\lambda$ raises the number of distinct attributes per release from $2.5$ to $4.9$ at no cost in ApproxRatio\added{ (Figure~\ref{fig:params-lambda}; the ApproxRatio stays between $0.62$ and $0.63$)}, so $\lambda$ controls diversity almost for free.
+\added{The equal budget split is as good as any split that we tried (\ifpaper see the full version~\cite{fullversion}\else \Cref{app:exp-details}\fi).}
+Decreasing $\lambda$ raises the number of distinct attributes per release from $2.5$ to $4.9$ at no cost in ApproxRatio\added{ (Figure~\ref{fig:params-lambda})}, so $\lambda$ controls diversity almost for free.
 
 \paratitle{More budget and more smoothing help up to the level of the noise-free algorithm.}
 The ApproxRatio rises steeply with $\epsilon$ up to $\epsilon=1$ and then levels off (Figure~\added{\ref{fig:quality-eps}}).
