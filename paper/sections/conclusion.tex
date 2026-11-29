@@ -1,15 +1,13 @@
 \section{Conclusion}
 \label{sec:conclusion}
 
-We identified a novel intervention to diversify (according to user-input constraints) the output of top-$k$ queries by refining the selection predicates of the input query. Furthermore,. we recognized the importance of maintaining the user's intent as best as possible when searching for such a refinement. Towards this end, we developed a framework that can find the closest refinement for various distance measures that satisfy the user's desired constraints. 
-%We based our solution on the notion of {\it lineage} from the provenance literature, which we combined with mixed-integer linear programming to efficiently find the best approximation refinement in an otherwise large search space. 
-We introduced optimizations in order to make our framework practical for datasets of real-life scale. We demonstrated this with a suite of experiments, showing our framework's scaling capability and the usefulness of our optimizations. In the future, this problem could be extended to find refinements that remain diverse even after adding new data. This way, the refinement may explain some underlying bias of the query instead of fitting to the original data. \revmulti{Extending our model to richer classes of queries presents further interesting directions as we discussed in \Cref{sec:search}.} 
-% Extension to union is straightforward as noted in \Cref{sec:background}, while extension to subqueries would prove more challenging. Such an extension would need to treat the fact that making refinements to the predicates of the subqueries may change the relative order of the tuples.}
+\added{We presented \sys{}, a framework that explains how a query refinement changes the selected population while preserving the privacy of the individuals in the data.
+\sys{} releases noisy histograms of the outputs of the two queries on views and attributes that it selects privately, in two stages: a view stage that retains representative views that cover much of the outputs, and an explanation stage that selects among their candidates by a smoothed measure of the difference between the outputs, so that each stage is calibrated to the sensitivity of its own score.
+We showed that without noise the explanation stage computes the optimum over the retained views, that \sys{} is differentially private, and that the framework extends to contrasts between groups and to consistent query answering.
+On six datasets and $36$ refinements, a release at $\epsilon=1$ keeps $88\%$ of the utility of its noise-free counterpart, the view stage doubles the coverage of the explained views, and privacy adds no measurable running time.}
 
-% that this type of intervention is reasonably effective.
-% \subsubsection*{Future work}
-% \felix{13/10 draft}
-% While the refinements made by our framework work with the existing data, ideally the refinement should maintain a similar level of deviation from the set of constraints as new data is added. Were this the case, it means that the refinement made identified some underlying bias in the query, rather than fitting it to the existing data. We believe that this framework could be extended to produce refinements that are robust to new data in attempt to better capture any underlying biases.
-
-% \resolve{Until here (October -- draft)} 
-% {\color{red}\hrule}
+\added{Several directions remain open.
+The view stage ranks views without the interestingness of their candidates, which costs $28\%$ of the non-private optimum, and a private bound on the best candidate of a view could narrow this gap.
+Attributes with hundreds of values attract the explanations, and grouping their values privately would make the explanations easier to read.
+Extending \sys{} beyond selection queries, for instance to joins, requires a sensitivity analysis across tables, as for other private explanation frameworks~\cite{TaoGMR22}.
+Finally, a user study would show how analysts use the released histograms to understand a refinement.}

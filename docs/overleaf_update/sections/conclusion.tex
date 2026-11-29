@@ -1,0 +1,13 @@
+\section{Conclusion}
+\label{sec:conclusion}
+
+\added{We presented \sys{}, a framework that explains how a query refinement changes the selected population while preserving the privacy of the individuals in the data.
+\sys{} releases noisy histograms of the outputs of the two queries on views and attributes that it selects privately, in two stages: a view stage that retains representative views that cover much of the outputs, and an explanation stage that selects among their candidates by a smoothed measure of the difference between the outputs, so that each stage is calibrated to the sensitivity of its own score.
+We showed that without noise the explanation stage computes the optimum over the retained views, that \sys{} is differentially private, and that the framework extends to contrasts between groups and to consistent query answering.
+On six datasets and $36$ refinements, a release at $\epsilon=1$ keeps $88\%$ of the utility of its noise-free counterpart, the view stage doubles the coverage of the explained views, and privacy adds no measurable running time.}
+
+\added{Several directions remain open.
+The view stage ranks views without the interestingness of their candidates, which costs $28\%$ of the non-private optimum, and a private bound on the best candidate of a view could narrow this gap.
+Attributes with hundreds of values attract the explanations, and grouping their values privately would make the explanations easier to read.
+Extending \sys{} beyond selection queries, for instance to joins, requires a sensitivity analysis across tables, as for other private explanation frameworks~\cite{TaoGMR22}.
+Finally, a user study would show how analysts use the released histograms to understand a refinement.}
