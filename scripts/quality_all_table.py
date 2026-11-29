@@ -32,7 +32,7 @@ for m in M:
     q[f"vsnpp_{m}"] = q[f"ratio_{s}"] / q.ratio_NonPrivate  # per pair, as the chapter's column
 by = q.groupby("dataset").mean(numeric_only=True).reindex(ORDER)
 by.loc["all"] = q.mean(numeric_only=True)
-METRICS = [("ratio", r"ApproxRatio vs.\ \NonPrivOpt{}"), ("vsnpp", r"vs.\ \NonPrivPEEQ{}"),
+METRICS = [("ratio", r"ApproxRatio vs.\ \NonPrivOpt{}"), ("vsnpp", r"ApproxRatio vs.\ \NonPrivPEEQ{}"),
            ("attr", "Attribute@k"), ("cov", "Coverage")]
 
 
@@ -68,7 +68,7 @@ def part(metrics, top: bool) -> list[str]:
          " & " + " & ".join(r"\multicolumn{9}{c}{" + h + "}" for _, h in metrics) + r" \\",
          "".join(r"\cmidrule(%s){%d-%d}" % ("lr" if i < len(metrics) - 1 else "l", 2 + 9 * i, 10 + 9 * i)
                  for i in range(len(metrics))),
-         *([" & " + " & ".join(r"\multicolumn{4}{c}{private} & \multicolumn{5}{c}{non-private (references)}"
+         *([" & " + " & ".join(r"\multicolumn{4}{c}{private} & \multicolumn{5}{c}{non-private}"
                                for _ in metrics) + r" \\",
             "".join(r"\cmidrule(lr){%d-%d}\cmidrule(lr){%d-%d}" % (2 + 9 * i, 5 + 9 * i, 6 + 9 * i, 10 + 9 * i)
                     for i in range(len(metrics)))] if "group" in FLAGS else []),
