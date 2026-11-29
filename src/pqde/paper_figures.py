@@ -616,12 +616,15 @@ def _kfmt(v, _):
 
 
 def fig_cases_compact(mode: str = "pair", top: int | None = None, width: float = 7.05, name: str = "cases",
-                      cases=("A2", "ACS_Q1C1", "CO1"), max_bins: int = 6, subdir: str = "e1") -> Path:
+                      cases=("A2", "ACS_Q1C1", "CO1"), max_bins: int = 6, subdir: str = "e1",
+                      rank: str = "score") -> Path:
     """All case studies in one figure, one row per pair and one small panel per explanation of release 1.
 
     mode="pair": the released histograms of Q1 and Q2 side by side, exact counts as ticks.
     mode="change": one bar per bin, the released change Q2 - Q1 (orange: more in Q2, blue: more in Q1),
-    the exact change as a tick.  ``top``: only the explanations in the most releases (in release order).
+    the exact change as a tick.  ``top``: only the ``top`` explanations of release 1 (in release order), ranked
+    by ``rank``: "score" = their utility (HD_gamma times the diversity discount; user, 2026-11-29: the most
+    insightful), "releases" = the share of releases that contain them.
     The number of releases with the same explanation is a badge in the corner of each panel.
     """
     reps = {pid: json.loads((RES / subdir / pid / "report.json").read_text()) for pid in cases}
@@ -629,7 +632,9 @@ def fig_cases_compact(mode: str = "pair", top: int | None = None, width: float =
     for pid, rep in reps.items():
         ex = rep["explanations"]
         if top:
-            keep = sorted(ex, key=lambda e: -e.get("share_of_releases_with_this_explanation", 0))[:top]
+            key = ((lambda e: -e["utility"]) if rank == "score"
+                   else (lambda e: -e.get("share_of_releases_with_this_explanation", 0)))
+            keep = sorted(ex, key=key)[:top]
             ex = [e for e in ex if e in keep]
         sel[pid] = ex
     ncol = max(len(v) for v in sel.values())

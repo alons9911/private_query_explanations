@@ -46,3 +46,7 @@ experiments.tex: Summary ("ut explains views that hold twice as much of both out
 ערך חדש לפני ה-coverage של PEEQ בכל שורה (Adult 0.21, ACSIncome 0.10, Tax 0.24, COMPAS 0.45, Law 0.21, MEPS 0.11, All 0.20),
 ופסקת ה-view stage ("\added{(from $0.10$ to $0.20$ without noise and $0.18$ with it)}").
 מקור הערכים: results/rescored/quality_all.csv.
+
+# שינוי 6: איור ה-case studies לפי הציון (top-2 לפי HD_gamma ולא לפי מספר ה-releases), 2026-11-29
+להעלות את paper/figures/exp/cases_top2.pdf החדש במקום הקיים ב-figures/exp/ (ב-A2: workclass במקום relationship; C1 לא השתנה).
+experiments.tex, בכיתוב של Figure 4: "the two that recur in the most releases." -> "the two with the largest $\HD_\gamma$."
