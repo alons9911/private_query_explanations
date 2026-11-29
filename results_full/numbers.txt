@@ -1,0 +1,60 @@
+
+######## pairs of the paper (ours and Healthcare; the Erica copies of Adult and COMPAS are out, user 2026-11-28): 40 pairs
+E5 pairs measured: 40
+E5 mean over pairs of the median time (s):
+method            PRIV_EXPL  OPT_PRIV_EXPL     B1    B2    OPT  SINGLE_STAGE  EXH_ALL  EXH_NAIVE
+dataset                                                                                         
+adult                 0.564         0.0581  0.564  1.83  0.182         0.175     1.41    1.8e+03
+acsincome              23.8           2.77   23.8  24.9   9.26          9.24     10.3    1.8e+03
+tax                    3.66          0.374   3.65   4.4   1.08          1.05     1.84    1.8e+03
+compas                0.114         0.0201  0.114  1.27 0.0385        0.0397     1.19    1.8e+03
+law                   0.186         0.0286  0.185 0.577 0.0621        0.0638    0.457    1.8e+03
+meps                  0.347         0.0537  0.347  1.53  0.126         0.124      1.3    1.8e+03
+healthcare_erica     0.0406         0.0057 0.0404 0.349  0.016        0.0166    0.334    1.8e+03
+OptPEEQ speedup per pair: 5.3-11.2x, median 7.3x
+OPT / PEEQ per pair: 0.27-0.42, median 0.35
+SINGLE_STAGE / PEEQ per pair: 0.28-0.42, median 0.36
+EXH_ALL / Exhaustive per pair (no timeout): 0.39-1.00, median 0.78
+EXH_NAIVE at the defaults, extrapolated (years, median over pairs): {'adult': '1.07e+04', 'acsincome': '6.13e+03', 'tax': '1.16e+05', 'compas': '50.9', 'law': '157', 'meps': '359', 'healthcare_erica': '16.9'}
+identical releases (PEEQ vs OptPEEQ): 400/400 runs, 40 pairs
+E4 pairs measured: 40; sweeps: {'data_fraction': 38, 'epsilon': 38, 'gamma_mult': 38, 'k': 40, 'tau': 38, 'view_fraction': 38}
+B2 at k=6: per pair 5.75-58.6 s
+B2 at k=7: per pair 139-1.05e+03 s
+B2: first k at the limit by dataset: {'adult': 8.0, 'acsincome': 8.0, 'tax': 8.0, 'compas': 8.0, 'law': 8.0, 'meps': 8.0, 'healthcare_erica': 8.0}
+EXH_ALL at k=6: per pair 5.76-43.2 s
+EXH_ALL at k=7: per pair 141-1.04e+03 s
+EXH_ALL: first k at the limit by dataset: {'adult': 8.0, 'acsincome': 8.0, 'tax': 8.0, 'compas': 8.0, 'law': 8.0, 'meps': 8.0, 'healthcare_erica': 8.0}
+EXH_NAIVE measured (s) by k: {1.0: {'median': 0.15, 'max': 11.305}, 2.0: {'median': 10.545, 'max': 36.375}, 3.0: {'median': 1079.303, 'max': 1230.282}}
+EXH_NAIVE extrapolated (years, median) by k: {3: '0.00105', 4: '2.53', 5: '5.33e+03', 6: '9.27e+06', 7: '1.4e+10', 8: '1.7e+13', 10: '2.36e+19'}
+growth view_fraction 0.1 -> 1.0: {'PRIV_EXPL': '6.15-10.92x (median 8.47)', 'OPT_PRIV_EXPL': '0.95-1.76x (median 1.33)', 'OPT': '6.21-11.70x (median 8.36)', 'SINGLE_STAGE': '6.34-11.73x (median 8.33)', 'B1': '6.18-10.92x (median 8.35)'}
+growth data_fraction 0.1 -> 1.0: {'PRIV_EXPL': '1.06-13.21x (median 3.37)', 'OPT_PRIV_EXPL': '1.03-12.69x (median 4.65)', 'OPT': '1.01-19.28x (median 2.70)', 'SINGLE_STAGE': '1.01-18.93x (median 2.74)', 'B1': '1.06-13.06x (median 3.36)'}
+growth tau 15 -> -1: {'PRIV_EXPL': '1.16-1.52x (median 1.34)', 'OPT_PRIV_EXPL': '2.55-5.11x (median 3.62)', 'B1': '1.16-1.51x (median 1.33)'}
+E7 k=7 B2: first |Attrs| at the limit: {'adult': 11, 'acsincome': 11, 'compas': 11, 'meps': 12} (largest |Attrs|: {'adult': 13, 'acsincome': 12, 'tax': 10, 'compas': 13, 'law': 8, 'meps': 14, 'healthcare_erica': 8})
+E7 k=7 EXH_ALL: first |Attrs| at the limit: {'adult': 11, 'acsincome': 11, 'compas': 11, 'meps': 11} (largest |Attrs|: {'adult': 13, 'acsincome': 12, 'tax': 10, 'compas': 13, 'law': 8, 'meps': 14, 'healthcare_erica': 8})
+
+######## Healthcare: 4 pairs
+E5 pairs measured: 4
+E5 mean over pairs of the median time (s):
+method            PRIV_EXPL  OPT_PRIV_EXPL     B1    B2   OPT  SINGLE_STAGE  EXH_ALL  EXH_NAIVE
+dataset                                                                                        
+healthcare_erica     0.0406         0.0057 0.0404 0.349 0.016        0.0166    0.334    1.8e+03
+OptPEEQ speedup per pair: 6.9-7.3x, median 7.1x
+OPT / PEEQ per pair: 0.37-0.41, median 0.40
+SINGLE_STAGE / PEEQ per pair: 0.39-0.42, median 0.41
+EXH_ALL / Exhaustive per pair (no timeout): 0.93-1.00, median 0.95
+EXH_NAIVE at the defaults, extrapolated (years, median over pairs): {'healthcare_erica': '16.9'}
+identical releases (PEEQ vs OptPEEQ): 40/40 runs, 4 pairs
+E4 pairs measured: 4; sweeps: {'data_fraction': 3, 'epsilon': 3, 'gamma_mult': 3, 'k': 4, 'tau': 3, 'view_fraction': 3}
+B2 at k=6: per pair 5.75-7.69 s
+B2 at k=7: per pair 139-166 s
+B2: first k at the limit by dataset: {'healthcare_erica': 8.0}
+EXH_ALL at k=6: per pair 5.76-7.55 s
+EXH_ALL at k=7: per pair 141-164 s
+EXH_ALL: first k at the limit by dataset: {'healthcare_erica': 8.0}
+EXH_NAIVE measured (s) by k: {1.0: {'median': 0.018, 'max': 0.035}, 2.0: {'median': 0.962, 'max': 1.259}, 3.0: {'median': 1079.303, 'max': 1230.282}}
+EXH_NAIVE extrapolated (years, median) by k: {4: '0.0267', 5: '16', 6: '7.73e+03', 7: '3.84e+06', 8: '1.43e+09', 10: '1.6e+14'}
+growth view_fraction 0.1 -> 1.0: {'PRIV_EXPL': '7.65-8.23x (median 7.93)', 'OPT_PRIV_EXPL': '1.29-1.37x (median 1.33)', 'OPT': '6.21-8.52x (median 8.09)', 'SINGLE_STAGE': '7.09-8.22x (median 7.91)', 'B1': '7.79-8.29x (median 7.99)'}
+growth data_fraction 0.1 -> 1.0: {'PRIV_EXPL': '1.06-1.11x (median 1.08)', 'OPT_PRIV_EXPL': '1.03-1.15x (median 1.05)', 'OPT': '1.05-1.14x (median 1.08)', 'SINGLE_STAGE': '1.01-1.08x (median 1.07)', 'B1': '1.06-1.11x (median 1.08)'}
+growth tau 15 -> -1: {'PRIV_EXPL': '1.35-1.51x (median 1.44)', 'OPT_PRIV_EXPL': '3.68-4.13x (median 3.88)', 'B1': '1.35-1.48x (median 1.45)'}
+E7 k=7 B2: first |Attrs| at the limit: {} (largest |Attrs|: {'healthcare_erica': 8})
+E7 k=7 EXH_ALL: first |Attrs| at the limit: {} (largest |Attrs|: {'healthcare_erica': 8})
