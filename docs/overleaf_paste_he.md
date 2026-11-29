@@ -33,3 +33,8 @@
 
 introduction.tex: שתי השורות "\item \textcolor{blue}{We evaluate \sys{} on seven datasets ..." ו-"\ag{Alon: align this item ..." מוחלפות ב-\item \added{...} חדש וב-% (addressed) של ההערה (נוסח מלא בצ'אט ובהיסטוריה).
 הערה: המספר 86% הוא יחס הממוצעים (0.62/0.72). ממוצע היחסים לכל זוג, שהערת AG על Table 2 מבקשת, הוא 0.88 (חציון 0.94).
+
+# שינוי 4: מחיר הפרטיות כממוצע של היחסים לכל זוג (הערות AG), 0.86 -> 0.88, 2026-11-29
+הנוסח המדויק ובדיקה על עותק: scripts/paste_edits_privacy.py (אחרי scripts/paste_edits_cases.py).
+experiments.tex: Summary, כיתוב Table 2, ארבעה ערכים בעמודה (ACSIncome 0.78, Tax 0.96, MEPS 0.74, All 0.88), ההערה של AG,
+פסקת "Privacy costs little". introduction.tex: ה-bullet החדש עם 88%. abstract.tex: משפט התוצאות.
