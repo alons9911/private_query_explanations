@@ -3,6 +3,7 @@
 # Running time: RT_BASE (default results_preview; the full run replaces it; Healthcare is out, 2026-11-29). The
 # runtime grid also draws TopTauExhaustive (EXH_TOPTAU) from the supplementary run
 # TOPTAU (default results_toptau): its rows are added to a derived copy, results_fig/e4 (not committed).
+# runtime_grid.pdf: Adult, ACSIncome and COMPAS (chapter); runtime_grid_all.pdf: all six datasets (appendix).
 # Quality and view stage: results/ (the accuracy runs).
 # Usage: scripts/draw_chapter_figures.sh [quality|view_stage|runtime_grid|attrs|candidates ...]
 #        (default: quality view_stage runtime_grid attrs)
@@ -25,10 +26,10 @@ b = pd.read_csv(f"{tt}/e4/raw/runtime.csv", low_memory=False)
 pd.concat([a, b[b.method == "EXH_TOPTAU"]], ignore_index=True).to_csv("results_fig/e4/raw/runtime.csv", index=False)
 PY
         env PQDE_RESULTS=results_fig PQDE_RT_METHODS=$METHODS,EXH_TOPTAU $RT_ENV \
-            PYTHONPATH=src python3 -c "from pqde import paper_figures as F; print(F.fig_runtime_grid())"
+            PYTHONPATH=src python3 -c "from pqde import paper_figures as F; print(F.fig_runtime_grid(datasets=['adult', 'acsincome', 'compas'])); print(F.fig_runtime_grid(name='runtime_grid_all'))"
       else
         env PQDE_RESULTS="$RT_BASE" PQDE_RT_METHODS=$METHODS $RT_ENV \
-            PYTHONPATH=src python3 -c "from pqde import paper_figures as F; print(F.fig_runtime_grid())"
+            PYTHONPATH=src python3 -c "from pqde import paper_figures as F; print(F.fig_runtime_grid(datasets=['adult', 'acsincome', 'compas'])); print(F.fig_runtime_grid(name='runtime_grid_all'))"
       fi ;;
     attrs)
       env PQDE_RESULTS="$RT_BASE" PQDE_RT_METHODS=$METHODS $RT_ENV \

@@ -256,7 +256,10 @@ def _rt_panel(ax, sub: pd.DataFrame, x: str, logx: bool, limit: float, logy: boo
         _logx(ax, sub[x])
 
 
-def fig_runtime_grid(raw_path: Path | None = None) -> Path:
+def fig_runtime_grid(raw_path: Path | None = None, datasets: list[str] | None = None,
+                     name: str = "runtime_grid") -> Path:
+    """Running time against each parameter, one row per dataset. ``datasets``: only these rows (in DS_ORDER);
+    the chapter shows Adult, ACSIncome and COMPAS and the appendix all six (user, 2026-11-29)."""
     raw = pd.read_csv(raw_path or RES / "e4" / "raw" / "runtime.csv")
     raw = _drop(raw).copy()
     # tau = "all" is |P| of each pair, which differs between the pairs of a dataset (contrasts drop
@@ -268,6 +271,8 @@ def fig_runtime_grid(raw_path: Path | None = None) -> Path:
     limit = float(json.loads((RES / "e4" / "metadata.json").read_text()).get("timeout_s", 60)) \
         if (RES / "e4" / "metadata.json").exists() else 60.0
     dss = _datasets(pts) + [d for d in RT_EXTRA if d in set(pts.dataset)]
+    if datasets:
+        dss = [d for d in dss if d in datasets]
     keep = os.environ.get("PQDE_RT_SWEEPS")  # e.g. k,data_fraction,view_fraction,tau (eps, gamma: no effect on time)
     sweeps = [s for s in SWEEPS if s[0] in set(pts.sweep) and (not keep or s[0] in keep.split(","))]
     EXH = ["B2", "EXH_ALL", "EXH_NAIVE", "EXH_TOPTAU"]
@@ -339,7 +344,7 @@ def fig_runtime_grid(raw_path: Path | None = None) -> Path:
     fig.tight_layout(h_pad=0.15, w_pad=0.3, rect=(0, 0, 1, top))
     fig.legend(handles, labels, loc="upper center", ncol=-(-len(labels) // rows), bbox_to_anchor=(0.5, 1.0),
                handlelength=1.6, columnspacing=1.0)
-    return _save(fig, "runtime_grid")
+    return _save(fig, name)
 
 
 # ----------------------------------------------------------------------------- E5: methods, B2 growth

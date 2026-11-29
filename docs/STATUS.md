@@ -258,3 +258,5 @@ point); dense sweeps; 22 runtime pairs; eps up to 20; E1 with 10 releases.
 * 2026-11-29: Healthcare out of the experiments (user, after the meeting with the advisors): 6 datasets, 36 pairs
   (26 ours + 10 ACSIncome of Erica). Table 1 row, pairs/attributes tables, appendix text and the runtime-grid row
   removed (commented out); runtime numbers recomputed on the 36 pairs (scripts/runtime_numbers.py).
+* 2026-11-29: Figure 7 (running time) shows Adult, ACSIncome and COMPAS (user's choice); the full grid of the six
+  datasets is Figure 9 in Appendix C (runtime_grid_all.pdf), and the text says the other three show the same trends.
