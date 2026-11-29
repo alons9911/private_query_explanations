@@ -78,22 +78,27 @@ An explanation has no ground truth, so we measure each release against reference
 Unless stated otherwise, we use all of $D$ and all views with $k=5$, $\lambda=0.5$, $\epsilon=1$ split equally, $\gamma_R=N/100$, $\tau=15$, $\gamma$ by Eq.~\eqref{eq:gamma-rule} (between $144$ and $150$), and $\bar N=|D|$.
 Each accuracy point averages $40$ runs per pair and then the pairs of a dataset, or all $36$ pairs with equal weight where stated.
 We implemented all methods in Python~3.13 with Pandas and NumPy and timed them on machines with four cores of an Intel Xeon CPU at $2.3$\,GHz and $16$\,GB of RAM, with ten runs per point and a limit of $30$ minutes per run\ifpaper\else{} (\Cref{app:exp-details} gives the timing protocol)\fi.
-\alon{The running times below come from a preview run: three runs per point, and \ExhTopK{} also stops after its first block when it says it would need more than twice the time left. The full run (ten runs per point) replaces them.}
 
 % ---------------------------------------------------------------
 \subsection{Case Studies}
 \label{sec:usecase-results}
 
 We study three refinements, A2 (Adult, the running example), S1 (ACSIncome, from Erica) and C1 (COMPAS), and make ten releases of each at the defaults.
-Figure~\ref{fig:cases} shows the explanations of the first release of each.
+\added{Figure~\ref{fig:cases} shows two explanations of the first release of A2 and of C1\ifpaper\else, and Figure~\ref{fig:cases-all} in \Cref{app:exp-details} shows all five explanations of the three case studies\fi.}\yuval{Include the queries for the use case?}
 
-\begin{figure*}[t]
+% \begin{figure*}[t]
+% \centering
+% \includegraphics[width=\linewidth]{figures/exp/cases.pdf}
+% \caption{The five explanations of the first of ten releases of A2 (Adult, the running example, top row), S1 (ACSIncome, from Erica, middle row) and C1 (COMPAS, bottom row). Bars show the released histograms of $Q_1$ and $Q_2$ and ticks the exact counts, which are not released, for at most the six bins with the largest exact difference. The number at the top right of each panel counts the releases that contain the same explanation. The occupation groups of S1 are office and administrative support (OASO), management (MBSA), sales (SRO), healthcare practitioners (HPTO), business operations (BOS), and computer and mathematical occupations (CMO).}
+% \label{fig:cases}\label{fig:case-a2}\label{fig:case-acs}\label{fig:case-co1}
+% \end{figure*}
+\begin{figure}[t]
 \centering
-\includegraphics[width=\linewidth]{figures/exp/cases.pdf}
-\caption{The five explanations of the first of ten releases of A2 (Adult, the running example, top row), S1 (ACSIncome, from Erica, middle row) and C1 (COMPAS, bottom row). Bars show the released histograms of $Q_1$ and $Q_2$ and ticks the exact counts, which are not released, for at most the six bins with the largest exact difference. The number at the top right of each panel counts the releases that contain the same explanation. The occupation groups of S1 are office and administrative support (OASO), management (MBSA), sales (SRO), healthcare practitioners (HPTO), business operations (BOS), and computer and mathematical occupations (CMO).}
-\label{fig:cases}\label{fig:case-a2}\label{fig:case-acs}\label{fig:case-co1}
-\end{figure*}
-\ag{Alon: please regenerate Figure~\ref{fig:cases} to show only the top-2 explanations of each of the two strongest use cases (we suggest A2 and C1), as a compact figure.}
+\includegraphics[width=\linewidth]{figures/exp/cases_top2.pdf}
+\caption{\added{Two explanations of the first of ten releases of A2 (Adult, the running example, top row) and C1 (COMPAS, bottom row), the two that recur in the most releases. Bars show the released histograms of $Q_1$ and $Q_2$ and ticks the exact counts, which are not released, for at most the six bins with the largest exact difference. The number at the top right of each panel counts the releases that contain the same explanation.\ifpaper\else{} Figure~\ref{fig:cases-all} in \Cref{app:exp-details} shows all five explanations of the three case studies.\fi}}
+\label{fig:cases}\label{fig:case-a2}\label{fig:case-co1}
+\end{figure}
+% \ag{Alon: please regenerate Figure~\ref{fig:cases} to show only the top-2 explanations of each of the two strongest use cases (we suggest A2 and C1), as a compact figure.}
 
 \paratitle{The refinement of A2 reshapes the Master's holders.}
 In the running example, the refinement replaces the Bachelor's holders who work long hours with Master's holders who work fewer hours.
@@ -109,6 +114,8 @@ The analyst thus learns who was added, which the change of a single predicate do
 In C1, the refinement lowers the threshold on prior convictions so that the share of Caucasian defendants exceeds $30\%$.
 Six of the ten releases explain the added defendants by age, risk score and race, and show that they are younger and have lower risk scores than those of $Q_1$.
 The mean risk score of the output therefore falls from $6.89$ to $5.49$ because of who is counted, not because any defendant's risk changed.
+
+
 
 % CQA and contrast case studies, out of the experiments for now:
 % \begin{figure*}[t]
@@ -204,14 +211,14 @@ Distinct attributes & 4.9 & 4.7 & 4.3 & 3.5 & 2.5 &&&&&\\
 \begin{figure*}[t]
 \centering
 \includegraphics[width=\linewidth]{figures/exp/attrs.pdf}
-\caption{Effect of the number of explanation attributes, taken as the first $|\Attrs|$ attributes of ten random orders of all attributes\ifpaper\else{} of Table~\ref{tab:attributes}\fi. The top row shows the running time (median of ten runs, dashed for \ExhTopK{} at $k=7$), and the bottom row the ApproxRatio and attribute@k of \sys{} against \NonPrivOpt{} over the same attributes.\alon{Top row from the preview run: three orders.}}
+\caption{Effect of the number of explanation attributes, taken as the first $|\Attrs|$ attributes of ten random orders of all attributes\ifpaper\else{} of Table~\ref{tab:attributes}\fi. The top row shows the running time (median of ten runs, dashed for \ExhTopK{} at $k=7$), and the bottom row the ApproxRatio and attribute@k of \sys{} against \NonPrivOpt{} over the same attributes.}
 \label{fig:attrs}
 \end{figure*}
 
 \begin{figure*}[t]
 \centering
 \includegraphics[width=\linewidth]{figures/exp/runtime_grid.pdf}
-\caption{End-to-end running time in seconds (median of ten runs, mean over the pairs) when one parameter varies. The parameter $k$ appears twice, once for the main methods (first column) and once on a logarithmic axis for the exhaustive searches (second column), where crosses mark runs stopped at $30$ minutes. The parameters $\epsilon$ and $\gamma$ do not change the time.\alon{Preview run (three runs per point). Decide which methods to show: \NonPrivPEEQ{} coincides with \sys{}, and \SingleStage{} with \NonPrivOpt{}.}}
+\caption{End-to-end running time in seconds (median of ten runs, mean over the pairs) when one parameter varies. The parameter $k$ appears twice, once for the main methods (first column) and once on a logarithmic axis for the exhaustive searches (second column), where crosses mark runs stopped at $30$ minutes. The parameters $\epsilon$ and $\gamma$ do not change the time.\alon{Decide which methods to show: \NonPrivPEEQ{} coincides with \sys{}, and \SingleStage{} with \NonPrivOpt{}.}}
 \label{fig:scalability}
 \end{figure*}
 
@@ -252,8 +259,8 @@ Attributes with hundreds of values, however, take most of the explanations, such
 
 Privacy adds no measurable running time, since \sys{} and \NonPrivPEEQ{} are within $2\%$ of each other on every pair and almost all of their time is the computation of usefulness that they share (Figures~\ref{fig:scalability} and~\ref{fig:attrs}, top).
 As Section~\ref{subsec:complexity-analysis} predicts, the time of \sys{} is linear in $N$ and $|\views|$ and flat in $k$ and $|\Attrs|$.
-At the defaults, \sys{} takes under half a second on five of the seven datasets and $24$\,s on ACSIncome, which has $1.7$ million tuples.
-\BatchPEEQ{} releases the same explanations about eight times faster, because it computes the statistics of all views on the same attributes in one pass.
+At the defaults, \sys{} takes at most $0.6$\,s on five of the seven datasets and $24$\,s on ACSIncome, which has $1.7$ million tuples.
+\BatchPEEQ{} releases the same explanations about seven times faster, because it computes the statistics of all views on the same attributes in one pass.
 The exhaustive searches do not scale, and \ExhTopK{}, \ExhPEEQ{} and \ExhAll{} exceed the $30$-minute limit from $k=8$, $k=6$ and $k=3$, respectively.
 % Detailed numbers (preview run), left out of the text for space; the full run updates them.
 % ExhPEEQ (TopTauExhaustive, every candidate of the retained views; supplementary run results_toptau, 10 runs per point, the 40 pairs):
