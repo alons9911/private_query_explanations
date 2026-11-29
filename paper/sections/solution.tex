@@ -15,46 +15,17 @@ The second is sensitivity.
 By the product rule, the change of a product includes the change of each factor multiplied by the \emph{value} of the others, so the sensitivity of the combined score is governed by the largest value that the view-level measures can take, which is close to $2$, whereas the differences between actual candidates are scaled by the values that these measures take on their views, for instance $0.068\cdot0.80\approx0.054$ for the Master's view of the running example.
 The noise of every round would thus double, while the differences that it has to resolve would shrink by more than an order of magnitude.
 
-\paratitle{Two stages.}
-Our solution rests on the observation that the four measures live at two levels.
-Representativeness and coverage depend on the view alone, whereas interestingness and diversity depend on the attribute.
-\sys{} therefore selects in two stages, each a private mechanism of its own that is calibrated to the sensitivity of its own score.
-The \emph{view stage} scores each view by its \emph{usefulness}, the product of the two view-level measures,
-\begin{equation}
-\Use(p,Q_1,Q_2,D)= \Rep_{\gamma_R}(p,D)\cdot \Cov(p,Q_1,Q_2,D),
-\label{eq:usefulness-proxy}
-\end{equation}
-and privately retains the $\tau$ most useful views.
-The product requires a view to be both typical and well covered.
-It also keeps the sensitivity of the stage low (Section~\ref{subsec:dp-proof}), because the views on which smoothed representativeness is unstable are the small ones, and on those coverage is close to zero.
-The \emph{explanation stage} then runs $k$ rounds over the candidates of the retained views only.
-In round $i$, it scores a candidate $c=(p,A)$ by
-\begin{equation}
-\widetilde{U}_i(D;c)=\HD_{\gamma}(D;p,A,Q_1,Q_2)\cdot \DivS(A,S_{i-1}),
-\label{eq:selection-utility}
-\end{equation}
-where $S_{i-1}$ is the set of explanations released in the first $i-1$ rounds, privately selects one candidate, and releases its two noisy histograms.
-The factor $\DivS$ is determined by what was already released, so it does not inflate the sensitivity.
-The split reduces the number of candidates from $|\views|\cdot|\Attrs|$ to $\tau\cdot|\Attrs|$, from $10{,}520$ to $150$ in the running example, and no score multiplies a view-level measure by a candidate-level one.
-Its price is that the view stage ranks by usefulness, into which no interestingness score enters, so a view of moderate usefulness that hosts a very interesting explanation may be dropped.
-We do not bound this loss analytically, and Section~\ref{subsec:quality} measures it.
-
-\subsection{Explanation Generation}
-\label{subsec:explanation-generation}
-
-Algorithm~\ref{alg:main} implements the view stage and calls Algorithm~\ref{alg:topk} for the explanation stage.
-We describe both, explain how their parameters are set, and trace them on the running example.
-
+% the two algorithms are placed here so that LaTeX puts them at the top of the next page (layout only)
 \begin{algorithm}[t]
 \caption{Private-Queries-Diff-Top-$k$-Explanation}
 \label{alg:main}
 \begin{algorithmic}[1]
-\Require Private dataset $D$; queries $Q_1,Q_2$; views $\mathcal{P}$; explanation attributes $\Attrs\subseteq\Attr(D)$; explanations $k$; diversity $\lambda$; privacy budget $\epsilon$; reference fraction $\alpha$; public size bound $\bar N\ge1/\alpha$
+\Require Private dataset $D$; queries $Q_1,Q_2$; views $\mathcal{P}$; explanation \added{and reference} attributes $\Attrs\added{,\mathcal{A}_R}\subseteq\Attr(D)$; explanations $k$; diversity $\lambda$; privacy budget $\epsilon$; reference fraction $\alpha$; public size bound $\bar N\ge1/\alpha$
 \Ensure $k$ differentially private explanation histograms
 \State $\epsilon_P,\epsilon_S,\epsilon_H \gets \epsilon/3,\ \epsilon/3,\ \epsilon/3$ \Comment{see text}
 \State \textbf{/* Private view selection */}
 \State $\gamma_R\gets\alpha|D|$;\ \ $\tau\gets\min(3k,|\mathcal{P}|)$;\ \ $\gamma\gets 2\ln(\tau|\Attrs|)\,k/\epsilon_S$
-\State $u_{use}(p)\gets \Use(p,Q_1,Q_2,D)$
+\State $u_{use}(p)\gets \Use(p,Q_1,Q_2,D\added{,\mathcal{A}_R})$
 \State $\widehat{\mathcal{P}}\gets \textsc{OneShotTop-}\tau(\mathcal{P},u_{use},\epsilon_P,\Delta{=}\tfrac{4}{\bar N})$
 \Comment{$\epsilon_P$-DP}
 \State $\mathcal{E}_{\mathrm{out}}\gets \textsc{Find-Top-$k$-Expl}(D,Q_1,Q_2,\widehat{\mathcal{P}},$
@@ -81,8 +52,39 @@ We describe both, explain how their parameters are set, and trace them on the ru
 \end{algorithmic}
 \end{algorithm}
 
+\paratitle{Two stages.}
+Our solution rests on the observation that the four measures live at two levels.
+Representativeness and coverage depend on the view alone, whereas interestingness and diversity depend on the attribute.
+\sys{} therefore selects in two stages, each a private mechanism of its own that is calibrated to the sensitivity of its own score.
+The \emph{view stage} scores each view by its \emph{usefulness}, the product of the two view-level measures,
+\begin{equation}
+\Use(p,Q_1,Q_2,D\added{,\mathcal{A}_R})= \Rep_{\gamma_R}(p,D\added{,\mathcal{A}_R})\cdot \Cov(p,Q_1,Q_2,D),
+\label{eq:usefulness-proxy}
+\end{equation}
+and privately retains the $\tau$ most useful views.
+The product requires a view to be both typical and well covered.
+It also keeps the sensitivity of the stage low (Section~\ref{subsec:dp-proof}), because the views on which smoothed representativeness is unstable are the small ones, and on those coverage is close to zero.
+The \emph{explanation stage} then runs $k$ rounds over the candidates of the retained views only.
+In round $i$, it scores a candidate $c=(p,A)$ by
+\begin{equation}
+\widetilde{U}_i(D;c)=\HD_{\gamma}(D;p,A,Q_1,Q_2)\cdot \DivS(A,S_{i-1}),
+\label{eq:selection-utility}
+\end{equation}
+where $S_{i-1}$ is the set of explanations released in the first $i-1$ rounds, privately selects one candidate, and releases its two noisy histograms.
+The factor $\DivS$ is determined by what was already released, so it does not inflate the sensitivity.
+The split reduces the number of candidates from $|\views|\cdot|\Attrs|$ to $\tau\cdot|\Attrs|$, from $10{,}520$ to $150$ in the running example, and no score multiplies a view-level measure by a candidate-level one.
+Its price is that the view stage ranks by usefulness, into which no interestingness score enters, so a view of moderate usefulness that hosts a very interesting explanation may be dropped.
+We do not bound this loss analytically, and Section~\ref{subsec:quality} measures it.
+
+\subsection{Explanation Generation}
+\label{subsec:explanation-generation}
+
+Algorithm~\ref{alg:main} implements the view stage and calls Algorithm~\ref{alg:topk} for the explanation stage.
+We describe both, explain how their parameters are set, and trace them on the running example.
+
 \paratitle{The view stage (Algorithm~\ref{alg:main}).}
-In addition to the inputs of Section~\ref{subsec:private-query-difference-setting}\yuval{discuss, where is $\mathcal{A}_R$?}, the algorithm takes the diversity weight $\lambda$, the reference fraction $\alpha$ of Eq.~\eqref{eq:gammaR-rule}, and a public lower bound $\bar N$ on the size of the database, whose role we explain in Section~\ref{subsec:dp-proof}.
+In addition to the inputs of Section~\ref{subsec:private-query-difference-setting}, the algorithm takes the diversity weight $\lambda$, the reference fraction $\alpha$ of Eq.~\eqref{eq:gammaR-rule}, and a public lower bound $\bar N$ on the size of the database, whose role we explain in Section~\ref{subsec:dp-proof}.
+% (addressed) \yuval{discuss, where is $\mathcal{A}_R$?}
 It splits the budget between view selection, explanation selection and histogram release (Line~1).
 The split is a parameter, and we use equal shares, which perform as well as the other splits that we tested (Section~\ref{subsec:quality}).
 After setting the constants $\gamma_R$, $\tau$ and $\gamma$ (Line~3, explained below), it computes the usefulness of every view (Line~4) and selects $\tau$ views with the one-shot top-$\tau$ mechanism~\cite{DurfeeRogers19} (Line~5), the only step of this algorithm that draws on the privacy budget.
@@ -196,8 +198,6 @@ For the view stage, one tuple changes coverage by at most $2/N$.
 Smoothed representativeness may change by more on a small view, but in the product it is multiplied by the coverage of the view, which is at most $2m/N$ for a view of $m$ tuples, so usefulness changes by $O(1/N)$.
 % The usefulness of every view therefore changes by $O(1/N)$ whatever its size.
 The condition $N\ge1/\alpha$ only excludes databases of fewer than $100$ tuples for our choice of $\alpha$.
-
-
 
 \paratitle{The role of the public bound $\bar N$.}
 Under the unbounded relation, neighboring databases have different sizes, so a noise scale of $4/|D|$ would differ between them, whereas a privacy guarantee compares one and the same mechanism on both.
