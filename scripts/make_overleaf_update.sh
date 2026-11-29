@@ -15,5 +15,6 @@ rm -rf "$OUT" && mkdir -p "$OUT"
   fi
 done
 for f in "$@"; do mkdir -p "$OUT/$(dirname "$f")" && cp "paper/$f" "$OUT/$f"; done
-rm -f docs/overleaf_update.zip && (cd "$OUT" && zip -qr ../overleaf_update.zip .)
+rm -f docs/overleaf_update.zip
+if [ -n "$(ls -A "$OUT")" ]; then (cd "$OUT" && zip -qr ../overleaf_update.zip .); else echo "(no differences: Overleaf is up to date)"; fi
 find "$OUT" -type f | sort
