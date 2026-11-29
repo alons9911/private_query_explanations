@@ -7,7 +7,7 @@ We showed that without noise the explanation stage computes the optimum over the
 On six datasets and $36$ refinements, a release at $\epsilon=1$ keeps $88\%$ of the utility of its noise-free counterpart, the view stage doubles the coverage of the explained views, and privacy adds no measurable running time.}
 
 \added{Several directions remain open.
-The view stage ranks views without the interestingness of their candidates, which costs $28\%$ of the non-private optimum, and a private bound on the best candidate of a view could narrow this gap.
+The view stage ranks views by usefulness alone, which costs $28\%$ of the non-private optimum; letting it also account for the best explanation that a view hosts, without raising its sensitivity, could narrow this gap.
 Attributes with hundreds of values attract the explanations, and grouping their values privately would make the explanations easier to read.
 Extending \sys{} beyond selection queries, for instance to joins, requires a sensitivity analysis across tables, as for other private explanation frameworks~\cite{TaoGMR22}.
 Finally, a user study would show how analysts use the released histograms to understand a refinement.}
