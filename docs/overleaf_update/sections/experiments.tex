@@ -86,7 +86,7 @@ We implemented all methods in Python~3.13 with Pandas and NumPy and timed them o
 \label{sec:usecase-results}
 
 We study three refinements, A2 (Adult, the running example), S1 (ACSIncome, from Erica) and C1 (COMPAS), and make ten releases of each at the defaults.
-\added{Figure~\ref{fig:cases} shows two explanations of the first release of A2 and of C1\ifpaper\else, and Figure~\ref{fig:cases-all} in \Cref{app:exp-details} shows all five explanations of the three case studies\fi.}\yuval{Include the queries for the use case?}
+\added{Figures~\ref{fig:case-a2} and~\ref{fig:case-co1} show two explanations of the first release of A2 and of C1\ifpaper\else, and Figure~\ref{fig:cases-all} in \Cref{app:exp-details} shows all five explanations of the three case studies\fi.}\yuval{Include the queries for the use case?}
 
 % \begin{figure*}[t]
 % \centering
@@ -96,9 +96,18 @@ We study three refinements, A2 (Adult, the running example), S1 (ACSIncome, from
 % \end{figure*}
 \begin{figure}[t]
 \centering
-\includegraphics[width=\linewidth]{figures/exp/cases_top2.pdf}
-\caption{\added{Two explanations of the first of ten releases of A2 (Adult, the running example, top row) and C1 (COMPAS, bottom row), the two that recur in the most releases. Bars show the released histograms of $Q_1$ and $Q_2$ and ticks the exact counts, which are not released, for at most the six bins with the largest exact difference. The number at the top right of each panel counts the releases that contain the same explanation.\ifpaper\else{} Figure~\ref{fig:cases-all} in \Cref{app:exp-details} shows all five explanations of the three case studies.\fi}}
-\label{fig:cases}\label{fig:case-a2}\label{fig:case-co1}
+\begin{subfigure}{\linewidth}
+\includegraphics[width=\linewidth]{figures/exp/cases_top2_a2.pdf}
+\caption{\added{A2 (Adult, the running example)}}
+\label{fig:case-a2}
+\end{subfigure}
+\begin{subfigure}{\linewidth}
+\includegraphics[width=\linewidth]{figures/exp/cases_top2_co1.pdf}
+\caption{\added{C1 (COMPAS)}}
+\label{fig:case-co1}
+\end{subfigure}
+\caption{\added{Two explanations of the first of ten releases of A2 and of C1, the two that recur in the most releases. Bars show the released histograms of $Q_1$ and $Q_2$ and ticks the exact counts, which are not released, for at most the six bins with the largest exact difference. The number at the top right of each panel counts the releases that contain the same explanation.\ifpaper\else{} Figure~\ref{fig:cases-all} in \Cref{app:exp-details} shows all five explanations of the three case studies.\fi}}
+\label{fig:cases}
 \end{figure}
 % \ag{Alon: please regenerate Figure~\ref{fig:cases} to show only the top-2 explanations of each of the two strongest use cases (we suggest A2 and C1), as a compact figure.}
 
@@ -205,15 +214,33 @@ Distinct attributes & 4.9 & 4.7 & 4.3 & 3.5 & 2.5 &&&&&\\
 
 \begin{figure*}[t]
 \centering
-\includegraphics[width=\linewidth]{figures/exp/quality.pdf}
-\caption{ApproxRatio against \NonPrivOpt{} and attribute@k as functions of $\epsilon$ (top) and of the $\gamma$ of the selection as a multiple of its default (bottom, where the leftmost point is $\gamma=0$). The ApproxRatio is scored at the default $\gamma$ throughout. Each curve is the mean over the pairs of a dataset (their number in parentheses), and shaded bands mark the defaults.}
+\begin{subfigure}{\linewidth}
+\includegraphics[width=\linewidth]{figures/exp/quality_eps.pdf}
+\caption{\added{Against the privacy budget $\epsilon$.}}
+\label{fig:quality-eps}
+\end{subfigure}
+\begin{subfigure}{\linewidth}
+\includegraphics[width=\linewidth]{figures/exp/quality_gamma.pdf}
+\caption{\added{Against the $\gamma$ of the selection as a multiple of its default, where the leftmost point is $\gamma=0$.}}
+\label{fig:quality-gamma}
+\end{subfigure}
+\caption{ApproxRatio against \NonPrivOpt{} and attribute@k as functions of $\epsilon$ and of the $\gamma$ of the selection. The ApproxRatio is scored at the default $\gamma$ throughout. Each curve is the mean over the pairs of a dataset (their number in parentheses), and shaded bands mark the defaults.}
 \label{fig:quality}
 \end{figure*}
 
 \begin{figure*}[t]
 \centering
-\includegraphics[width=\linewidth]{figures/exp/attrs.pdf}
-\caption{Effect of the number of explanation attributes, taken as the first $|\Attrs|$ attributes of ten random orders of all attributes\ifpaper\else{} of Table~\ref{tab:attributes}\fi. The top row shows the running time (median of ten runs, dashed for \ExhTopK{} at $k=7$), and the bottom row the ApproxRatio and attribute@k of \sys{} against \NonPrivOpt{} over the same attributes.}
+\begin{subfigure}{\linewidth}
+\includegraphics[width=\linewidth]{figures/exp/attrs_time.pdf}
+\caption{\added{Running time (median of ten runs, dashed for \ExhTopK{} at $k=7$).}}
+\label{fig:attrs-time}
+\end{subfigure}
+\begin{subfigure}{\linewidth}
+\includegraphics[width=\linewidth]{figures/exp/attrs_quality.pdf}
+\caption{\added{ApproxRatio and attribute@k of \sys{} against \NonPrivOpt{} over the same attributes.}}
+\label{fig:attrs-quality}
+\end{subfigure}
+\caption{Effect of the number of explanation attributes, taken as the first $|\Attrs|$ attributes of ten random orders of all attributes\ifpaper\else{} of Table~\ref{tab:attributes}\fi.}
 \label{fig:attrs}
 \end{figure*}
 
@@ -245,21 +272,21 @@ The equal budget split is as good as any split that we tried, and only view-stag
 Decreasing $\lambda$ raises the number of distinct attributes per release from $2.5$ to $4.9$ at no cost in ApproxRatio, so $\lambda$ controls diversity almost for free.
 
 \paratitle{More budget and more smoothing help up to the level of the noise-free algorithm.}
-The ApproxRatio rises steeply with $\epsilon$ up to $\epsilon=1$ and then levels off (Figure~\ref{fig:quality} and Table~\ref{tab:params}).
+The ApproxRatio rises steeply with $\epsilon$ up to $\epsilon=1$ and then levels off (Figure~\added{\ref{fig:quality-eps}} and Table~\ref{tab:params}).
 With $\gamma$ fixed, it reaches the level of \NonPrivPEEQ{} from $\epsilon=10$, whereas with $\gamma$ set by Eq.~\eqref{eq:gamma-rule} it levels off lower, because at large budgets the rule selects with a smaller $\gamma$ than the one at which releases are scored.
-At $\epsilon=1$, removing the smoothing lowers the ApproxRatio from $0.63$ to $0.26$, and a $\gamma$ of three to ten times the default raises it to $0.69$.
+At $\epsilon=1$, removing the smoothing lowers the ApproxRatio from $0.63$ to $0.26$, and a $\gamma$ of three to ten times the default raises it to $0.69$\added{ (Figure~\ref{fig:quality-gamma})}.
 This is because Eq.~\eqref{eq:gamma-rule} is a lower bound set by the budget alone, whereas the support of the explained bins, which bounds a useful $\gamma$ from above, is far larger\ifpaper\else{} (Remark~\ref{rem:gamma-window})\fi.
 
 \paratitle{More explanation attributes do not lower the quality, but wide attributes attract the explanations.}
 \label{subsec:attrs}
-Adding explanation attributes never lowers the ApproxRatio and raises it most on ACSIncome and Tax (Figure~\ref{fig:attrs}, bottom).
+Adding explanation attributes never lowers the ApproxRatio and raises it most on ACSIncome and Tax (Figure~\added{\ref{fig:attrs-quality}}).
 Attributes with hundreds of values, however, take most of the explanations, such as the place of birth and the state, which take $74\%$ of them on ACSIncome, and grouping their values, as Erica does for occupations, would avoid this.
 
 % ---------------------------------------------------------------
 \subsection{Running Time}
 \label{subsec:scalability}
 
-Privacy adds no measurable running time, since \sys{} and \NonPrivPEEQ{} are within $2\%$ of each other on every pair and almost all of their time is the computation of usefulness that they share (Figures~\ref{fig:scalability} and~\ref{fig:attrs}, top).
+Privacy adds no measurable running time, since \sys{} and \NonPrivPEEQ{} are within $2\%$ of each other on every pair and almost all of their time is the computation of usefulness that they share (Figures~\ref{fig:scalability} and~\added{\ref{fig:attrs-time}}).
 \added{Figure~\ref{fig:scalability} shows Adult, the running example, and ACSIncome and COMPAS, the largest and the smallest datasets; the other three datasets show the same trends (\ifpaper see the full version~\cite{fullversion}\else Figure~\ref{fig:scalability-all} in \Cref{app:exp-details}\fi).}
 As Section~\ref{subsec:complexity-analysis} predicts, the time of \sys{} is linear in $N$ and $|\views|$ and flat in $k$ and $|\Attrs|$.
 At the defaults, \sys{} takes at most $0.6$\,s on \added{four of the six} datasets and $24$\,s on ACSIncome, which has $1.7$ million tuples.

@@ -84,6 +84,33 @@ def _save(fig, name: str) -> Path:
     return p
 
 
+def _save_rows(fig, name: str, rows: list, suffixes: list[str]) -> list[Path]:
+    """Also save each row of axes as its own file, ``{name}_{suffix}.pdf``, for subfigures (user, 2026-11-29).
+
+    Every part spans the same horizontal extent as the whole figure, so the parts align when placed at the
+    same width; the first part reaches up to the top (the shared legend), the last down to the bottom, and
+    the cut between two rows lies halfway between them.  Call before ``_save``, which closes the figure.
+    """
+    from matplotlib.transforms import Bbox
+    OUT.mkdir(parents=True, exist_ok=True)
+    fig.canvas.draw()
+    r = fig.canvas.get_renderer()
+    full = fig.get_tightbbox(r)  # inches
+    ext = []
+    for axs in rows:
+        bbs = [ax.get_tightbbox(r) for ax in axs if ax.get_visible() and ax.axison]
+        ext.append((min(b.y0 for b in bbs) / fig.dpi, max(b.y1 for b in bbs) / fig.dpi))
+    cuts = [full.y1 + 0.02] + [(ext[i][0] + ext[i + 1][1]) / 2 for i in range(len(ext) - 1)] + [full.y0 - 0.02]
+    out = []
+    for i, suf in enumerate(suffixes):
+        bb = Bbox([[full.x0 - 0.02, cuts[i + 1]], [full.x1 + 0.02, cuts[i]]])
+        q = OUT / f"{name}_{suf}.pdf"
+        fig.savefig(q, bbox_inches=bb)
+        fig.savefig(q.with_suffix(".png"), dpi=200, bbox_inches=bb)
+        out.append(q)
+    return out
+
+
 def _drop(df: pd.DataFrame) -> pd.DataFrame:
     return df[~df.pair.isin(EXCLUDE)] if "pair" in df else df
 
@@ -195,6 +222,7 @@ def fig_quality() -> Path:
     h, l = axes[0, 0].get_legend_handles_labels()
     fig.tight_layout(h_pad=0.25, w_pad=0.3, rect=(0, 0, 1, 0.93))
     fig.legend(h, l, loc="upper center", ncol=5, bbox_to_anchor=(0.5, 1.0), handlelength=1.8, columnspacing=1.2)
+    _save_rows(fig, "quality", [axes[0], axes[1]], ["eps", "gamma"])  # subfigures (a) and (b)
     return _save(fig, "quality")
 
 
@@ -488,6 +516,7 @@ def fig_attrs() -> Path:
                handlelength=1.6, columnspacing=1.0)
     axes[1, 0].legend(*legend_of(axes[1]), loc="lower right", fontsize=5.5, handlelength=1.4, borderaxespad=0.3,
                       labelspacing=0.25)  # the scores: inside the first panel, where it is empty
+    _save_rows(fig, "attrs", [axes[0], axes[1]], ["time", "quality"])  # subfigures (a) and (b)
     return _save(fig, "attrs")
 
 
@@ -623,7 +652,7 @@ def _kfmt(v, _):
 
 def fig_cases_compact(mode: str = "pair", top: int | None = None, width: float = 7.05, name: str = "cases",
                       cases=("A2", "ACS_Q1C1", "CO1"), max_bins: int = 6, subdir: str = "e1",
-                      rank: str = "releases") -> Path:
+                      rank: str = "releases", row_parts: bool = False) -> Path:
     """All case studies in one figure, one row per pair and one small panel per explanation of release 1.
 
     mode="pair": the released histograms of Q1 and Q2 side by side, exact counts as ticks.
@@ -702,6 +731,8 @@ def fig_cases_compact(mode: str = "pair", top: int | None = None, width: float =
     fig.tight_layout(h_pad=0.35, w_pad=0.25, rect=(0, 0, 1, 1 - 0.22 / fig.get_figheight()))
     fig.legend(h, lab, loc="upper center", ncol=3, bbox_to_anchor=(0.5, 1.0), fontsize=5.6, handlelength=1.2,
                frameon=False)
+    if row_parts:  # one file per case study, for subfigures
+        _save_rows(fig, name, [axes[i] for i in range(len(cases))], [c.lower() for c in cases])
     return _save(fig, name)
 
 
