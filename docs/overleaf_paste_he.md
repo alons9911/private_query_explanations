@@ -63,3 +63,4 @@ appendix.tex: תיאור Healthcare בהערה, "and the four on Healthcare" נ�
 כל שינוי מגיע כתיקייה docs/overleaf_update (וגם docs/overleaf_update.zip) עם הקבצים ששונו מול הגרסה האחרונה
 של Overleaf שהמשתמש שלח, בנתיבים של Overleaf, להעלאה במקום הקיימים: scripts/make_overleaf_update.sh BASE.
 שינוי 8 (מול v10): "about seven times faster" -> "about \added{eight} times faster" (חציון 7.6 על 36 הזוגות).
+שינוי 6 בוטל (2026-11-29, לבקשת המשתמש): cases_top2.pdf והכיתוב חזרו לגרסה של v10 (שני ההסברים שחוזרים בהכי הרבה releases).

@@ -1,7 +1,7 @@
-"""Paste edits: Healthcare out of the experiments (user, 2026-11-29), plus the case-study caption of change 6.
+"""Paste edits: Healthcare out of the experiments (user, 2026-11-29), (the case-study caption of change 6 was reverted, user 2026-11-29).
 Applied to a copy of Overleaf v10 to check them. New text in \\added{...}; removed text is commented out.
 pairs_table.tex and attributes_table.tex are replaced as whole files (generated, unchanged in Overleaf);
-figures/exp/runtime_grid.pdf and figures/exp/cases_top2.pdf are uploaded.
+figures/exp/runtime_grid.pdf is uploaded.
 
 Usage: python scripts/paste_edits_healthcare.py PAPER_COPY_DIR
 """
@@ -31,7 +31,6 @@ edit(f"{root}/sections/experiments.tex", [
      r"\added{Ten} pairs come from the experiments of Erica~\cite{LMSJ23}"),
     (Q_SENT, "% Healthcare, out of the experiments (2026-11-29):\n% " + Q_SENT),
     (r"at most $0.6$\,s on five of the seven datasets", r"at most $0.6$\,s on \added{four of the six} datasets"),
-    (r"the two that recur in the most releases.", r"the two with the largest $\HD_\gamma$."),
 ])
 edit(f"{root}/sections/introduction.tex", [
     (r"We evaluate \sys{} on seven datasets and $40$ query refinements (Section~\ref{sec:experiments}). At $\epsilon=1$, "

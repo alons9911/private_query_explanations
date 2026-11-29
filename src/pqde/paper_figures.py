@@ -617,7 +617,7 @@ def _kfmt(v, _):
 
 def fig_cases_compact(mode: str = "pair", top: int | None = None, width: float = 7.05, name: str = "cases",
                       cases=("A2", "ACS_Q1C1", "CO1"), max_bins: int = 6, subdir: str = "e1",
-                      rank: str = "score") -> Path:
+                      rank: str = "releases") -> Path:
     """All case studies in one figure, one row per pair and one small panel per explanation of release 1.
 
     mode="pair": the released histograms of Q1 and Q2 side by side, exact counts as ticks.
