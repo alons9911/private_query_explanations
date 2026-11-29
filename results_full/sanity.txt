@@ -1,0 +1,12 @@
+rows 264099, points 3302, pairs 46
+A. rows with a machine id: 176675; points on >1 machine: 15; curves on >1 machine: 24 of 310
+B. points whose runs shift together by > 15% (machine or load change): 2061 of 3296
+C. curves (k, eps, tau, gamma) whose build time is not flat (> 15%): 71 of 181
+D. OptPEEQ speedup: min 0.89, median 7.23; points where OptPEEQ is slower: 7
+D. NonPrivate / PEEQ: median 1.00; outside [0.9, 1.1]: 0
+D. Exhaustive (all views) / Exhaustive where the enumeration dominates: median 0.99, range 0.79-1.03; outside [0.8, 1.25]: 3
+D. unpruned faster than pruned (k >= 2): 0 of 50 points
+D. identical releases: 460/460; pairs with a difference: 0
+D. run-to-run CV (runs > 0.5 s): median 0.055, 90th pct 0.122; > 15%: 543 of 11623
+E. points in both runs: 21644; ratio of medians (this / other): median 1.04, 10-90% 0.81-1.33; deviating from their curve > 25%: 941
+131 flags written to results_full/sanity_flags.csv
