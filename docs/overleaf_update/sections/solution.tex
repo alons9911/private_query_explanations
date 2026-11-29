@@ -20,7 +20,7 @@ The noise of every round would thus double, while the differences that it has to
 \caption{Private-Queries-Diff-Top-$k$-Explanation}
 \label{alg:main}
 \begin{algorithmic}[1]
-\Require Private dataset $D$; queries $Q_1,Q_2$; views $\mathcal{P}$; explanation \added{and reference} attributes $\Attrs\added{,\mathcal{A}_R}\subseteq\Attr(D)$; explanations $k$; diversity $\lambda$; privacy budget $\epsilon$; reference fraction $\alpha$; public size bound $\bar N\ge1/\alpha$
+\Require Private dataset $D$; queries $Q_1,Q_2$; views $\mathcal{P}$; explanation \added{and reference} attributes $\Attrs\added{,\mathcal{A}_R}$; explanations $k$; diversity $\lambda$; budget $\epsilon$; reference fraction $\alpha$; public size bound $\bar N\ge1/\alpha$
 \Ensure $k$ differentially private explanation histograms
 \State $\epsilon_P,\epsilon_S,\epsilon_H \gets \epsilon/3,\ \epsilon/3,\ \epsilon/3$ \Comment{see text}
 \State \textbf{/* Private view selection */}
@@ -39,9 +39,10 @@ The noise of every round would thus double, while the differences that it has to
 \label{alg:topk}
 \begin{algorithmic}[1]
 \Require $D$; $Q_1,Q_2$; selected views $\widehat{\mathcal{P}}$; attributes $\Attrs$; $k$; smoothing $\gamma$; diversity $\lambda$; budgets $\epsilon_S,\epsilon_H$
+\State \added{$\widehat{\mathcal{E}}\gets\{(p,A)\in\widehat{\mathcal{P}}\times\Attrs: A\notin\mathrm{attr}(p)\}$}
 \State $Counts\gets\emptyset$;\ \ $\mathcal{E}_{\mathrm{out}}\gets\emptyset$;\ \ $\epsilon_i \gets \epsilon_S/k$
 \For{$i\gets 1$ to $k$}
-  \State $C_i \gets \{(p,A)\in\mathcal{E}: p\in\widehat{\mathcal{P}},\ (p,A,\cdot,\cdot)\notin\mathcal{E}_{\mathrm{out}}\}$
+  \State $C_i \gets \{(p,A)\in\added{\widehat{\mathcal{E}}}:\ (p,A,\cdot,\cdot)\notin\mathcal{E}_{\mathrm{out}}\}$
   \State $u_i(p,A)\gets \HD_{\gamma}(D;p,A,Q_1,Q_2)\cdot \lambda^{Counts[A]}$
   \State $(p_i,A_i)\gets \ExpMech(C_i,u_i,\epsilon_i,\Delta{=}\tfrac{1}{1+\gamma})$
   \State $H^1_i\gets \hist{Q_1(p_i(D))}{A_i}$;\ \ $H^2_i\gets \hist{Q_2(p_i(D))}{A_i}$
@@ -93,10 +94,10 @@ The sensitivity $\Delta=4/\bar N$ that we pass is justified in Section~\ref{subs
 
 \paratitle{The explanation stage (Algorithm~\ref{alg:topk}).}
 Each of the $k$ rounds receives a share $\epsilon_S/k$ of the selection budget.
-A round forms its candidates from every retained view and every explanation attribute that the view does not constrain, excluding those that were already released (Line~3).
+A round forms its candidates from every retained view and every explanation attribute that the view does not constrain, excluding those that were already released (Line~\added{4}).
 All retained views take part in every round.
 Narrowing the pool would risk excluding the best remaining candidate, whereas the exponential mechanism pays for a larger pool only logarithmically in its size.
-The round scores each candidate by the utility of Eq.~\eqref{eq:selection-utility} (Line~4), selects one with the exponential mechanism (Line~5), releases its two histograms with Laplace noise of scale $2k/\epsilon_H$ (Lines~6 and~7), and increments the counter of its attribute, which is what makes the next round discount it (Line~8).
+The round scores each candidate by the utility of Eq.~\eqref{eq:selection-utility} (Line~\added{5}), selects one with the exponential mechanism (Line~\added{6}), releases its two histograms with Laplace noise of scale $2k/\epsilon_H$ (Lines~\added{7} and~\added{8}), and increments the counter of its attribute, which is what makes the next round discount it (Line~\added{9}).
 
 \paratitle{Setting $\tau$ and $\gamma$.}
 Rather than leaving the number $\tau$ of retained views and the smoothing constant $\gamma$ to the analyst, the algorithm derives both from public quantities.
@@ -152,8 +153,8 @@ Without noise, proceeding round by round loses no utility.
 
 \begin{proposition}[The rounds are exact greedy]
 \label{prop:greedy-exact}
-Fix a candidate set $\mathcal{E}'\subseteq\mathcal{E}$ and a smoothing constant $\gamma$, and suppose that Line~5 of Algorithm~\ref{alg:topk} selects a candidate of the highest score instead of applying $\ExpMech$.
-Then the score that Line~4 assigns to a remaining candidate is exactly its marginal gain in $F_\lambda$, and the $k$ rounds return a set that maximizes $F_\lambda$ over the subsets of $\mathcal{E}'$ of size $k$.
+Fix a candidate set $\mathcal{E}'\subseteq\mathcal{E}$ and a smoothing constant $\gamma$, and suppose that Line~\added{6} of Algorithm~\ref{alg:topk} selects a candidate of the highest score instead of applying $\ExpMech$.
+Then the score that Line~\added{5} assigns to a remaining candidate is exactly its marginal gain in $F_\lambda$, and the $k$ rounds return a set that maximizes $F_\lambda$ over the subsets of $\mathcal{E}'$ of size $k$.
 \end{proposition}
 
 Intuitively, $F_\lambda$ decomposes into independent terms, one for each attribute, and each term is a concave function of the number of candidates taken from that attribute, a setting in which greedy selection is optimal and not merely a $(1-1/e)$-approximation as for general monotone submodular objectives~\cite{NemhauserWF78,Feige98}.
