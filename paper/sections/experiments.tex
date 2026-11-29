@@ -98,15 +98,15 @@ We study three refinements, A2 (Adult, the running example), S1 (ACSIncome, from
 \centering
 \begin{subfigure}{\linewidth}
 \includegraphics[width=\linewidth]{figures/exp/cases_top2_a2.pdf}
-\caption{\added{A2 (Adult, the running example)}}
+\caption{A2 (Adult, the running example)}
 \label{fig:case-a2}
 \end{subfigure}
 \begin{subfigure}{\linewidth}
 \includegraphics[width=\linewidth]{figures/exp/cases_top2_co1.pdf}
-\caption{\added{C1 (COMPAS)}}
+\caption{C1 (COMPAS)}
 \label{fig:case-co1}
 \end{subfigure}
-\caption{\added{Two explanations of the first of ten releases of A2 and of C1, the two that recur in the most releases. Bars show the released histograms of $Q_1$ and $Q_2$ and ticks the exact counts, which are not released, for at most the six bins with the largest exact difference. The number at the top right of each panel counts the releases that contain the same explanation.\ifpaper\else{} Figure~\ref{fig:cases-all} in \Cref{app:exp-details} shows all five explanations of the three case studies.\fi}}
+\caption{Two explanations of the first of ten releases of A2 and of C1, the two that recur in the most releases. Bars show the released histograms of $Q_1$ and $Q_2$ and ticks the exact counts, which are not released, for at most the six bins with the largest exact difference. The number at the top right of each panel counts the releases that contain the same explanation.\ifpaper\else{} Figure~\ref{fig:cases-all} in \Cref{app:exp-details} shows all five explanations of the three case studies.\fi}
 \label{fig:cases}
 \end{figure}
 % \ag{Alon: please regenerate Figure~\ref{fig:cases} to show only the top-2 explanations of each of the two strongest use cases (we suggest A2 and C1), as a compact figure.}
@@ -216,12 +216,12 @@ Distinct attributes & 4.9 & 4.7 & 4.3 & 3.5 & 2.5 &&&&&\\
 \centering
 \begin{subfigure}{\linewidth}
 \includegraphics[width=\linewidth]{figures/exp/quality_eps.pdf}
-\caption{\added{Against the privacy budget $\epsilon$.}}
+\caption{Against the privacy budget $\epsilon$.}
 \label{fig:quality-eps}
 \end{subfigure}
 \begin{subfigure}{\linewidth}
 \includegraphics[width=\linewidth]{figures/exp/quality_gamma.pdf}
-\caption{\added{Against the $\gamma$ of the selection as a multiple of its default, where the leftmost point is $\gamma=0$.}}
+\caption{Against the $\gamma$ of the selection as a multiple of its default, where the leftmost point is $\gamma=0$.}
 \label{fig:quality-gamma}
 \end{subfigure}
 \caption{ApproxRatio against \NonPrivOpt{} and attribute@k as functions of $\epsilon$ and of the $\gamma$ of the selection. The ApproxRatio is scored at the default $\gamma$ throughout. Each curve is the mean over the pairs of a dataset (their number in parentheses), and shaded bands mark the defaults.}
@@ -232,12 +232,12 @@ Distinct attributes & 4.9 & 4.7 & 4.3 & 3.5 & 2.5 &&&&&\\
 \centering
 \begin{subfigure}{\linewidth}
 \includegraphics[width=\linewidth]{figures/exp/attrs_time.pdf}
-\caption{\added{Running time (median of ten runs, dashed for \ExhTopK{} at $k=7$).}}
+\caption{Running time (median of ten runs, dashed for \ExhTopK{} at $k=7$).}
 \label{fig:attrs-time}
 \end{subfigure}
 \begin{subfigure}{\linewidth}
 \includegraphics[width=\linewidth]{figures/exp/attrs_quality.pdf}
-\caption{\added{ApproxRatio and attribute@k of \sys{} against \NonPrivOpt{} over the same attributes.}}
+\caption{ApproxRatio and attribute@k of \sys{} against \NonPrivOpt{} over the same attributes.}
 \label{fig:attrs-quality}
 \end{subfigure}
 \caption{Effect of the number of explanation attributes, taken as the first $|\Attrs|$ attributes of ten random orders of all attributes\ifpaper\else{} of Table~\ref{tab:attributes}\fi.}
@@ -247,7 +247,7 @@ Distinct attributes & 4.9 & 4.7 & 4.3 & 3.5 & 2.5 &&&&&\\
 \begin{figure*}[t]
 \centering
 \includegraphics[width=\linewidth]{figures/exp/runtime_grid.pdf}
-\caption{End-to-end running time in seconds (median of ten runs, mean over the pairs) when one parameter varies\added{, on Adult, ACSIncome and COMPAS}. The parameter $k$ appears twice, once for the main methods (first column) and once on a logarithmic axis for the exhaustive searches (second column), where crosses mark runs stopped at $30$ minutes. The parameters $\epsilon$ and $\gamma$ do not change the time.\alon{Decide which methods to show: \NonPrivPEEQ{} coincides with \sys{}, and \SingleStage{} with \NonPrivOpt{}.}}
+\caption{End-to-end running time in seconds (median of ten runs, mean over the pairs) when one parameter varies, on Adult, ACSIncome and COMPAS. The parameter $k$ appears twice, once for the main methods (first column) and once on a logarithmic axis for the exhaustive searches (second column), where crosses mark runs stopped at $30$ minutes. The parameters $\epsilon$ and $\gamma$ do not change the time.\alon{Decide which methods to show: \NonPrivPEEQ{} coincides with \sys{}, and \SingleStage{} with \NonPrivOpt{}.}}
 \label{fig:scalability}
 \end{figure*}
 

@@ -262,3 +262,4 @@ point); dense sweeps; 22 runtime pairs; eps up to 20; E1 with 10 releases.
   datasets is Figure 9 in Appendix C (runtime_grid_all.pdf), and the text says the other three show the same trends.
 * 2026-11-29: Figures 4, 5 and 6 split into subfigures by rows (cases_top2_{a2,co1}, quality_{eps,gamma},
   attrs_{time,quality}; paper_figures._save_rows); references point to the subfigures (4a, 5a, 5b, 6a, 6b).
+* 2026-11-29: no \added in captions (user): removed from every caption of the chapter, the appendix and Table 5.
