@@ -65,7 +65,15 @@ We compare \sys{} with three baselines and a random reference.
   \item \SingleStage{} runs Algorithm~\ref{alg:topk} over the candidates of all views with the budget $\epsilon_P+\epsilon_S$, so it skips the view stage.
   \item \RandomExpl{} draws $k$ candidates uniformly at random.
 \end{itemize}
-For running time, we also measure \BatchPEEQ{}, which computes the statistics of all views on the same attributes in one pass over $D$, and three exhaustive searches that do not rely on Proposition~\ref{prop:greedy-exact}, namely \ExhPEEQ{}, \ExhTopK{} and \ExhAll{} \ifpaper\cite{fullversion}\else(\Cref{app:exp-details})\fi.\par}\yuval{No description of these methods in paper?}
+\added{For running time, we also measure four methods \ifpaper\cite{fullversion}\else(\Cref{app:exp-details})\fi.}
+\begin{itemize}[leftmargin=*,itemsep=1pt,topsep=2pt]
+  \item \added{\BatchPEEQ{} runs the stages and utilities of \sys{} but computes the statistics of all views on the same attributes in one pass over $D$, $21$ passes instead of $1{,}144$ on Adult, so it releases the same explanations faster.}
+  \item \added{\ExhPEEQ{} runs the view stage of \NonPrivPEEQ{} and then searches exhaustively for the $k$ candidates of the retained views with the largest $F_\lambda$.}
+  \item \added{\ExhTopK{} searches all views exhaustively over the $k$ best candidates of each attribute, which loses nothing, because a set that uses a worse candidate of an attribute can swap it for an unused better one.}
+  \item \added{\ExhAll{} searches exhaustively over every candidate of every view.}
+\end{itemize}
+\added{The three exhaustive searches are what one would run without Proposition~\ref{prop:greedy-exact}: they reach the optima of \NonPrivPEEQ{} and \NonPrivOpt{}, and they show the time that greedy selection saves.}\par}
+% (addressed) \yuval{No description of these methods in paper?}
 
 \paratitle{Metrics.}
 An explanation has no ground truth, so we measure each release against reference methods and by the coverage of its views.
