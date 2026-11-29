@@ -556,6 +556,7 @@ def _bin_label(b: str, n: int = 20) -> str:
     return P._short(str(b), n)
 
 
+# legends of the released histograms (user, 2026-11-29): "Noisy Q1", "Noisy Q2", "real values"
 def fig_case(pid: str, rounds: list[int] | None, name: str, q_names=("Q", "Q'"), subdir: str = "e1",
              width: float = 7.05, max_bins: int = 6) -> Path:
     """Released (noisy) histograms of the explanations of release 1 (all k unless ``rounds``), exact
@@ -572,11 +573,11 @@ def fig_case(pid: str, rounds: list[int] | None, name: str, q_names=("Q", "Q'"),
         nz = np.flatnonzero((x1 + x2) > 0)
         order = np.sort(nz[np.argsort(-np.abs(x1 - x2)[nz], kind="stable")[:max_bins]])
         xs = np.arange(len(order))
-        ax.bar(xs - 0.2, h1[order], 0.38, color=P.BLUE, label=f"{q_names[0]} (released)")
-        ax.bar(xs + 0.2, h2[order], 0.38, color=P.ORANGE, label=f"{q_names[1]} (released)")
+        ax.bar(xs - 0.2, h1[order], 0.38, color=P.BLUE, label=f"Noisy {q_names[0]}")
+        ax.bar(xs + 0.2, h2[order], 0.38, color=P.ORANGE, label=f"Noisy {q_names[1]}")
         ax.plot(xs - 0.2, x1[order], linestyle="none", marker="_", color=P.INK, markersize=6, markeredgewidth=1.0)
         ax.plot(xs + 0.2, x2[order], linestyle="none", marker="_", color=P.INK, markersize=6, markeredgewidth=1.0,
-                label="exact (not released)")
+                label="real values")
         ax.set_xticks(xs)
         ax.set_xticklabels([_bin_label(bins[i]) for i in order], rotation=40, ha="right", fontsize=5.2)
         parts = [P._short(x, 24) for x in str(e["view"]).split(" AND ")]
@@ -703,11 +704,11 @@ def fig_cases_compact(mode: str = "pair", top: int | None = None, width: float =
             order = np.sort(nz[np.argsort(-np.abs(x1 - x2)[nz], kind="stable")[:max_bins]])
             xs = np.arange(len(order))
             if mode == "pair":
-                ax.bar(xs - 0.2, h1[order], 0.38, color=P.BLUE, label="$Q_1$ (released)")
-                ax.bar(xs + 0.2, h2[order], 0.38, color=P.ORANGE, label="$Q_2$ (released)")
+                ax.bar(xs - 0.2, h1[order], 0.38, color=P.BLUE, label="Noisy $Q_1$")
+                ax.bar(xs + 0.2, h2[order], 0.38, color=P.ORANGE, label="Noisy $Q_2$")
                 ax.plot(xs - 0.2, x1[order], ls="none", marker="_", color=P.INK, ms=4.5, mew=0.9)
                 ax.plot(xs + 0.2, x2[order], ls="none", marker="_", color=P.INK, ms=4.5, mew=0.9,
-                        label="exact (not released)")
+                        label="real values")
             else:
                 d = (h2 - h1)[order]
                 ax.bar(xs, d, 0.62, color=[P.ORANGE if v >= 0 else P.BLUE for v in d])
@@ -734,7 +735,7 @@ def fig_cases_compact(mode: str = "pair", top: int | None = None, width: float =
                               fontsize=5.6)
     if mode == "pair":
         h, lab = axes[0, 0].get_legend_handles_labels()
-        order = [lab.index(x) for x in ("$Q_1$ (released)", "$Q_2$ (released)", "exact (not released)") if x in lab]
+        order = [lab.index(x) for x in ("Noisy $Q_1$", "Noisy $Q_2$", "real values") if x in lab]
         h, lab = [h[i] for i in order], [lab[i] for i in order]
     else:
         from matplotlib.patches import Patch
@@ -784,10 +785,10 @@ def fig_candidates(seed: int = 0, max_bins: int = 6) -> Path:
             nz = np.flatnonzero((x1 + x2) > 0)
             order = np.sort(nz[np.argsort(-np.abs(x1 - x2)[nz], kind="stable")[:max_bins]])
             xs = np.arange(len(order))
-            ax.bar(xs - 0.2, n1[order], 0.38, color=FRAMEWORK_BLUE, label="$Q_1$ (released)")
-            ax.bar(xs + 0.2, n2[order], 0.38, color=FRAMEWORK_ORANGE, label="$Q_2$ (released)")
+            ax.bar(xs - 0.2, n1[order], 0.38, color=FRAMEWORK_BLUE, label="Noisy $Q_1$")
+            ax.bar(xs + 0.2, n2[order], 0.38, color=FRAMEWORK_ORANGE, label="Noisy $Q_2$")
             ax.plot(xs - 0.2, x1[order], ls="none", marker="_", color=P.INK, ms=5, mew=0.9)
-            ax.plot(xs + 0.2, x2[order], ls="none", marker="_", color=P.INK, ms=5, mew=0.9, label="exact (not released)")
+            ax.plot(xs + 0.2, x2[order], ls="none", marker="_", color=P.INK, ms=5, mew=0.9, label="real values")
             ax.axhline(0, color=P.INK, lw=0.5)
             ax.set_xticks(xs)
             ax.set_xticklabels([BIN_SHORT.get(dom[i], dom[i]) for i in order], rotation=40, ha="right",
@@ -800,7 +801,7 @@ def fig_candidates(seed: int = 0, max_bins: int = 6) -> Path:
         axes[0].set_ylabel("tuples", labelpad=1)
         axes[0].yaxis.set_major_locator(matplotlib.ticker.MaxNLocator(nbins=4))
         h, lab_ = axes[0].get_legend_handles_labels()
-        want = ["$Q_1$ (released)", "$Q_2$ (released)", "exact (not released)"]
+        want = ["Noisy $Q_1$", "Noisy $Q_2$", "real values"]
         h, lab_ = [h[lab_.index(w)] for w in want], want
         fig.tight_layout(w_pad=0.4, rect=(0, 0, 1, 1 - 0.17 / fig.get_figheight()))
         fig.legend(h, lab_, loc="upper center", ncol=3, bbox_to_anchor=(0.5, 1.0), handlelength=1.2,
