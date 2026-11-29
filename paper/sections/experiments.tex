@@ -118,17 +118,17 @@ We study three refinements, A2 (Adult, the running example), S1 (ACSIncome, from
 
 \paratitle{The refinement of A2 reshapes the Master's holders.}
 In the running example, the refinement replaces the Bachelor's holders who work long hours with Master's holders who work fewer hours.
-Every release explains Master's holders by occupation, relationship or workclass, and shows, for instance, that the share of professional-specialty workers among them rises from $41\%$ to $49\%$\added{ (Figure~\ref{fig:case-a2})}.
+Every release explains Master's holders by occupation, relationship or workclass, and shows, for instance, that the share of professional-specialty workers among them rises from $41\%$ to $49\%$ \added{ (Figure~\ref{fig:case-a2})}.
 The removed Bachelor's holders appear in only three of the ten releases, because $\HD_\gamma$ measures change relative to the population of a view and the removed tuples are a minority of the Bachelor's holders in $D$.
 
 \paratitle{The refinement of S1 adds a different workforce.}
 In S1, Erica adds the private sector to a query over government employees, and the output grows more than fourfold.
-Every explanation of every release is on a private-sector view and shows, for instance, that $39\%$ of the added workers who work $40$ to $49$ hours a week hold a bachelor's degree\added{ (Figure~\ref{fig:case-acs})}.
+Every explanation of every release is on a private-sector view and shows, for instance, that $39\%$ of the added workers who work $40$ to $49$ hours a week hold a bachelor's degree \added{ (Figure~\ref{fig:case-acs})}.
 The analyst thus learns who was added, which the change of a single predicate does not reveal.
 
 \paratitle{The refinement of C1 adds younger, lower-risk defendants.}
 In C1, the refinement lowers the threshold on prior convictions so that the share of Caucasian defendants exceeds $30\%$.
-Six of the ten releases explain the added defendants by age, risk score and race, and show that they are younger and have lower risk scores than those of $Q_1$\added{ (Figure~\ref{fig:case-co1})}.
+Six of the ten releases explain the added defendants by age, risk score and race, and show that they are younger and have lower risk scores than those of $Q_1$ \added{ (Figure~\ref{fig:case-co1})}.
 The mean risk score of the output therefore falls from $6.89$ to $5.49$ because of who is counted, not because any defendant's risk changed.
 
 
@@ -252,7 +252,9 @@ Distinct attributes & 4.9 & 4.7 & 4.3 & 3.5 & 2.5 &&&&&\\
 \begin{figure*}[t]
 \centering
 \includegraphics[width=\linewidth]{figures/exp/runtime_grid.pdf}
-\caption{End-to-end running time in seconds (median of ten runs, mean over the pairs) when one parameter varies, on Adult, ACSIncome and COMPAS. The parameter $k$ appears twice, once for the main methods (first column) and once on a logarithmic axis for the exhaustive searches (second column), where crosses mark runs stopped at $30$ minutes. The parameters $\epsilon$ and $\gamma$ do not change the time.\alon{Decide which methods to show: \NonPrivPEEQ{} coincides with \sys{}, and \SingleStage{} with \NonPrivOpt{}.}}
+\caption{End-to-end running time in seconds (median of ten runs, mean over the pairs) when one parameter varies, on Adult, ACSIncome and COMPAS. The parameter $k$ appears twice, once for the main methods (first column) and once on a logarithmic axis for the exhaustive searches (second column), where crosses mark runs stopped at $30$ minutes. The parameters $\epsilon$ and $\gamma$ do not change the time.
+% \alon{Decide which methods to show: \NonPrivPEEQ{} coincides with \sys{}, and \SingleStage{} with \NonPrivOpt{}.}
+}
 \label{fig:scalability}
 \end{figure*}
 
@@ -279,7 +281,7 @@ Decreasing $\lambda$ raises the number of distinct attributes per release from $
 \paratitle{More budget and more smoothing help up to the level of the noise-free algorithm.}
 The ApproxRatio rises steeply with $\epsilon$ up to $\epsilon=1$ and then levels off (Figure~\added{\ref{fig:quality-eps}} and Table~\ref{tab:params}).
 With $\gamma$ fixed, it reaches the level of \NonPrivPEEQ{} from $\epsilon=10$, whereas with $\gamma$ set by Eq.~\eqref{eq:gamma-rule} it levels off lower, because at large budgets the rule selects with a smaller $\gamma$ than the one at which releases are scored.
-At $\epsilon=1$, removing the smoothing lowers the ApproxRatio from $0.63$ to $0.26$, and a $\gamma$ of three to ten times the default raises it to $0.69$\added{ (Figure~\ref{fig:quality-gamma})}.
+At $\epsilon=1$, removing the smoothing lowers the ApproxRatio from $0.63$ to $0.26$, and a $\gamma$ of three to ten times the default raises it to $0.69$ \added{ (Figure~\ref{fig:quality-gamma})}.
 This is because Eq.~\eqref{eq:gamma-rule} is a lower bound set by the budget alone, whereas the support of the explained bins, which bounds a useful $\gamma$ from above, is far larger\ifpaper\else{} (Remark~\ref{rem:gamma-window})\fi.
 
 \paratitle{More explanation attributes do not lower the quality, but wide attributes attract the explanations.}
