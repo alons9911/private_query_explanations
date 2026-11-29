@@ -342,6 +342,7 @@ def fig_runtime_grid(raw_path: Path | None = None, datasets: list[str] | None = 
     rows = 1 if len(labels) <= 8 else 2
     top = 1 - (0.2 if rows == 1 else 0.34) / fig.get_figheight()
     fig.tight_layout(h_pad=0.15, w_pad=0.3, rect=(0, 0, 1, top))
+    fig.align_ylabels(axes[:, 0])  # the dataset labels on one vertical line, whatever the width of the ticks
     fig.legend(handles, labels, loc="upper center", ncol=-(-len(labels) // rows), bbox_to_anchor=(0.5, 1.0),
                handlelength=1.6, columnspacing=1.0)
     return _save(fig, name)
