@@ -28,3 +28,8 @@
 4. introduction.tex: "shows the five explanations of one release" -> "shows two explanations of one release".
 
 עדכון: כל טקסט חדש עטוף ב-\added{...} (כחול, macros.tex), כולל הכיתובים; סביבות ה-figure עצמן לא עטופות, כי הצבע לא עובר לתוך ה-float. הנוסח המדויק: scripts/paste_edits_cases.py.
+
+# שינוי 3: ה-bullet של התרומות במבוא (הערת AG), 2026-11-29
+
+introduction.tex: שתי השורות "\item \textcolor{blue}{We evaluate \sys{} on seven datasets ..." ו-"\ag{Alon: align this item ..." מוחלפות ב-\item \added{...} חדש וב-% (addressed) של ההערה (נוסח מלא בצ'אט ובהיסטוריה).
+הערה: המספר 86% הוא יחס הממוצעים (0.62/0.72). ממוצע היחסים לכל זוג, שהערת AG על Table 2 מבקשת, הוא 0.88 (חציון 0.94).
