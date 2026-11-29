@@ -48,12 +48,17 @@ PREFIX = {"adult": "A", "acsincome": "S", "tax": "T", "compas": "C", "law": "L",
           "tax_dirty": "D", "hospital": "H", "ipums": "I"}
 
 
+def _case_first(pids: list[str]) -> list[str]:
+    """The case studies first, so that each is number 1 of its dataset (A1, S1, C1; user, 2026-11-29)."""
+    return sorted(pids, key=lambda p: p not in CASE_STUDIES)
+
+
 def display_ids() -> dict[str, str]:
     cfg = yaml.safe_load((ROOT / "configs" / "experiments.yaml").read_text())
     P = yaml.safe_load((ROOT / "configs" / "pairs.yaml").read_text())
     count: dict[str, int] = {}
     out = {}
-    for pid in list(cfg["pairs"]) + RUNTIME_ONLY + [p for p in COMMENTED_PAIRS if p not in cfg["pairs"]]:
+    for pid in _case_first(list(cfg["pairs"]) + RUNTIME_ONLY + [p for p in COMMENTED_PAIRS if p not in cfg["pairs"]]):
         if pid in DUPLICATES:
             continue
         ds = P[pid]["dataset"]
@@ -122,7 +127,7 @@ def pairs_table() -> Path:
     cfg = yaml.safe_load((ROOT / "configs" / "experiments.yaml").read_text())
     P = yaml.safe_load((ROOT / "configs" / "pairs.yaml").read_text())
     labels = _labels()
-    pids = [p for p in list(cfg["pairs"]) + RUNTIME_ONLY + COMMENTED_PAIRS if p not in DUPLICATES]
+    pids = _case_first([p for p in list(cfg["pairs"]) + RUNTIME_ONLY + COMMENTED_PAIRS if p not in DUPLICATES])
     rows = {g: [] for g, _ in GROUPS + COMMENTED_GROUPS}
     for pid in pids:
         ds = P[pid]["dataset"]

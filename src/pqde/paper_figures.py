@@ -624,8 +624,8 @@ if __name__ == "__main__":
 ATTR_SHORT = {"OCCP_bucket": "occupation", "RAC1P": "race", "RELP": "relationship", "SCHL": "education",
               "WKHP": "hours", "COW": "worker class", "decile_score": "risk score", "priors_count": "priors",
               "maritalStatus": "marital status", "is_recid": "reoffended", "hoursPerWeek": "hours"}
-CASE_TITLE = {"A2": "A2 (Adult)", "ACS_Q1C1": "S1 (ACSIncome)", "CO1": "C1 (COMPAS)"}
-CASE_FILE = {"A2": "a2", "ACS_Q1C1": "s1", "CO1": "co1"}
+CASE_TITLE = {"A2": "A1 (Adult)", "ACS_Q1C1": "S1 (ACSIncome)", "CO1": "C1 (COMPAS)"}  # paper IDs (internal A2 = A1)
+CASE_FILE = {"A2": "a1", "ACS_Q1C1": "s1", "CO1": "co1"}
 # Figure 4: two of the five explanations of release 1 of each case study (rounds of the release). A2 and C1: the
 # two in the most releases; S1: occupation and education, since relationship, in all ten releases, says little
 # about the refinement (user, 2026-11-29)

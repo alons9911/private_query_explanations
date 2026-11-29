@@ -85,8 +85,26 @@ We implemented all methods in Python~3.13 with Pandas and NumPy and timed them o
 \subsection{Case Studies}
 \label{sec:usecase-results}
 
-We study three refinements, A2 (Adult, the running example), S1 (ACSIncome, from Erica) and C1 (COMPAS), and make ten releases of each at the defaults.
-\added{Figure~\ref{fig:cases} shows two of the five explanations of the first release of each, and \ifpaper the full version~\cite{fullversion}\else Figure~\ref{fig:cases-all} in \Cref{app:exp-details}\fi{} shows all five.}\yuval{Include the queries for the use case?}
+We study three refinements, \added{A1} (Adult, the running example), S1 (ACSIncome, from Erica) and C1 (COMPAS), and make ten releases of each at the defaults\added{ (Table~\ref{tab:cases} shows their queries)}.
+\added{Figure~\ref{fig:cases} shows two of the five explanations of the first release of each, and \ifpaper the full version~\cite{fullversion}\else Figure~\ref{fig:cases-all} in \Cref{app:exp-details}\fi{} shows all five.}
+% (addressed) \yuval{Include the queries for the use case?}
+
+\begin{table}[t]
+\centering
+\footnotesize
+\caption{The queries of the case studies. Only the changed conditions of $Q_2$ are shown, with the new values in bold.}
+\label{tab:cases}
+\setlength{\tabcolsep}{3pt}
+\begin{tabularx}{\columnwidth}{@{}l>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{2.35cm}>{\raggedright\arraybackslash}p{1.75cm}@{}}
+\toprule
+ & $Q_1$ & $Q_2$ & Constraint \\
+\midrule
+A1 & \texttt{education IN (Bachelors, Masters)} $\wedge$ \texttt{hoursPerWeek\,$\ge$\,50} & \texttt{education = \textbf{Masters}} $\wedge$ \texttt{hoursPerWeek\,$\ge$\,\textbf{30}} & $\ge25\%$ women \\
+S1 & \texttt{WKHP\,$\ge$\,40} $\wedge$ \texttt{SCHL\,$\ge$\,19} $\wedge$ \texttt{COW IN (local-gov, state-gov, federal-gov)} & \texttt{COW IN (\ldots, \textbf{private})} & $\ge48{,}884$ married women, $\ge15{,}719$ Black \\
+C1 & \texttt{priors\_count\,$\ge$\,7} & \texttt{priors\_count\,$\ge$\,\textbf{2}} & $\ge30\%$ Caucasian \\
+\bottomrule
+\end{tabularx}
+\end{table}
 
 % \begin{figure*}[t]
 % \centering
@@ -97,8 +115,8 @@ We study three refinements, A2 (Adult, the running example), S1 (ACSIncome, from
 \begin{figure}[t]
 \centering
 \begin{subfigure}{\linewidth}
-\includegraphics[width=\linewidth]{figures/exp/cases_top2_a2.pdf}
-\caption{A2 (Adult, the running example)}
+\includegraphics[width=\linewidth]{figures/exp/cases_top2_a1.pdf}
+\caption{A1 (Adult, the running example)}
 \label{fig:case-a2}
 \end{subfigure}
 \begin{subfigure}{\linewidth}
@@ -116,18 +134,20 @@ We study three refinements, A2 (Adult, the running example), S1 (ACSIncome, from
 \end{figure}
 % \ag{Alon: please regenerate Figure~\ref{fig:cases} to show only the top-2 explanations of each of the two strongest use cases (we suggest A2 and C1), as a compact figure.}
 
-\paratitle{The refinement of A2 reshapes the Master's holders.}
-In the running example, the refinement replaces the Bachelor's holders who work long hours with Master's holders who work fewer hours.
+\paratitle{The refinement of \added{A1} reshapes the Master's holders.}
+In the running example\added{ (Example~\ref{ex:intro})}, the refinement replaces the Bachelor's holders who work long hours with Master's holders who work fewer hours.
 Every release explains Master's holders by occupation, relationship or workclass, and shows, for instance, that the share of professional-specialty workers among them rises from $41\%$ to $49\%$ \added{ (Figure~\ref{fig:case-a2})}.
 The removed Bachelor's holders appear in only three of the ten releases, because $\HD_\gamma$ measures change relative to the population of a view and the removed tuples are a minority of the Bachelor's holders in $D$.
 
 \paratitle{The refinement of S1 adds a different workforce.}
-In S1, Erica adds the private sector to a query over government employees, and the output grows more than fourfold.
-Every explanation of every release is on a private-sector view and shows, for instance, that $39\%$ of the added workers who work $40$ to $49$ hours a week hold a bachelor's degree \added{ (Figure~\ref{fig:case-acs})}.
+In S1, \added{the query selects government employees who work at least $40$ hours a week and have at least some college, and it falls short of both constraints.}
+\added{To meet them, }Erica adds the private sector, and the output grows more than fourfold.
+Every explanation of every release is on a private-sector view\added{, since every added person works in the private sector,} and shows, for instance, that $39\%$ of the added workers who work $40$ to $49$ hours a week hold a bachelor's degree\added{ and that the largest groups among them are office and administrative staff, managers and salespeople} \added{ (Figure~\ref{fig:case-acs})}.
 The analyst thus learns who was added, which the change of a single predicate does not reveal.
 
 \paratitle{The refinement of C1 adds younger, lower-risk defendants.}
-In C1, the refinement lowers the threshold on prior convictions so that the share of Caucasian defendants exceeds $30\%$.
+In C1, \added{the query selects the defendants with at least seven prior convictions, of whom $22.8\%$ are Caucasian.}
+\added{To raise this share above $30\%$, }the refinement lowers the threshold \added{to two} prior convictions\added{, which nearly triples the output}.
 Six of the ten releases explain the added defendants by age, risk score and race, and show that they are younger and have lower risk scores than those of $Q_1$ \added{ (Figure~\ref{fig:case-co1})}.
 The mean risk score of the output therefore falls from $6.89$ to $5.49$ because of who is counted, not because any defendant's risk changed.
 

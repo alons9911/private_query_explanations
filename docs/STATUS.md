@@ -266,3 +266,7 @@ point); dense sweeps; 22 runtime pairs; eps up to 20; E1 with 10 releases.
 * 2026-11-29: Figure 4 shows two of the five explanations of release 1 of all three case studies (subfigures a A2,
   b S1, c C1; S1: occupation and education, the user accepted the recommendation); the caption says the appendix
   (full version) has all five; each case-study paragraph cites its subfigure.
+* 2026-11-29: case studies numbered 1 in their datasets (internal A2 = paper A1, internal A1 = paper A2;
+  paper_tables._case_first); Table 2 (tab:cases) lists the queries and constraints of A1, S1 and C1 compactly; the A1
+  paragraph cites Example 1.1, S1 and C1 say which query became which and why. Without the advisors' comments the
+  conference version keeps 12 pages of body (references from p. 13, about 5 lines free on p. 12).
