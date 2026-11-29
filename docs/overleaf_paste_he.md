@@ -17,3 +17,12 @@
    - להחליף ב: `\alon{Decide which methods to show:`
 
 קבצים להעלות (רק איורים, לא נוגעים בטקסט): `figures/exp/runtime_grid.pdf`, `figures/exp/attrs.pdf` (docs/overleaf_update.zip).
+
+# שינוי 2: איור ה-case studies (הערת AG), 2026-11-29
+
+קבצים להעלות ל-figures/exp/: `cases_top2.pdf` (חדש, איור 4 הקומפקטי) ו-`cases.pdf` (האיור המלא, לנספח; רק סדר המקרא השתנה).
+השינויים בטקסט (מאומתים על עותק של גרסה 8, ראו scripts/paste_edits_cases.py):
+1. experiments.tex: המשפט "Figure~\ref{fig:cases} shows the explanations of the first release of each." מוחלף.
+2. experiments.tex: בלוק ה-figure* של cases.pdf וההערה של AG מוחלפים בבלוק figure של cases_top2.pdf.
+3. appendix.tex: אחרי בלוק האיור של view_stage נוספים פסקה קצרה ובלוק figure* של cases.pdf (label fig:cases-all, fig:case-acs).
+4. introduction.tex: "shows the five explanations of one release" -> "shows two explanations of one release".

@@ -681,6 +681,8 @@ def fig_cases_compact(mode: str = "pair", top: int | None = None, width: float =
                               fontsize=5.6)
     if mode == "pair":
         h, lab = axes[0, 0].get_legend_handles_labels()
+        order = [lab.index(x) for x in ("$Q_1$ (released)", "$Q_2$ (released)", "exact (not released)") if x in lab]
+        h, lab = [h[i] for i in order], [lab[i] for i in order]
     else:
         from matplotlib.patches import Patch
         h = [Patch(color=P.ORANGE), Patch(color=P.BLUE),
