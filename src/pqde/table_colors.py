@@ -1,0 +1,44 @@
+"""Cell colours for the quality tables (user, 2026-11-29): one smooth diverging scale, red (0) - light grey (0.5) - blue
+(1), the colour depending on the position alone, so that equal positions get equal colours.
+
+* value mode: the position is the value itself, clipped to [0, 1];
+* relative mode: the position is the ratio to PEEQ in the same row and metric on a log scale, 1/4 -> 0, equal -> 0.5,
+  4x -> 1, so that twice as high and half as high are equally far from grey.
+"""
+import math
+
+RED, MID, BLUE = (0xEC, 0x46, 0x47), (0xF2, 0xF2, 0xF2), (0x51, 0x9C, 0xED)
+
+
+def color(t: float) -> str:
+    """Hex colour (no '#') of the position t in [0, 1] on the red-grey-blue scale, linear in each half."""
+    t = min(max(t, 0.0), 1.0)
+    a, b, u = (RED, MID, t / 0.5) if t <= 0.5 else (MID, BLUE, (t - 0.5) / 0.5)
+    return "".join(f"{round(p + (q - p) * u):02X}" for p, q in zip(a, b))
+
+
+def value_pos(x: float) -> float:
+    return x
+
+
+def relative_pos(x: float, ref: float) -> float:
+    if ref <= 0:
+        return 0.5
+    r = max(x / ref, 1e-9)
+    return 0.5 + math.log2(r) / 4
+
+
+def cell(s: str, t: float) -> str:
+    return r"\cellcolor[HTML]{" + color(t) + "}" + s
+
+
+def colour_bar(mode: str, macro_sys: str = r"\sys{}") -> str:
+    """A 21-swatch bar under a table: 0 ... 1, or 1/4x ... 4x of PEEQ."""
+    sw = r"\cellcolor[HTML]{%s}\rule{0pt}{1.6ex}\hspace{0.9em}"
+    cells = " & ".join(sw % color(i / 20) for i in range(21))
+    if mode == "value":
+        return (r"{\scriptsize\setlength{\tabcolsep}{0pt}\begin{tabular}{l" + "c" * 21 + r"l}$0$\,~ & " + cells
+                + r" & ~\,$1$\end{tabular}}")
+    labels = {0: r"$\frac14\times$", 5: r"$\frac12\times$", 10: r"$=$\," + macro_sys, 15: r"$2\times$", 20: r"$4\times$"}
+    row2 = " & ".join((r"\multicolumn{1}{c}{" + labels[k] + "}") if k in labels else "" for k in range(21))
+    return r"{\scriptsize\setlength{\tabcolsep}{0pt}\begin{tabular}{" + "c" * 21 + "}" + cells + r"\\" + row2 + r"\end{tabular}}"
