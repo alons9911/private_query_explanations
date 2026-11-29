@@ -46,7 +46,7 @@ SAME_VIEWS = {"PEEQ", "OptPEEQ", "NonPrivate", "TopTauExhaustive"}  # select fro
 
 def fmt(metric, m, ds):
     if metric == "vsnpp" and m not in SAME_VIEWS:  # the cost of privacy only for the methods on the same views
-        return ""
+        return "--"
     v = val(metric, m, ds)
     s = f"{v:.2f}"
     if mode == "relative" and m == "PEEQ":
@@ -83,7 +83,7 @@ cap = (r"Quality at the defaults with every method, as the mean over the pairs o
        r"\BatchPEEQ{} releases what \sys{} releases and \ExhPEEQ{} what \NonPrivPEEQ{} releases, and \ExhTopK{} and "
        r"\ExhAll{} reach the objective of \NonPrivOpt{}. The ApproxRatio against \NonPrivPEEQ{} is computed per pair and "
        r"only for the methods that select from the views that the view stage retains, for which it is the cost of privacy; "
-       r"the other methods select from all views, so their cells are empty. The attribute@k of \RandomExpl{} is its "
+       r"the other methods select from all views, so they have a dash. The attribute@k of \RandomExpl{} is its "
        r"chance level.")
 if mode == "value":
     cap += r" Every cell is coloured by its value, from $0$ (red) through $0.5$ (grey) to $1$ (blue)."
