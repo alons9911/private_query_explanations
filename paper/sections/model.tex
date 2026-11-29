@@ -176,33 +176,41 @@ Unlike $\alpha$, $\gamma_R$ is not public, because $N=|D|$ differs between neigh
 
 \paratitle{Coverage.}
 A difference on a handful of tuples is weak evidence, so explanation frameworks pair deviation with a measure of mass, such as support~\cite{AgrawalIS93,MacroBase,DIFF,Anchors,ExplanationTables}.
-For a comparison, the natural choice is the two-sided support $|Q_1(\pD)|\cdot|Q_2(\pD)|$, which is $0$ for the one-sided Bachelor's view and which a single tuple changes by an amount that grows with the outputs.
+For two outputs, the natural choice is the two-sided support $|Q_1(\pD)|\cdot|Q_2(\pD)|$, which is $0$ for every one-sided view, however much of one output it holds, and which, a single tuple changes by an amount that grows with the outputs.
+% For a comparison, the natural choice is the two-sided support $|Q_1(\pD)|\cdot|Q_2(\pD)|$, which is $0$ for the one-sided Bachelor's view and which a single tuple changes by an amount that grows with the outputs.
 We instead \emph{add} the two output sizes:
 \begin{equation}
 \Cov(p,Q_1,Q_2,D)=\frac{|Q_1(\pD)|+|Q_2(\pD)|}{|D|}.
 \label{eq:coverage-proxy}
 \end{equation}
-Intuitively, coverage is the fraction of the database that the two outputs place in the view, counted once for each output, so it ranges in $[0,2]$ and a one-sided view keeps the full weight of its output.
+Intuitively, coverage is the fraction of the database that the two outputs place in the view, where a tuple in both outputs counts twice, so it ranges in $[0,2]$, and a one-sided view keeps the full weight of its output.
 For example, the Bachelor's view has coverage $2{,}181/48{,}842\approx0.045$, and the Master's view, with $874+2{,}453$ output tuples, has $0.068$.
 
 \paratitle{Diversity.}
 Explanations that are shown together should not repeat one another~\cite{MMR,GollapudiS09,LinBilmes11,DrosouP10}.
-The aspect that an explanation describes is its attribute, so we discount an attribute by the number of times that it was already used:
+Explanations on the same attribute describe the same aspect of the change, so we discount an attribute by how often it was already used:
+% The aspect that an explanation describes is its attribute, so we discount an attribute by the number of times that it was already used:
 \begin{equation}
 \DivS(A,S)=\lambda^{\,\mathrm{count}(A,S)},
 \qquad 0\le\lambda\le1,
 \label{eq:diversity-score}
 \end{equation}
 where $S$ is the set of explanations selected so far and $\mathrm{count}(A,S)$ is the number of them with attribute~$A$.
-The discount reads only released explanations and never the database, so it has no sensitivity of its own.
+The discount reads only released explanations and never the database, so it has sensitivity~$0$.
+% no sensitivity of its own.
 
-\paratitle{The quality of a set of explanations.}
-The discount depends on the order of selection, whereas what we release, and wish to evaluate, is a set.
+% \paratitle{The quality of a set of explanations.}
+\paratitle{The quality of an explanations set.}
+The discount depends on the selection order, whereas we release, and evaluate, a set.
+We therefore score sets directly. This is the objective that \sys{} maximizes.
+
+% The discount depends on the order of selection, whereas what we release, and wish to evaluate, is a set.
 
 \begin{definition}[Set-level utility]
 \label{def:setobj}
 Let $E\subseteq\mathcal{E}$ be a set of candidates, and for an attribute $A$ let
-$h^A_{(1)}\ge h^A_{(2)}\ge\cdots$ be the scores $\HD_\gamma(c)$ of the candidates $c\in E$ with $A_c=A$, in decreasing order, with $h^A_{(j)}=0$ for every $j$ beyond the number of such candidates.
+$h^A_{(1)}\ge h^A_{(2)}\ge\cdots$ be the scores $\HD_\gamma(c)$ of the candidates $c\in E$ with $A_c=A$, %in decreasing order, 
+with $h^A_{(j)}=0$ for every $j$ beyond the number of such candidates.
 For a non-increasing sequence of weights $w_1\ge w_2\ge\cdots\ge0$ with $w_1=1$,
 \begin{equation}
 F_w(E)=\sum_{A\in\Attrs}\;\sum_{j\ge1} w_j\, h^A_{(j)} .
@@ -225,5 +233,6 @@ Over the neighboring databases on which the following scores are defined, (1)~th
 Hence none of the three sensitivities decreases as the database grows.
 \end{proposition}
 
+\yuval{need to say how we combine the measures first?}
 The proof appears in \ifpaper the full version~\cite{fullversion}\else \Cref{app:proof-classical}\fi.
 In contrast, Section~\ref{subsec:dp-proof} shows that $\HD_\gamma$ has sensitivity $1/(1+\gamma)$, and that smoothed representativeness and coverage, combined into one score of a view, have sensitivity at most $4/N$.

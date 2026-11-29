@@ -9,8 +9,12 @@ We evaluate \sys{} on seven datasets and $40$ query refinements, $14$ of them fr
 \paratitle{Summary of findings.}
 Every release describes the tuples that the refinement adds or removes, which neither query states.
 At $\epsilon=1$, \sys{} keeps $86\%$ of the utility of its noise-free counterpart, so privacy costs little once the views are fixed.
-The larger loss comes from the view stage, which keeps $72\%$ of the non-private optimum and in exchange explains views that hold twice as much of the two outputs.
+The larger loss comes from the view stage, which keeps $72\%$ of the non-private optimum ut explains views that hold twice as much of both outputs.
+%and in exchange explains views that hold twice as much of the two outputs.
 Privacy adds no measurable running time, and the time of \sys{} grows linearly with the size of the database and the number of views.
+
+
+
 
 % ---------------------------------------------------------------
 \subsection{Setup}
@@ -59,13 +63,14 @@ We compare \sys{} with three baselines and a random reference.
   \item \SingleStage{} runs Algorithm~\ref{alg:topk} over the candidates of all views with the budget $\epsilon_P+\epsilon_S$, so it skips the view stage.
   \item \RandomExpl{} draws $k$ candidates uniformly at random.
 \end{itemize}
-For running time, we also measure \BatchPEEQ{}, which computes the statistics of all views on the same attributes in one pass over $D$, and three exhaustive searches that do not rely on Proposition~\ref{prop:greedy-exact}, namely \ExhPEEQ{}, \ExhTopK{} and \ExhAll{} \ifpaper\cite{fullversion}\else(\Cref{app:exp-details})\fi.\par}
+For running time, we also measure \BatchPEEQ{}, which computes the statistics of all views on the same attributes in one pass over $D$, and three exhaustive searches that do not rely on Proposition~\ref{prop:greedy-exact}, namely \ExhPEEQ{}, \ExhTopK{} and \ExhAll{} \ifpaper\cite{fullversion}\else(\Cref{app:exp-details})\fi.\par}\yuval{No description of these methods in paper?}
 
 \paratitle{Metrics.}
-An explanation has no ground truth, so we measure how much of the attainable difference a release captures, which attributes it explains, and how much of the two outputs its views hold.
+An explanation has no ground truth, so we measure each release against reference methods and by the coverage of its views.
+%so we measure how much of the attainable difference a release captures, which attributes it explains, and how much of the two outputs its views hold.
 \begin{itemize}[leftmargin=*,itemsep=1pt,topsep=2pt]
   \item The \emph{ApproxRatio} of a release $E$ against a reference method that outputs $E_R$ is $F_\lambda(E)/F_\lambda(E_R)$, where both sets are scored at the default $\gamma$ of the pair. Against \NonPrivOpt{} it measures the overall loss, and the ratio between \sys{} and \NonPrivPEEQ{} measures the cost of privacy alone.
-  \item \emph{Attribute@k} is the multiset overlap between the attributes that a release explains and those of \NonPrivOpt{}, divided by $k$, and we read it against the chance level of $k$ random candidates. We prefer it to precision@k because many views are near-duplicates, so a release can explain what \NonPrivOpt{} explains through different views.
+  \item \emph{Attribute@k} is the multiset overlap between the attributes that a release and \NonPrivOpt{} explain\yuval{contain/use}, divided by $k$, read it against the chance level of $k$ random candidates. We prefer it to precision@k because many views are near-duplicates, so a release can explain what \NonPrivOpt{} explains through different views.
   \item \emph{Coverage} is the mean $\Cov$ of the explained views (Eq.~\eqref{eq:coverage-proxy}), since a view that holds few output tuples tells the analyst little.
 \end{itemize}
 

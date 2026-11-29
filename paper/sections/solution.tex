@@ -10,7 +10,7 @@ We first explain why the measures are combined in two stages rather than in one 
 \paratitle{Selecting from all candidates at once.}
 A natural first attempt is to combine the four measures into one score, for instance their product, and to run $k$ rounds of private selection over the whole candidate space $\mathcal{E}$.
 This approach has two drawbacks.
-The first is cost, since the selection has to build the histograms of $|\views|\cdot|\Attrs|$ candidates, more than ten thousand in the running example.
+The first is cost: the selection must build the histograms of $|\views|\cdot|\Attrs|$ candidates, more than ten thousand in the running example.
 The second is sensitivity.
 By the product rule, the change of a product includes the change of each factor multiplied by the \emph{value} of the others, so the sensitivity of the combined score is governed by the largest value that the view-level measures can take, which is close to $2$, whereas the differences between actual candidates are scaled by the values that these measures take on their views, for instance $0.068\cdot0.80\approx0.054$ for the Master's view of the running example.
 The noise of every round would thus double, while the differences that it has to resolve would shrink by more than an order of magnitude.
@@ -82,7 +82,7 @@ We describe both, explain how their parameters are set, and trace them on the ru
 \end{algorithm}
 
 \paratitle{The view stage (Algorithm~\ref{alg:main}).}
-In addition to the inputs of Section~\ref{subsec:private-query-difference-setting}, the algorithm takes the diversity weight $\lambda$, the reference fraction $\alpha$ of Eq.~\eqref{eq:gammaR-rule}, and a public lower bound $\bar N$ on the size of the database, whose role we explain in Section~\ref{subsec:dp-proof}.
+In addition to the inputs of Section~\ref{subsec:private-query-difference-setting}\yuval{discuss, where is $\mathcal{A}_R$?}, the algorithm takes the diversity weight $\lambda$, the reference fraction $\alpha$ of Eq.~\eqref{eq:gammaR-rule}, and a public lower bound $\bar N$ on the size of the database, whose role we explain in Section~\ref{subsec:dp-proof}.
 It splits the budget between view selection, explanation selection and histogram release (Line~1).
 The split is a parameter, and we use equal shares, which perform as well as the other splits that we tested (Section~\ref{subsec:quality}).
 After setting the constants $\gamma_R$, $\tau$ and $\gamma$ (Line~3, explained below), it computes the usefulness of every view (Line~4) and selects $\tau$ views with the one-shot top-$\tau$ mechanism~\cite{DurfeeRogers19} (Line~5), the only step of this algorithm that draws on the privacy budget.
@@ -138,7 +138,9 @@ With $\bar N=N$, the view stage is calibrated to $4/\bar N\approx8\cdot10^{-5}$,
 In one run, Algorithm~\ref{alg:main} retains $15$ of the $1{,}052$ views, among them the view $\texttt{education}=\texttt{Masters}$, which has a coverage of $0.068$ and a representativeness of $0.80$, and hence a usefulness of $0.054$, well above the noise.
 
 The first round of Algorithm~\ref{alg:topk} selects the Master's view with the attribute \texttt{occupation}, the candidate of Figure~\ref{fig:candidates}(a), and releases its two histograms with Laplace noise of scale $2k/\epsilon_H=30$.
-At this scale the large bars of an explanation remain legible and the small ones are dominated by the noise, as the release shown in Figure~\ref{fig:case-a2} in Section~\ref{sec:usecase-results} illustrates.
+At this scale the large bars of an explanation remain legible and the small ones are dominated by the noise (see Figure~\ref{fig:case-a2})
+%, as the release shown in Figure~\ref{fig:case-a2}
+%in Section~\ref{sec:usecase-results} illustrates.
 The counter of \texttt{occupation} is then incremented, so in the second round every candidate on \texttt{occupation} counts at half of its score, which moves the second explanation to a different attribute.
 \end{example}
 
@@ -191,9 +193,11 @@ The proof appears in \ifpaper the full version~\cite{fullversion}\else \Cref{app
 Intuitively, for the explanation stage, one tuple affects a single bin of the view, and a bin changes the most when it is almost empty.
 For example, a bin with a single tuple that only $Q_1$ selects contributes $1/(1+\gamma)$, and a second tuple that only $Q_2$ selects brings its contribution to $0$.
 For the view stage, one tuple changes coverage by at most $2/N$.
-Smoothed representativeness may change by more on a small view, but in the product it is multiplied by the coverage of the view, which is at most $2m/N$ for a view of $m$ tuples.
-The usefulness of every view therefore changes by $O(1/N)$ whatever its size.
+Smoothed representativeness may change by more on a small view, but in the product it is multiplied by the coverage of the view, which is at most $2m/N$ for a view of $m$ tuples, so usefulness changes by $O(1/N)$.
+% The usefulness of every view therefore changes by $O(1/N)$ whatever its size.
 The condition $N\ge1/\alpha$ only excludes databases of fewer than $100$ tuples for our choice of $\alpha$.
+
+
 
 \paratitle{The role of the public bound $\bar N$.}
 Under the unbounded relation, neighboring databases have different sizes, so a noise scale of $4/|D|$ would differ between them, whereas a privacy guarantee compares one and the same mechanism on both.
@@ -208,8 +212,8 @@ Given a public bound $\bar N\ge1/\alpha$ that is fixed before $D$ is read, Algor
 \end{theorem}
 
 The proof appears in \ifpaper the full version~\cite{fullversion}\else \Cref{app:proof-privacy}\fi.
-Intuitively, the view stage is $\epsilon_P$-differentially private by the guarantee of the one-shot top-$\tau$ mechanism~\cite{DurfeeRogers19} at sensitivity $4/\bar N$.
-Every round of the explanation stage applies the exponential mechanism at sensitivity $1/(1+\gamma)$ and the Laplace mechanism to a pair of histograms of $L_1$-sensitivity $2$, and adaptive composition (Theorem~\ref{thm:sequential-composition}) adds the budgets up to $\epsilon$.
+The view stage is $\epsilon_P$-differentially private by the guarantee of the one-shot top-$\tau$ mechanism~\cite{DurfeeRogers19} at sensitivity $4/\bar N$.
+Every round of the explanation stage applies the exponential mechanism at sensitivity $1/(1+\gamma)$ and the Laplace mechanism to a pair of histograms of $L_1$-sensitivity $2$, and adaptive composition (Theorem~\ref{thm:sequential-composition}) adds the budgets up to~$\epsilon$.
 
 \paratitle{Complexity.}
 \label{subsec:complexity-analysis}

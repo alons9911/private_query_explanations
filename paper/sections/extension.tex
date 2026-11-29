@@ -10,7 +10,8 @@ For contrasts between groups the property holds and the outputs are moreover dis
 \label{subsec:ext-contrast}
 
 DPXPlain~\cite{TaoGMR22} explains why, in the noisy answer to a group-by query with grouping attribute $A_{gb}$ and aggregate $agg(A_{agg})$, the value of a group $g_1$ is larger than that of a group $g_2$.
-We read the group-by query as one query per group, so the question becomes the pair of selections $Q_i=\sigma_{\varphi\wedge A_{gb}=g_i}$ for $i=1,2$, where $\varphi$ is the condition of the query, and an explanation shows where, and in which attribute, the two populations whose aggregate values differ are composed differently.
+We read the group-by query as one query per group, so the question becomes the pair of selections $Q_i=\sigma_{\varphi\wedge A_{gb}=g_i}$ for $i=1,2$, where $\varphi$ is the condition of the query, and an explanation shows where, and in which attribute, the two groups are composed differently.
+%the two populations whose aggregate values differ are composed differently.
 Both outputs are selections, so \sys{} applies as it is.
 Since a tuple belongs to at most one of them, two of its bounds tighten.
 
@@ -54,4 +55,4 @@ Enforcing a bound, for example by a projection to bounded degree~\cite{Kasiviswa
 The second option moves the difficulty outside \sys{}.
 The detection of conflicts is treated as part of the black box, like a refinement mechanism, so that every tuple carries a flag that states whether it is involved in a violation, and $Q_2$ selects the unflagged tuples of $Q(D)$.
 Both outputs are then selections and \sys{} applies unchanged, but its guarantee is with respect to neighboring \emph{annotated} databases and does not cover the effect of a tuple on the flags of the others, whose privacy cost belongs to the annotation step.
-Section~\ref{sec:experiments} uses this option.
+Section~\ref{sec:experiments} uses this option.\yuval{?}
