@@ -58,3 +58,8 @@ introduction.tex: ה-bullet (six datasets, 36, בלי "averaged over the 36 pair
 appendix.tex: תיאור Healthcare בהערה, "and the four on Healthcare" נמחק, שני משפטי הסף של 1,000 בהערה.
 קבצים שלמים: sections/pairs_table.tex, sections/attributes_table.tex; איורים: figures/exp/runtime_grid.pdf (בלי שורת Healthcare), figures/exp/cases_top2.pdf.
 מספרי זמן הריצה על 36 הזוגות: NonPrivPEEQ עד 0.9% מ-PEEQ; BatchPEEQ פי 5.3-11.2 (חציון 7.6, היה 7.3 עם Healthcare); ExhAll מעל הגבול מ-k=3 בכל הזוגות.
+
+# מעכשיו (2026-11-29): בלי הוראות הדבקה
+כל שינוי מגיע כתיקייה docs/overleaf_update (וגם docs/overleaf_update.zip) עם הקבצים ששונו מול הגרסה האחרונה
+של Overleaf שהמשתמש שלח, בנתיבים של Overleaf, להעלאה במקום הקיימים: scripts/make_overleaf_update.sh BASE.
+שינוי 8 (מול v10): "about seven times faster" -> "about \added{eight} times faster" (חציון 7.6 על 36 הזוגות).

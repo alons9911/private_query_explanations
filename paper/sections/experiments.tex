@@ -262,7 +262,7 @@ Attributes with hundreds of values, however, take most of the explanations, such
 Privacy adds no measurable running time, since \sys{} and \NonPrivPEEQ{} are within $2\%$ of each other on every pair and almost all of their time is the computation of usefulness that they share (Figures~\ref{fig:scalability} and~\ref{fig:attrs}, top).
 As Section~\ref{subsec:complexity-analysis} predicts, the time of \sys{} is linear in $N$ and $|\views|$ and flat in $k$ and $|\Attrs|$.
 At the defaults, \sys{} takes at most $0.6$\,s on \added{four of the six} datasets and $24$\,s on ACSIncome, which has $1.7$ million tuples.
-\BatchPEEQ{} releases the same explanations about seven times faster, because it computes the statistics of all views on the same attributes in one pass.
+\BatchPEEQ{} releases the same explanations about \added{eight} times faster, because it computes the statistics of all views on the same attributes in one pass.
 The exhaustive searches do not scale, and \ExhTopK{}, \ExhPEEQ{} and \ExhAll{} exceed the $30$-minute limit from $k=8$, $k=6$ and $k=3$, respectively.
 % Detailed numbers (preview run), left out of the text for space; the full run updates them.
 % ExhPEEQ (TopTauExhaustive, every candidate of the retained views; supplementary run results_toptau, 10 runs per point, the 40 pairs):
