@@ -1,149 +1,127 @@
-# private_query_explanations
+# PEEQ: Privately Explaining Query Differences
 
-Code, data and results for the paper **"PEEQ: Privately Explaining Query Differences"**.
-The full version of the paper, with the appendix, is [`full_version.pdf`](full_version.pdf)
-(rebuilt by `scripts/build_full_version.sh`), and its LaTeX sources are in [`paper/`](paper/).
-The repository implements the algorithms of the paper and runs the experiments of its
-Section 6, producing the paper's tables and figures.
+Code, data pointers, results and LaTeX sources of the paper
+**"PEEQ: Privately Explaining Query Differences"**.
+The full version of the paper, with the appendix, is [`full_version.pdf`](full_version.pdf),
+and its sources are in [`paper/`](paper/).
+
+PEEQ explains how a refinement of a selection query changes the selected population while
+satisfying differential privacy. Given two queries `Q1` and `Q2` over a private database, it
+releases noisy histograms of their outputs on views and attributes that it selects privately, in
+two stages: a view stage that retains the views that are representative and cover the outputs
+(Algorithm 1), and an explanation stage that selects `k` candidates of those views by a smoothed
+difference measure with a diversity discount (Algorithm 2).
+
+## Quick start
 
 ```
-pip install -e ".[test]"      # numpy, pandas, matplotlib, pyyaml (+ pytest)
-make data                     # download Adult, Tax, Hospital (+ StackOverflow if reachable)
-make test                     # unit tests, incl. empirical checks of the sensitivity bounds
-make all                      # E1-E6 + case studies + results/REPORT.md (about 2 hours, mostly E4)
+pip install -e ".[test]"                          # Python >= 3.10: numpy, pandas, matplotlib, pyyaml (+ pytest)
+python -m pqde data adult acsincome tax compas law meps   # download the six datasets into data/raw/
+python -m pytest -q                               # unit tests, incl. empirical checks of the sensitivity bounds
+python -m pqde explain A2 --epsilon 1 --seed 0    # one private release of the running example, printed
 ```
 
-`results/` is committed, so the numbers and figures of the last full run can be
-read without running anything: start at [`results/REPORT.md`](results/REPORT.md).
+`results/`, `results_full/` and `results_toptau/` are committed, so every number and figure of
+the paper can be read or redrawn without running an experiment (see
+[Reproducing the paper](#reproducing-the-paper)).
 
-**Case studies.** [`docs/CASE_STUDIES.md`](docs/CASE_STUDIES.md) presents six
-refinement pairs (R1–R6) and four CQA pairs (C1–C4) chosen by a pair search
-for the paper's motivation, with the explanations the private algorithm
-releases on them (`pqde run search`, then `pqde run cases`).
+## Repository layout
 
-## What is implemented
+```
+configs/          datasets.yaml (public schema and bins) · pairs.yaml (query pairs) · experiments.yaml (defaults and grids)
+src/pqde/         the library: measures, statistics cache, mechanisms, Algorithms 1-2, baselines, experiments, figures, tables
+scripts/          rescoring, paper tables and numbers, figure drawing, sharded running-time runs, full-version build
+tests/            unit tests
+results/          case studies and quality experiments (raw runs in <exp>/raw/, rescored scores in rescored/)
+results_full/     running-time experiments (E4, E5, E7), merged from the shards
+results_toptau/   supplementary running-time run of ExhPEEQ
+results_shards/   per-machine raw outputs of the sharded runs
+paper/            LaTeX sources (main.tex, sections/, figures/)
+full_version.pdf  the paper with the appendix
+data/raw/         downloaded datasets (git-ignored)
+```
 
-| Paper | Code |
-|---|---|
-| Predicates, `Q(D) = σ_φ(D)` (§2.1) | `pqde/query.py` — a small SQL-WHERE parser/evaluator |
-| Predicate views `P`, `ℓ ≤ 2` (Def. 2.1) | `pqde/views.py` |
-| Public bins, 6 quantile bins for numeric attributes (§2.3, §5.1) | `pqde/data/encode.py` |
-| `HD_γ` (Def. 3.4, Eq. 1), `Rep_{γR}` (Def. 3.5, Eq. 2–3), `Cov` (Eq. 5), `Use` (Eq. 8), `Div` (Eq. 6), `F_w` (Def. 3.6, Eq. 7) | `pqde/measures.py` |
-| One-off statistics cache: view sizes, `Rep`, `Use`, the three histograms of every candidate (§4.2 "Complexity") | `pqde/stats.py` |
-| Laplace (Def. 2.14), exponential (Def. 2.15), one-shot top-k (Def. 2.16) | `pqde/mechanisms.py` |
-| **Algorithm 1** (budget split, `γR = N`, `τ = min(3k,|P|)` Eq. 11, `γ = 2 ln(τ|Attrs|) k/ε_S` Eq. 12, private view selection with `Δ = 7/(4|D|)`) | `pqde/algorithm.py: explain` |
-| **Algorithm 2** (k rounds of `ExpMech` on `HD_γ · λ^Counts[A]` with `Δ = 1/(1+γ)`, `Laplace(2k/ε_H)` paired release; optional difference release `Laplace(k/ε_H)`) | `pqde/algorithm.py: find_top_k_explanations` |
-| Baselines B1 (`ε→∞`, constants held), B2 (exhaustive over size-k subsets, top-k per attribute), B3 (exact top-τ + greedy), ApproxRatio with `γ_eval = 0` (§5.1) | `pqde/baselines.py` |
-| Query refinement under output constraints (Def. 2.4–2.5), ERICA-style search used to fill the pairs the paper leaves TBD | `pqde/refinement.py` |
-| Consistent query answering via the conflict hypergraph for FDs (Def. 2.6–2.7) and the H1–H3 selection rule (§5.1) | `pqde/cqa.py` |
-| The twelve query pairs (Table 2) | `configs/pairs.yaml`, `pqde/pairs.py` |
+## Datasets and query pairs
 
-### Experiments (Section 5)
+| Dataset | N | Pairs | Data | Pairs from |
+|---|---:|---:|---|---|
+| Adult | 48,842 | 7 | UCI census extract (train + test) | our refinements |
+| ACSIncome | 1,664,500 | 10 | folktables ACSIncome as distributed with Erica | Erica (Li et al., PVLDB 2023) |
+| Tax | 200,000 | 4 | Tax benchmark of the data-cleaning literature (clean file of Raha) | our refinements |
+| COMPAS | 11,757 | 5 | ProPublica COMPAS scores | our refinements, groups of Erica |
+| Law Students | 21,791 | 5 | LSAC bar-passage study | our refinements |
+| MEPS | 35,427 | 5 | 2015 Medical Expenditure Panel Survey | our refinements |
 
-| ID | Question | Driver | Main outputs |
+`python -m pqde data` downloads each dataset from its public source (`src/pqde/data/sources.py`).
+The public schema of every dataset (view, explanation and reference attributes, and the bins of
+the numeric attributes) is in `configs/datasets.yaml`.
+
+The 36 pairs are listed in `configs/pairs.yaml` and in the appendix of the paper (Table 5). The
+pair IDs in the code differ from those of the paper, where each case study is pair 1 of its
+dataset: `python -m pqde.paper_tables` writes the paper's pairs table, and
+`pqde.paper_tables.display_ids()` maps the IDs (for instance, `A2` is A1 in the paper,
+`ACS_Q1C1` is S1 and `CO1` is C1). `python -m pqde pairs <id>` prints the sizes of a pair's
+outputs and how its constraint is met.
+
+## Methods
+
+| Paper | Code | What it is |
+|---|---|---|
+| PEEQ | `PRIV_EXPL` | Algorithms 1 and 2 |
+| BatchPEEQ | `OPT_PRIV_EXPL` | PEEQ with the statistics of all views on the same attributes computed in one pass; identical releases |
+| NonPrivPEEQ | `B1` | both stages of PEEQ without noise |
+| NonPrivOpt | `OPT` | the `k` candidates of all views with the largest `F_λ`, computed exactly by greedy selection |
+| SingleStage | `SINGLE_STAGE` | Algorithm 2 over the candidates of all views, without a view stage |
+| Random | `RANDOM` | `k` candidates drawn uniformly at random |
+| ExhPEEQ | `EXH_TOPTAU` | the view stage of NonPrivPEEQ, then an exhaustive search over the retained views |
+| ExhTopK | `EXH_ALL` | an exhaustive search over the `k` best candidates of each attribute of all views |
+| ExhAll | `EXH_NAIVE` | an exhaustive search over every candidate of every view |
+
+The implementation follows the paper: `src/pqde/measures.py` (`HD_γ`, `Rep_γR`, `Cov`, `Use`,
+`Div`, `F_λ`), `src/pqde/stats.py` (the statistics cache), `src/pqde/mechanisms.py` (the Laplace,
+exponential and one-shot top-τ mechanisms), `src/pqde/algorithm.py` (Algorithms 1 and 2), and
+`src/pqde/baselines.py` and `src/pqde/runner.py` (the other methods).
+
+## Parameters
+
+Every experiment starts from the `defaults` of `configs/experiments.yaml` and changes only the
+parameter it studies: the whole dataset and every public view, `k = 5`, `λ = 0.5`, `ε = 1` split
+equally between view selection, explanation selection and histogram release, `τ = min(3k, |P|)`,
+`γ = 2 ln(τ|Attrs|) k / ε_S` and `γ_R = N/100`. Each accuracy point averages 40 private releases
+per pair. Each running-time point is run 10 times per pair, all methods of a run on one machine,
+with a limit of 30 minutes per run; a point that reaches the limit is run 3 times. All randomness
+is seeded.
+
+The quality metrics of the paper (ApproxRatio against NonPrivOpt and attribute@k) score every
+release with `F_λ` at the pair's default `γ`; `scripts/rescore_bruteforce.py` computes them from
+the selections stored in the raw runs into `results/rescored/`.
+
+## Reproducing the paper
+
+| Paper | Run | Outputs | Tables, figures and numbers |
 |---|---|---|---|
-| E1 | One release per pair (§5.2): what the queries say, which views the first stage keeps, what the released histograms say | `experiments/e1_case_studies.py` | `results/e1/<pair>/report.json`, `explanations.png` (Fig. 4/5), `release_leaves.png` (Fig. 3) |
-| E2 | Accuracy vs. ε against B1–B3: ApproxRatio, Jaccard, precision@k, attribute precision@k, view Jaccard, release error (§5.3.1) | `experiments/e2_accuracy.py` | `results/e2/table3_approx_ratio.md`, `table_set_metrics.md`, `eps_<metric>_by_{dataset,pair}.png` |
-| E3 | What drives accuracy: margins, bins vs γ, the view stage alone, the budget split | `experiments/e3_drivers.py` | `results/e3/*.md`, `view_stage_<dataset>.png` |
-| E4 | End-to-end running time of PRIV_EXPL, OPT_PRIV_EXPL, B1, B2, B3 vs. k, N, ε, \|P\|, τ, γ, one row of panels per dataset, with a time limit per run (§5.3.2) | `experiments/e4_scalability.py` | `results/e4/runtime_<dataset>.png`, `runtime_all_datasets.png` |
-| E5 | End-to-end cost per pair at the defaults, B2 growth, statistics routes (original vs O1 vs O1+O3), identity of OPT_PRIV_EXPL and PRIV_EXPL | `experiments/e5_runtime.py` | `results/e5/default_point_per_pair.md`, `routes.md`, `identity.md`, `fig8*.png` |
-| E6 | Accuracy vs. the smoothing constant γ (multiples of Eq. (12), 0 = unsmoothed) | `experiments/e6_gamma.py` | `results/e6/ratio_B2_by_gamma.md`, `gamma_<metric>_by_{dataset,pair}.png` |
-| search | Which pairs best show the motivation: hidden drift, drift inside the constrained group, unexplained aggregate change, CQA drop/unevenness, DP visibility | `experiments/pair_search.py`, `search.py`, `configs/pair_search.yaml` | `results/pair_search/*.csv` |
-| cases | Case studies R1–R6, C1–C4: release, stability over 40 runs, ApproxRatio | `experiments/case_studies.py` | `results/case_studies/`, `docs/CASE_STUDIES.md` |
+| Case studies (Section 6.2) | `python -m pqde run e1` | `results/e1/<pair>/report.json` | `pqde.paper_figures.fig_cases_top2()`, `fig_cases()` |
+| Quality at the defaults (Section 6.3) | `python -m pqde run e2 e8`, then `scripts/rescore_bruteforce.py` and `scripts/quality_all_methods.py` | `results/rescored/quality_all.csv` | `scripts/quality_main_rows.py` (Table 3), `scripts/quality_all_table.py relative paper/sections/quality_all_table.tex group` (Table 6), `scripts/chapter_numbers.py` |
+| Parameters ε, γ, τ, λ and the budget split (Section 6.3, Appendix C) | `python -m pqde run e2 e3 e6 e8` | `results/e2`, `e3`, `e6`, `e8` | `scripts/draw_chapter_figures.sh quality view_stage`, `pqde.paper_figures.fig_params()`, `fig_split()` |
+| Number of explanation attributes (Section 6.3) | `python -m pqde run e7a e7t` | `results/e7`, `results_full/e7` | `RT_BASE=results_full scripts/draw_chapter_figures.sh attrs` |
+| Running time (Section 6.4, Appendix C) | `python -m pqde run e4 e5 e7t7` (sharded, below) | `results_full/`, `results_toptau/` | `RT_BASE=results_full scripts/draw_chapter_figures.sh runtime_grid`, `scripts/runtime_numbers.py results_full`, `scripts/runtime_sanity.py results_full` |
+| Pairs and attributes tables (Appendix C) | | | `python -m pqde.paper_tables` |
 
-## Datasets
+`python -m pqde run <exp> --pairs <id> ...` runs an experiment on some pairs, `--quick` runs it
+with few trials, and `python -m pqde plot <exp>` redraws its figures from the raw data alone.
+Each experiment writes one row per run to `<results>/<exp>/raw/*.csv`, including the released
+selections, and builds its figures only from those files.
 
-| Dataset | Source | N | Notes |
-|---|---|---|---|
-| Adult | UCI census extract (train + test); falls back to a GitHub mirror when UCI is unreachable | 48,842 | |
-| ACSIncome | folktables ACSIncome as distributed with **Erica** (Li et al., PVLDB 17(2), 2023), with Erica's preprocessing; refinement pairs ACS_* = Erica's queries Q1–Q4 and constraints C1–C8 with Q′ taken from the minimal refinements Erica returned | 1,664,500 | `pqde run erica` decodes and selects the refinements |
-| Tax | Tax benchmark of the data-cleaning literature (BigDaMa/raha copy, clean version) | 200,000 | the paper quotes N = 500,000; set `target_rows: 500000` in `configs/datasets.yaml` to up-sample (E4 does so for its N sweep) |
-| IPUMS-CPS | the extract distributed with DPXPlain (Tao et al., PVLDB 2022), prepared exactly as DPXPlain does (2011–2019, 0 < INCTOT < 200k); used for the **contrast** pairs I1–I17 = DPXPlain's group comparisons | 1,146,552 | replaces the synthetic StackOverflow pairs S1–S3 (still loadable) |
-| Tax (dirty) | the same 200k tuples with injected errors (BigDaMa/raha `dirty.csv`), formatting normalised; constraints = the published Tax rules of Ni et al. (PVLDB 2024) without `area_code→state` (see notes) | 200,000 | CQA pairs C1–C3 |
-| Hospital | HoloClean hospital benchmark (dirty), FDs `HospitalName→ZipCode`, `HospitalName→PhoneNumber`, `ZipCode→City` | 1,000 | categorical domains declared by the clean file; typos fall into `Other` |
+The running-time experiments take several days on one machine, so we ran them in shards of
+independent jobs, each one experiment on one pair, so that all methods of a run share a machine:
+`scripts/plan_runtime_shards.py` and `scripts/plan_toptau_shards.py` write the job lists
+(`scripts/shards/*.jobs`), `scripts/run_shard.sh <name>` runs a shard, and
+`scripts/merge_shards.py` merges the outputs into one results directory.
 
-The public schema of every dataset (explanation attributes, reference
-attributes, view attributes, bins) lives in `configs/datasets.yaml`.
+`scripts/build_full_version.sh` builds `full_version.pdf` from `paper/`.
 
-## Query pairs and their sources
+## Tests
 
-Every pair in `configs/pairs.yaml` has a `source` field (the paper's Table 2,
-Erica's benchmark, DPXPlain's questions, or this stack's own search);
-`pqde pairs --provenance` writes the table [`docs/PAIRS.md`](docs/PAIRS.md) to cite
-in the paper.
-
-## Command line
-
-```
-pqde data                         # fetch + describe the datasets
-pqde pairs A2 T1                  # resolve pairs (sizes, constraint shares, how Q' / Q_Sigma was made)
-pqde explain A2 --epsilon 1 --seed 0      # one private run, printed
-pqde run e2 --pairs A1 A2 T1 --trials 40  # one experiment, any subset of pairs
-pqde run e1 e2 e3 e4 e5 e6 --quick --out results/_scratch   # smoke run
-pqde plot e2 e4                   # rebuild figures from the saved raw data only (no re-run)
-pqde all                          # everything + results/REPORT.md
-```
-
-Library use:
-
-```python
-from pqde.pairs import resolve_pair
-from pqde import explain, Params
-
-pair = resolve_pair("A2")                  # or build masks yourself and call pqde.build_cache
-cache = pair.cache()                       # exact statistics on the trusted server
-res = explain(cache, Params(k=5, epsilon=1.0), rng=0)
-for e in res.explanations:                 # only view, attribute and noisy histograms are released
-    print(e.view_label, e.attr, e.noisy_h1.round(), e.noisy_h2.round())
-```
-
-## Parameters (Section 5.1 defaults, `configs/experiments.yaml`)
-
-Every experiment starts from one `defaults` block and changes only the
-parameter it studies: the whole dataset, every public view, `k = 5`,
-`λ = 0.5`, `ε = 1` split equally between view selection, explanation selection
-and histogram release.  The derived constants follow the algorithm's rules
-(also when k, ε or τ is the varied parameter): `τ = min(3k, |P|)`,
-`γ = 2 ln(τ|Attrs|) k / ε_S`, `γR = N`.  40 private runs per accuracy point,
-metric `F_λ` with `γ_eval = 0`, time limit 60 s per timed run.  All randomness
-is seeded (`defaults.seed`).
-
-## Raw data and figures
-
-Each experiment writes one row per run to `results/<exp>/raw/*.csv` (for the
-accuracy experiments including the released set and the retained views), and
-builds its figures only from those files: `pqde plot <exp>` re-draws them
-without re-running anything.
-
-## Methods compared and the optimisations
-
-| method | what it is |
-|---|---|
-| `PRIV_EXPL` | Algorithm 1, statistics by the route of Section 4.2 (one pass per view; histograms only for the views scored) |
-| `OPT_PRIV_EXPL` | the same algorithm with O1 (views constraining the same attributes computed together in one grouped pass) and O3 (the three histograms of a scored view in one combined pass) |
-| `B1`, `B2`, `B3` | the baselines of Section 5.1, on the original route |
-
-O1 and O3 compute exactly the same numbers, so the mechanisms receive
-identical inputs and the release has the same distribution (the privacy
-analysis is unchanged); `tests/test_stats_modes.py` and E5 check that both
-methods release identical outputs for the same randomness.  Every experiment
-other than the running-time comparison uses the original route.  The closed
-form of Rep at `γR = N` (Eq. (10)) is not used as an optimisation: at
-`γR = N`, Rep depends only on the view size (see the reproduction notes).
-
-## Reproduction notes
-
-See [`docs/REPRODUCTION_NOTES.md`](docs/REPRODUCTION_NOTES.md) for the
-places where this stack had to make a choice the paper leaves open (view
-attributes, A3/T2/T3, H2/H3, the margin definition), where its numbers differ
-from the draft, and which of the draft's TODOs each output answers.
-
-## Layout
-
-```
-configs/      datasets.yaml (public schema) · pairs.yaml (Table 2) · experiments.yaml (grids)
-src/pqde/     the library (see table above) + experiments/ + cli.py + report.py
-tests/        unit tests (measures, cache, mechanisms, algorithm, sensitivity bounds, CQA, refinement, paper numbers)
-results/      outputs of the last full run (CSV / JSON / PNG / PDF) and REPORT.md
-data/raw/     downloaded datasets (git-ignored)
-```
+`python -m pytest -q` runs the unit tests: the measures and the statistics cache against direct
+computations, the mechanisms, Algorithms 1 and 2, the empirical checks of the sensitivity bounds
+of the two stages, and the identity of the releases of PEEQ and BatchPEEQ.
