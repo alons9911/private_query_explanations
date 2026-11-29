@@ -20,7 +20,7 @@ The noise of every round would thus double, while the differences that it has to
 \caption{Private-Queries-Diff-Top-$k$-Explanation}
 \label{alg:main}
 \begin{algorithmic}[1]
-\Require Private dataset $D$; queries $Q_1,Q_2$; views $\mathcal{P}$; explanation \added{and reference} attributes $\Attrs\added{,\mathcal{A}_R}$; explanations $k$; diversity $\lambda$; budget $\epsilon$; reference fraction $\alpha$; public size bound $\bar N\ge1/\alpha$
+\Require Private dataset $D$; queries $Q_1,Q_2$; views $\mathcal{P}$; explanation \added{and reference} attributes $\Attrs\added{,\mathcal{A}_R}$; explanations $k$; diversity $\lambda$; budget $\epsilon$; reference fraction $\alpha$; public size bound \added{$1/\alpha\le\bar N\le|D|$}
 \Ensure $k$ differentially private explanation histograms
 \State $\epsilon_P,\epsilon_S,\epsilon_H \gets \epsilon/3,\ \epsilon/3,\ \epsilon/3$ \Comment{see text}
 \State \textbf{/* Private view selection */}
@@ -88,7 +88,7 @@ In addition to the inputs of Section~\ref{subsec:private-query-difference-settin
 % (addressed) \yuval{discuss, where is $\mathcal{A}_R$?}
 It splits the budget between view selection, explanation selection and histogram release (Line~1).
 The split is a parameter, and we use equal shares, which perform as well as the other splits that we tested (Section~\ref{subsec:quality}).
-After setting the constants $\gamma_R$, $\tau$ and $\gamma$ (Line~3, explained below), it computes the usefulness of every view (Line~4) and selects $\tau$ views with the one-shot top-$\tau$ mechanism~\cite{DurfeeRogers19} (Line~5), the only step of this algorithm that draws on the privacy budget.
+After setting the constants $\gamma_R$, $\tau$ and $\gamma$ (Line~3, explained below), it computes the usefulness of every view (Line~4) and selects $\tau$ views with the one-shot top-$\tau$ mechanism~\cite{DurfeeRogers19} (Line~5), the only step of \added{the view stage} that draws on the privacy budget.
 The mechanism adds Gumbel noise of scale $2\tau\Delta/\epsilon_P$ to every score once and returns the $\tau$ views with the largest noisy scores, which is equivalent to $\tau$ rounds of the exponential mechanism without replacement at the cost of a single pass.
 The sensitivity $\Delta=4/\bar N$ that we pass is justified in Section~\ref{subsec:dp-proof}.
 
