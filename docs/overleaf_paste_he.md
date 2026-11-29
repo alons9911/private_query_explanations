@@ -38,3 +38,11 @@ introduction.tex: שתי השורות "\item \textcolor{blue}{We evaluate \sys{}
 הנוסח המדויק ובדיקה על עותק: scripts/paste_edits_privacy.py (אחרי scripts/paste_edits_cases.py).
 experiments.tex: Summary, כיתוב Table 2, ארבעה ערכים בעמודה (ACSIncome 0.78, Tax 0.96, MEPS 0.74, All 0.88), ההערה של AG,
 פסקת "Privacy costs little". introduction.tex: ה-bullet החדש עם 88%. abstract.tex: משפט התוצאות.
+
+# שינוי 5: עמודת coverage של NonPrivPEEQ ב-Table 2, ושני משפטי ה-coverage, 2026-11-29
+הנוסח המדויק ובדיקה על עותק: scripts/paste_edits_coverage.py (מול v9; ההבדל היחיד מהרפו הוא 0.86 -> 0.88 של שינוי 4).
+experiments.tex: Summary ("ut explains views that hold twice as much of both outputs" -> "\added{but explains views with twice the coverage ($0.20$ against $0.10$)}"),
+מבנה Table 2 (lcccccccccc, \multicolumn{4}{c}{Coverage}, \cmidrule(l){8-11}, כותרת \added{\rotatebox{90}{\NonPrivPEEQ{}}}),
+ערך חדש לפני ה-coverage של PEEQ בכל שורה (Adult 0.21, ACSIncome 0.10, Tax 0.24, COMPAS 0.45, Law 0.21, MEPS 0.11, All 0.20),
+ופסקת ה-view stage ("\added{(from $0.10$ to $0.20$ without noise and $0.18$ with it)}").
+מקור הערכים: results/rescored/quality_all.csv.
