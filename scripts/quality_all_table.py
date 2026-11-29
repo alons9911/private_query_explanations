@@ -79,14 +79,12 @@ def part(metrics, top: bool) -> list[str]:
     return L
 
 
-cap = (r"Quality at the defaults with every method, as the mean over the pairs of each dataset. The private methods are "
-       r"averaged over $40$ releases per pair, and the noise-free methods, which are deterministic, run once per pair. "
+cap = (r"Quality at the defaults with every method, as the mean over the pairs of each dataset. "
        r"\BatchPEEQ{} releases what \sys{} releases and \ExhPEEQ{} what \NonPrivPEEQ{} releases, and \ExhTopK{} and "
        r"\ExhAll{} reach the objective of \NonPrivOpt{}. The ApproxRatio against \NonPrivPEEQ{} is computed per pair and "
        r"only for the methods that select from the views that the view stage retains, for which it is the cost of privacy; "
        r"the other methods select from all views, so their cells are empty. The attribute@k of \RandomExpl{} is its "
-       r"chance level, and its coverage is the expected coverage of a random candidate, computed exactly rather than "
-       r"from its releases.")
+       r"chance level.")
 if mode == "value":
     cap += r" Every cell is coloured by its value, from $0$ (red) through $0.5$ (grey) to $1$ (blue)."
 elif mode == "relative":
