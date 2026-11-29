@@ -1,6 +1,6 @@
 """Appendix table of quality at the defaults with every method and every metric of the chapter's quality table:
-ApproxRatio against NonPrivOpt, the ratio to NonPrivPEEQ (per pair, as in the chapter), attribute@k (chance level in
-parentheses) and coverage. Reads results/rescored/quality_all.csv (scripts/quality_all_methods.py); no new runs.
+ApproxRatio against NonPrivOpt, the ratio to NonPrivPEEQ (per pair, as in the chapter), attribute@k (Random's is the chance level)
+and coverage. Reads results/rescored/quality_all.csv (scripts/quality_all_methods.py); no new runs.
 
 Usage: python scripts/quality_all_table.py [plain|value|relative] [OUT.tex]
        (default: plain, paper/sections/quality_all_table.tex)
@@ -51,8 +51,6 @@ def fmt(metric, m, ds):
     s = f"{v:.2f}"
     if mode == "relative" and m == "PEEQ":
         s = r"\textbf{" + s + "}"
-    if metric == "attr" and m == "PEEQ":
-        s += f" ({by.loc[ds, 'chance']:.2f})"
     if "private" in FLAGS and m not in PRIVATE:  # noise-free methods: not coloured, in grey
         return r"\textcolor{black!55}{" + s + "}"
     if mode == "value":
@@ -83,7 +81,7 @@ def part(metrics, top: bool) -> list[str]:
 
 cap = (r"Quality at the defaults with every method, as the mean over the pairs of each dataset. The ratio to "
        r"\NonPrivPEEQ{} is computed per pair and given only for the methods that select from the views that the view "
-       r"stage retains, for which it is the cost of privacy; the chance level of attribute@k appears in parentheses. "
+       r"stage retains, for which it is the cost of privacy, and the attribute@k of \RandomExpl{} is its chance level. "
        r"\BatchPEEQ{} releases what \sys{} releases; \ExhPEEQ{} reaches the optimum over the retained views and "
        r"\ExhTopK{} and \ExhAll{} the optimum over all views, computed here once per pair. Coverage is the mean $\Cov$ "
        r"of the explained views (for \RandomExpl{}, its expectation).")

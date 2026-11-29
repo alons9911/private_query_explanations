@@ -1,7 +1,7 @@
 """Rows of the chapter's quality table (tab:quality), coloured relative to PEEQ like the appendix table
 (src/pqde/table_colors.py): every cell by its ratio to PEEQ in the same row and metric, PEEQ in bold and grey.
 Columns: NonPrivPEEQ, PEEQ, SingleStage, Random (ApproxRatio vs. NonPrivOpt) | PEEQ vs. NonPrivPEEQ | attribute@k
-(chance) | coverage of NonPrivPEEQ, PEEQ, SingleStage, NonPrivOpt. Prints the rows; from results/rescored/quality_all.csv.
+of PEEQ and Random (Random's is the chance level) | coverage of NonPrivPEEQ, PEEQ, SingleStage, NonPrivOpt. Prints the rows; from results/rescored/quality_all.csv.
 
 Usage: python scripts/quality_main_rows.py
 """
@@ -27,7 +27,7 @@ for ds in ORDER + ["all"]:
     peeq = lambda s: TC.cell(r"\textbf{" + s + "}", 0.5)
     cells = [rel(r.ratio_NonPrivate, r.ratio_PEEQ), peeq(f2(r.ratio_PEEQ)), rel(r.ratio_SingleStage, r.ratio_PEEQ),
              rel(r.ratio_Random, r.ratio_PEEQ), peeq(f2(r.cost)),
-             TC.cell(r"\textbf{" + f2(r.attr_PEEQ) + "}" + f" ({r.chance:.2f})", 0.5),
+             peeq(f2(r.attr_PEEQ)), rel(r.attr_Random, r.attr_PEEQ),
              rel(r.cov_NonPrivate, r.cov_PEEQ), peeq(f2(r.cov_PEEQ)), rel(r.cov_SingleStage, r.cov_PEEQ),
              rel(r.cov_OPT, r.cov_PEEQ)]
     if ds == "all":
