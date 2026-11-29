@@ -1,10 +1,10 @@
 # private_query_explanations
 
-Experiment stack for the paper **"Private Query Difference Explanations"**
-(`Private_Query_Refinement.pdf`).  The repository re-implements the
-algorithms of the paper and runs every experiment of Section 5 on the four
-datasets, producing the paper's tables and figures plus the measurements the
-draft still lists as TODO.
+Code, data and results for the paper **"PEEQ: Privately Explaining Query Differences"**.
+The full version of the paper, with the appendix, is [`full_version.pdf`](full_version.pdf)
+(rebuilt by `scripts/build_full_version.sh`), and its LaTeX sources are in [`paper/`](paper/).
+The repository implements the algorithms of the paper and runs the experiments of its
+Section 6, producing the paper's tables and figures.
 
 ```
 pip install -e ".[test]"      # numpy, pandas, matplotlib, pyyaml (+ pytest)
