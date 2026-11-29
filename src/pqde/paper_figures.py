@@ -810,3 +810,77 @@ def fig_candidates(seed: int = 0, max_bins: int = 6) -> Path:
     fig.savefig(out, bbox_inches="tight", pad_inches=0.02)
     plt.close(fig)
     return out
+
+
+# ----------------------------------------------------------------------------- parameters (replaces Table tab:params)
+
+def _pair_means(df: pd.DataFrame, key: str, col: str, pairs: list[str]) -> pd.Series:
+    """Mean over the pairs of the per-pair mean of ``col`` at each value of ``key``."""
+    d = df[df.pair.isin(pairs)]
+    return d.groupby([key, "pair"])[col].mean().groupby(level=0).mean()
+
+
+def fig_params() -> list[Path]:
+    """The two parameters that Figure 5 does not cover (user, 2026-11-29: instead of the parameter table), mean over
+    the 36 pairs: (a) tau, ApproxRatio (left axis) and coverage (right axis), with tau = all at the right end;
+    (b) lambda, the number of distinct explanation attributes per release (at most k = 5)."""
+    import yaml
+    pairs = list(yaml.safe_load((ROOT / "configs" / "experiments.yaml").read_text())["pairs"])
+    R = ROOT / "results" / "rescored"
+    cols = [5, 10, 15, 30, 60, 120, 250, 500, 1000]
+    x_all = 2000  # where tau = all is drawn
+
+    def by_tau(df, col):
+        d = df[df.pair.isin(pairs)].copy()
+        d["t"] = np.where(d.tau_is_all.astype(str) == "True", "all", d.tau.astype(int).astype(str))
+        per = d.groupby(["pair", "t"])[col].mean().unstack()
+        for c in map(str, cols):  # a tau larger than |P| retains every view
+            per[c] = per[c].fillna(per["all"]) if c in per else per["all"]
+        return [per[str(c)].mean() for c in cols] + [per["all"].mean()]
+
+    ar = by_tau(pd.read_csv(R / "e8_tau.csv"), "ratio_BF")
+    cov = by_tau(pd.read_csv(R / "coverage_tau.csv"), "coverage")
+    xs = cols + [x_all]
+    out = []
+    # (a) tau: two y axes
+    fig, ax = plt.subplots(figsize=(2.05, 1.32))
+    ax2 = ax.twinx()
+    ax.plot(xs, ar, color=P.BLUE, marker="o", label="ApproxRatio")
+    ax2.plot(xs, cov, color=P.ORANGE, marker="s", linestyle="--", label="coverage")
+    ax.set_xscale("log")
+    ax.set_xticks([5, 15, 50, 500, x_all])
+    ax.set_xticklabels(["5", "15", "50", "500", "all"])
+    ax.xaxis.set_minor_formatter(NullFormatter())
+    ax.axvspan(15 / 1.18, 15 * 1.18, color=P.MUTED, alpha=0.18, linewidth=0, zorder=0)
+    ax.set_xlabel(r"$\tau$ (views retained)", labelpad=1)
+    ax.set_ylabel("ApproxRatio", color=P.BLUE, labelpad=1)
+    ax2.set_ylabel("coverage", color=P.ORANGE, labelpad=2)
+    ax.set_ylim(0.4, 0.95)
+    ax2.set_ylim(0.08, 0.26)
+    ax.tick_params(axis="y", colors=P.BLUE, pad=1)
+    ax2.tick_params(axis="y", colors=P.ORANGE, pad=1)
+    ax.tick_params(axis="x", pad=1.5)
+    ax2.grid(False)
+    for a in (ax, ax2):
+        a.spines["right"].set_visible(True)
+    # no legend: the colour of each y axis names its curve
+    fig.tight_layout(pad=0.2)
+    out.append(_save(fig, "params_tau"))
+    # (b) lambda: distinct attributes
+    raw = pd.read_csv(ROOT / "results" / "e8" / "raw" / "lambda.csv")
+    da = _pair_means(raw, "lam", "distinct_attrs", pairs)
+    fig, ax = plt.subplots(figsize=(1.32, 1.32))
+    ax.plot(da.index, da.values, color=P.BLUE, marker="o")
+    ax.axhline(5, color=P.MUTED, linewidth=0.6, linestyle=":", zorder=0)
+    ax.text(0.98, 5 - 0.12, "$k=5$", ha="right", va="top", fontsize=5.6, color=P.MUTED,
+            transform=ax.get_yaxis_transform())
+    ax.axvspan(0.5 - 0.04, 0.5 + 0.04, color=P.MUTED, alpha=0.18, linewidth=0, zorder=0)
+    ax.set_xticks([0, 0.25, 0.5, 0.75, 1])
+    ax.set_xticklabels(["0", ".25", ".5", ".75", "1"])
+    ax.set_ylim(0, 5.3)
+    ax.set_xlabel(r"diversity weight $\lambda$", labelpad=1)
+    ax.set_ylabel("distinct attributes", labelpad=1)
+    ax.tick_params(axis="both", pad=1.5)
+    fig.tight_layout(pad=0.2)
+    out.append(_save(fig, "params_lambda"))
+    return out

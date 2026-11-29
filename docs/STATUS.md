@@ -270,3 +270,6 @@ point); dense sweeps; 22 runtime pairs; eps up to 20; E1 with 10 releases.
   paper_tables._case_first); Table 2 (tab:cases) lists the queries and constraints of A1, S1 and C1 compactly; the A1
   paragraph cites Example 1.1, S1 and C1 say which query became which and why. Without the advisors' comments the
   conference version keeps 12 pages of body (references from p. 13, about 5 lines free on p. 12).
+* 2026-11-29: parameter table (tab:params) replaced by Figure fig:params: (a) ApproxRatio and coverage against tau
+  on two y axes, (b) distinct attributes against lambda (paper_figures.fig_params); the split and the flat
+  ApproxRatio in lambda are kept as numbers in the text.
