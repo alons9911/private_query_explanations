@@ -26,3 +26,5 @@
 2. experiments.tex: בלוק ה-figure* של cases.pdf וההערה של AG מוחלפים בבלוק figure של cases_top2.pdf.
 3. appendix.tex: אחרי בלוק האיור של view_stage נוספים פסקה קצרה ובלוק figure* של cases.pdf (label fig:cases-all, fig:case-acs).
 4. introduction.tex: "shows the five explanations of one release" -> "shows two explanations of one release".
+
+עדכון: כל טקסט חדש עטוף ב-\added{...} (כחול, macros.tex), כולל הכיתובים; סביבות ה-figure עצמן לא עטופות, כי הצבע לא עובר לתוך ה-float. הנוסח המדויק: scripts/paste_edits_cases.py.
