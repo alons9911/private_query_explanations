@@ -659,15 +659,17 @@ Tax~\cite{BohannonFGJK07} holds $200{,}000$ synthetic personal tax records gener
 COMPAS~\cite{compas-propublica} holds ProPublica's $11{,}757$ defendants with their criminal history and risk scores, without the identifying columns.
 Law Students~\cite{lsac-wightman98} holds $21{,}791$ students of the LSAC bar-passage study, the dataset of~\cite{CSSM24}.
 MEPS~\cite{meps-hc181} holds the $35{,}427$ respondents of the 2015 Medical Expenditure Panel Survey with the attributes used in the fairness literature.
-Healthcare~\cite{ERICA} holds $887$ patients with their age group, race, county, income, number of children, smoking and complications.
+% Healthcare, out of the experiments (2026-11-29):
+% Healthcare~\cite{ERICA} holds $887$ patients with their age group, race, county, income, number of children, smoking and complications.
 Missing and out-of-domain values are mapped to dedicated bins, and Table~\ref{tab:attributes} lists the attributes of every dataset.
 
 \paratitle{Query pairs.}
-The ten pairs on ACSIncome~\cite{LMSJ23} and the four on Healthcare~\cite{ERICA} use the queries, constraints and minimal refinements of the Erica experiments.
+The ten pairs on ACSIncome~\cite{LMSJ23} use the queries, constraints and minimal refinements of the Erica experiments.
 For the other $26$ pairs, a base query has at most two conditions and an output of at least $1{,}500$ tuples, and a constraint asks for a minimum share of a group that lies between its share in the base query and its share in the data.
 The refined query is a minimal refinement in the sense of Erica, so no other refinement that satisfies the constraint is closer to $Q_1$ in every condition, and we compute it with our implementation of Erica's search.
-We measure quality only when both outputs hold more than $1{,}000$ tuples.
-Below that size neither stage can work, since on Healthcare a refinement changes at most $26$ tuples, so every candidate scores $\HD_\gamma\le26/\gamma\approx0.18$, far below the resolution of about one unit that the selection achieves (Eq.~\eqref{eq:gamma-rule}).
+% Healthcare, out of the experiments (2026-11-29):
+% We measure quality only when both outputs hold more than $1{,}000$ tuples.
+% Below that size neither stage can work, since on Healthcare a refinement changes at most $26$ tuples, so every candidate scores $\HD_\gamma\le26/\gamma\approx0.18$, far below the resolution of about one unit that the selection achieves (Eq.~\eqref{eq:gamma-rule}).
 Table~\ref{tab:pairs} lists all pairs.
 
 \paratitle{Methods for running time.}
@@ -693,13 +695,13 @@ This is because the noise of the view stage scales with the sensitivity $4/\bar 
 \label{fig:view-stage}
 \end{figure}
 
-\added{\paratitle{Case studies.}
-Figure~\ref{fig:cases-all} shows all five explanations of the first release of each of the three case studies of Section~\ref{sec:usecase-results}.}
+\paratitle{Case studies.}
+Figure~\ref{fig:cases-all} shows all five explanations of the first release of each of the three case studies of Section~\ref{sec:usecase-results}.
 
 \begin{figure*}[t]
 \centering
 \includegraphics[width=\linewidth]{figures/exp/cases.pdf}
-\caption{\added{The five explanations of the first of ten releases of A2 (Adult, the running example, top row), S1 (ACSIncome, from Erica, middle row) and C1 (COMPAS, bottom row). Bars show the released histograms of $Q_1$ and $Q_2$ and ticks the exact counts, which are not released, for at most the six bins with the largest exact difference. The number at the top right of each panel counts the releases that contain the same explanation. The occupation groups of S1 are office and administrative support (OASO), management (MBSA), sales (SRO), healthcare practitioners (HPTO), business operations (BOS), and computer and mathematical occupations (CMO).}}
+\caption{The five explanations of the first of ten releases of A2 (Adult, the running example, top row), S1 (ACSIncome, from Erica, middle row) and C1 (COMPAS, bottom row). Bars show the released histograms of $Q_1$ and $Q_2$ and ticks the exact counts, which are not released, for at most the six bins with the largest exact difference. The number at the top right of each panel counts the releases that contain the same explanation. The occupation groups of S1 are office and administrative support (OASO), management (MBSA), sales (SRO), healthcare practitioners (HPTO), business operations (BOS), and computer and mathematical occupations (CMO).}
 \label{fig:cases-all}\label{fig:case-acs}
 \end{figure*}
 

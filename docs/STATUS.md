@@ -254,3 +254,7 @@ point); dense sweeps; 22 runtime pairs; eps up to 20; E1 with 10 releases.
 * Tax CQA: Ni et al. 2024 rules without area_code->state (option b).
 * Cite the source of every pair (Table 3 = paper/sections/pairs_table.tex, generated).
 * Re-run: whole experiments in parallel, never a single timed run.
+
+* 2026-11-29: Healthcare out of the experiments (user, after the meeting with the advisors): 6 datasets, 36 pairs
+  (26 ours + 10 ACSIncome of Erica). Table 1 row, pairs/attributes tables, appendix text and the runtime-grid row
+  removed (commented out); runtime numbers recomputed on the 36 pairs (scripts/runtime_numbers.py).

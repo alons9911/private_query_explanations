@@ -130,6 +130,6 @@ def report(group: str, pairs: list[str]) -> None:
 
 
 HEALTHCARE = ["EH1", "EH2", "EH3", "EH5"]
-report("pairs of the paper (ours and Healthcare; the Erica copies of Adult and COMPAS are out, user 2026-11-28)",
-       OURS + HEALTHCARE)
-report("Healthcare", HEALTHCARE)
+# Healthcare is out of the paper (user, 2026-11-29): the paper reports the 36 pairs of configs/experiments.yaml.
+report("pairs of the paper (Healthcare and the Erica copies of Adult and COMPAS are out, user 2026-11-29)", OURS)
+report("with Healthcare (earlier version, 40 pairs)", OURS + HEALTHCARE)

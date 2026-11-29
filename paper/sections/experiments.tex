@@ -1,14 +1,14 @@
 \section{Experiments}
 \label{sec:experiments}
 
-We evaluate \sys{} on seven datasets and $40$ query refinements, $14$ of them from earlier work, and ask three questions.
+We evaluate \sys{} on \added{six} datasets and \added{$36$} query refinements, \added{$10$} of them from earlier work, and ask three questions.
 (1)~Do the explanations reveal how a refinement changes the selected population (Section~\ref{sec:usecase-results})?
 (2)~How much utility does a private release lose, and which design choice causes the loss (Section~\ref{subsec:quality})?
 (3)~What does \sys{} cost in running time (Section~\ref{subsec:scalability})?
 
 \paratitle{Summary of findings.}
 Every release describes the tuples that the refinement adds or removes, which neither query states.
-At $\epsilon=1$, \sys{} keeps \added{$88\%$} of the utility of its noise-free counterpart, so privacy costs little once the views are fixed.
+At $\epsilon=1$, \sys{} keeps $88\%$ of the utility of its noise-free counterpart, so privacy costs little once the views are fixed.
 The larger loss comes from the view stage, which keeps $72\%$ of the non-private optimum \added{but explains views with twice the coverage ($0.20$ against $0.10$)}.
 %and in exchange explains views that hold twice as much of the two outputs.
 Privacy adds no measurable running time, and the time of \sys{} grows linearly with the size of the database and the number of views.
@@ -36,7 +36,8 @@ Tax~\cite{BohannonFGJK07}        & synthetic tax   & 200{,}000   & 9  & 2{,}106 
 COMPAS~\cite{compas-propublica}  & criminal justice & 11{,}757    & 10 & 407     & 5  & ours, groups of~\cite{ERICA} \\
 Law Students~\cite{lsac-wightman98} & education    & 21{,}791 & 8  & 659     & 5  & ours \\
 MEPS~\cite{meps-hc181}           & medical survey  & 35{,}427    & 10 & 563     & 5  & ours \\
-Healthcare~\cite{ERICA}          & patients        & 887         & 8  & 439     & 4  & Erica~\cite{ERICA} \\
+% Healthcare, out of the experiments (2026-11-29):
+% Healthcare~\cite{ERICA}          & patients        & 887         & 8  & 439     & 4  & Erica~\cite{ERICA} \\
 % CQA and contrast pairs, out of the experiments for now:
 % Tax-dirty~\cite{MahdaviAFMOST19} & 200{,}000   & 9  & 2{,}300 & CQA        & 3  & ours, rules~\cite{NiMZWLY24} \\
 % Hospital~\cite{rekatsinas2017}   & 1{,}000     & 10 & 502     & CQA        & 3  & ours \\
@@ -46,13 +47,14 @@ Healthcare~\cite{ERICA}          & patients        & 887         & 8  & 439     
 \end{table}
 
 \paratitle{Datasets.}
-Table~\ref{tab:datasets} summarizes the seven datasets, which come from five domains and range from $887$ to $1.7$ million tuples \ifpaper(see the full version~\cite{fullversion} for their attributes)\else(\Cref{app:exp-details} describes them, and Table~\ref{tab:attributes} lists their attributes)\fi.
+Table~\ref{tab:datasets} summarizes the \added{six} datasets, which come from five domains and range from \added{$11{,}757$} to $1.7$ million tuples \ifpaper(see the full version~\cite{fullversion} for their attributes)\else(\Cref{app:exp-details} describes them, and Table~\ref{tab:attributes} lists their attributes)\fi.
 Numeric attributes are bucketed into equal-width bins, and views are conjunctions of at most two conditions.
 
 \paratitle{Query pairs.}
 In every pair, $Q_2$ changes the predicates of $Q_1$ so that its output meets a representation constraint that $Q_1$ violates.
-Fourteen pairs come from the experiments of Erica~\cite{LMSJ23,ERICA}, and the other $26$ are minimal refinements that we compute with our implementation of its search \ifpaper\cite{fullversion}\else(Table~\ref{tab:pairs} lists all pairs, and \Cref{app:exp-details} describes their construction)\fi.
-We measure quality on the $36$ pairs whose two outputs hold more than $1{,}000$ tuples each, and we use the four Healthcare pairs, whose outputs are too small for either stage, for running time only.
+\added{Ten} pairs come from the experiments of Erica~\cite{LMSJ23}, and the other $26$ are minimal refinements that we compute with our implementation of its search \ifpaper\cite{fullversion}\else(Table~\ref{tab:pairs} lists all pairs, and \Cref{app:exp-details} describes their construction)\fi.
+% Healthcare, out of the experiments (2026-11-29):
+% We measure quality on the $36$ pairs whose two outputs hold more than $1{,}000$ tuples each, and we use the four Healthcare pairs, whose outputs are too small for either stage, for running time only.
 
 \paratitle{Methods.}
 We compare \sys{} with three baselines and a random reference.
@@ -150,7 +152,7 @@ The mean risk score of the output therefore falls from $6.89$ to $5.49$ because 
 \begin{table}[t]
 \centering
 \footnotesize
-\caption{Quality at the defaults, as the mean over the pairs of each dataset. The first four columns give the ApproxRatio against \NonPrivOpt{}, the fifth gives the ratio between the ApproxRatios of \sys{} and \NonPrivPEEQ{}, \added{computed per pair}, which is the cost of privacy, and the chance level of attribute@k appears in parentheses. The last row weights the $36$ pairs equally.\ifpaper\else{} Table~\ref{tab:quality-all} gives every method.\fi}
+\caption{Quality at the defaults, as the mean over the pairs of each dataset. The first four columns give the ApproxRatio against \NonPrivOpt{}, the fifth gives the ratio between the ApproxRatios of \sys{} and \NonPrivPEEQ{}, computed per pair, which is the cost of privacy, and the chance level of attribute@k appears in parentheses. The last row weights the $36$ pairs equally.\ifpaper\else{} Table~\ref{tab:quality-all} gives every method.\fi}
 \label{tab:quality}
 \setlength{\tabcolsep}{2pt}
 \resizebox{\columnwidth}{!}{\begin{tabular}{@{}lcccccccccc@{}}
@@ -170,7 +172,7 @@ All $36$ pairs & 0.72 & 0.62 & 0.92 & 0.08 & 0.88 & 0.75 (0.36) & 0.20 & 0.18 & 
 \bottomrule
 \end{tabular}}
 \end{table}
-% (addressed) \ag{Alon: the column \sys{} vs.\ \NonPrivPEEQ{} is now the ratio of the two dataset means, so please replace it by the mean of the per-pair ratios.}
+\alon{(addressed)} \ag{Alon: the column \sys{} vs.\ \NonPrivPEEQ{} is now the ratio of the two dataset means, so please replace it by the mean of the per-pair ratios.}
 
 \begin{table}[t]
 \centering
@@ -223,7 +225,7 @@ Distinct attributes & 4.9 & 4.7 & 4.3 & 3.5 & 2.5 &&&&&\\
 \end{figure*}
 
 \paratitle{Privacy costs little once the views are fixed.}
-At $\epsilon=1$, \sys{} keeps \added{$0.88$} of the score of its noise-free counterpart \NonPrivPEEQ{}, and at least $0.94$ on four of the six datasets (Table~\ref{tab:quality}).
+At $\epsilon=1$, \sys{} keeps $0.88$ of the score of its noise-free counterpart \NonPrivPEEQ{}, and at least $0.94$ on four of the six datasets (Table~\ref{tab:quality}).
 The loss concentrates on MEPS and on the ACSIncome pairs with the smallest outputs.
 This is because their best candidates score close to the resolution of about one unit that Eq.~\eqref{eq:gamma-rule} sets for the exponential mechanism, so the noise often selects a weaker candidate.
 The view stage itself is accurate and retains most of the exact top-$\tau$ views on every dataset but MEPS\ifpaper\else{} (Figure~\ref{fig:view-stage} in \Cref{app:exp-details})\fi.
@@ -259,7 +261,7 @@ Attributes with hundreds of values, however, take most of the explanations, such
 
 Privacy adds no measurable running time, since \sys{} and \NonPrivPEEQ{} are within $2\%$ of each other on every pair and almost all of their time is the computation of usefulness that they share (Figures~\ref{fig:scalability} and~\ref{fig:attrs}, top).
 As Section~\ref{subsec:complexity-analysis} predicts, the time of \sys{} is linear in $N$ and $|\views|$ and flat in $k$ and $|\Attrs|$.
-At the defaults, \sys{} takes at most $0.6$\,s on five of the seven datasets and $24$\,s on ACSIncome, which has $1.7$ million tuples.
+At the defaults, \sys{} takes at most $0.6$\,s on \added{four of the six} datasets and $24$\,s on ACSIncome, which has $1.7$ million tuples.
 \BatchPEEQ{} releases the same explanations about seven times faster, because it computes the statistics of all views on the same attributes in one pass.
 The exhaustive searches do not scale, and \ExhTopK{}, \ExhPEEQ{} and \ExhAll{} exceed the $30$-minute limit from $k=8$, $k=6$ and $k=3$, respectively.
 % Detailed numbers (preview run), left out of the text for space; the full run updates them.

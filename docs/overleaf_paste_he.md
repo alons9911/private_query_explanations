@@ -50,3 +50,11 @@ experiments.tex: Summary ("ut explains views that hold twice as much of both out
 # שינוי 6: איור ה-case studies לפי הציון (top-2 לפי HD_gamma ולא לפי מספר ה-releases), 2026-11-29
 להעלות את paper/figures/exp/cases_top2.pdf החדש במקום הקיים ב-figures/exp/ (ב-A2: workclass במקום relationship; C1 לא השתנה).
 experiments.tex, בכיתוב של Figure 4: "the two that recur in the most releases." -> "the two with the largest $\HD_\gamma$."
+
+# שינוי 7: Healthcare יוצא מהניסויים (פגישה עם המנחים), על גרסה 10, 2026-11-29
+הנוסח המדויק ובדיקה על עותק של v10: scripts/paste_edits_healthcare.py (כולל גם את הכיתוב של שינוי 6, שחסר ב-v10).
+experiments.tex: פתיחה (six / 36 / 10), שורת Healthcare ב-Table 1 בהערה, Datasets (six, 11,757), Query pairs (Ten, \cite{LMSJ23}; משפט ה-Healthcare בהערה), Running Time (four of the six).
+introduction.tex: ה-bullet (six datasets, 36, בלי "averaged over the 36 pairs on which we measure quality").
+appendix.tex: תיאור Healthcare בהערה, "and the four on Healthcare" נמחק, שני משפטי הסף של 1,000 בהערה.
+קבצים שלמים: sections/pairs_table.tex, sections/attributes_table.tex; איורים: figures/exp/runtime_grid.pdf (בלי שורת Healthcare), figures/exp/cases_top2.pdf.
+מספרי זמן הריצה על 36 הזוגות: NonPrivPEEQ עד 0.9% מ-PEEQ; BatchPEEQ פי 5.3-11.2 (חציון 7.6, היה 7.3 עם Healthcare); ExhAll מעל הגבול מ-k=3 בכל הזוגות.

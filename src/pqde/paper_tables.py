@@ -27,11 +27,12 @@ GROUPS = [
     ("compas", r"COMPAS~\cite{compas-propublica}: refinements under representation constraints on the attributes and groups of the Erica experiments~\cite{ERICA} (ours)."),
     ("law", r"Law Students~\cite{lsac-wightman98}: the dataset of~\cite{CSSM24}, refinements under representation constraints (ours)."),
     ("meps", r"MEPS~\cite{meps-hc181}: refinements under representation constraints (ours)."),
-    ("healthcare_erica", r"Healthcare~\cite{ERICA}: the queries and constraints of the Erica experiments and the stored refinement closest to $Q_1$; running time only."),
 ]
+# Healthcare is out of the experiments (user, 2026-11-29); it was the last group, running time only:
+# ("healthcare_erica", r"Healthcare~\cite{ERICA}: the queries and constraints of the Erica experiments and the stored refinement closest to $Q_1$; running time only."),
 # Erica's copies of Adult (EA1, EA2, EA4) and COMPAS (EC1-EC3) are out of the paper (user, 2026-11-28): the
 # datasets are ours. Healthcare: running time only (its smaller outputs hold at most 89 tuples)
-RUNTIME_ONLY = ["EH1", "EH2", "EH3", "EH5"]
+RUNTIME_ONLY: list[str] = []  # was ["EH1", "EH2", "EH3", "EH5"] (Healthcare, out since 2026-11-29)
 # CQA and contrast pairs, out of the experiments for now: written to the tables as comments
 COMMENTED_GROUPS = [
     ("tax_dirty", r"Tax-dirty~\cite{MahdaviAFMOST19}: consistent answers under the Tax rules of~\cite{NiMZWLY24} (ours)."),
@@ -138,8 +139,8 @@ def pairs_table() -> Path:
     def part(groups, first: bool) -> list[str]:
         """The first part (refinement pairs) has a constraint column; the second (CQA and contrasts) has none."""
         with_constraint = any(row[3] != "--" for g, _ in groups for row in rows[g])
-        cap = (rf"The {total} query pairs of the experiments, by dataset; the {len(RUNTIME_ONLY)} pairs on Healthcare "
-               r"(last group) serve for running time only. Bold: the case studies of Section~\ref{sec:usecase-results}. "
+        cap = (rf"The {total} query pairs of the experiments, by dataset. "
+               r"Bold: the case studies of Section~\ref{sec:usecase-results}. "
                r"ACS codes are shown by name; "
                r"\texttt{SCHL} 16 = high-school diploma, 19 = some college, 21 = bachelor's, 22 = master's, 23 = professional degree.") \
             if first else r"The query pairs of the experiments (continued)."
@@ -173,7 +174,7 @@ def pairs_table() -> Path:
 
 ATTR_OUT = ROOT / "paper" / "sections" / "attributes_table.tex"
 DS_NAMES = {"adult": "Adult", "acsincome": "ACSIncome", "tax": "Tax", "compas": "COMPAS", "law": "Law Students",
-            "meps": "MEPS", "healthcare_erica": "Healthcare"}
+            "meps": "MEPS"}  # Healthcare (healthcare_erica) is out of the experiments since 2026-11-29
 COMMENTED_DS = {"tax_dirty": "Tax-dirty", "hospital": "Hospital", "ipums": "IPUMS-CPS"}  # out of the experiments for now
 
 

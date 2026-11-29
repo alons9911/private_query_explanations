@@ -1,7 +1,7 @@
 #!/bin/sh
 # Redraws the chapter's figures into paper/figures/exp with the settings the paper uses.
-# Running time: RT_BASE (default results_preview; the full run replaces it), with Healthcare as an extra row of
-# the runtime grid. The runtime grid also draws TopTauExhaustive (EXH_TOPTAU) from the supplementary run
+# Running time: RT_BASE (default results_preview; the full run replaces it; Healthcare is out, 2026-11-29). The
+# runtime grid also draws TopTauExhaustive (EXH_TOPTAU) from the supplementary run
 # TOPTAU (default results_toptau): its rows are added to a derived copy, results_fig/e4 (not committed).
 # Quality and view stage: results/ (the accuracy runs).
 # Usage: scripts/draw_chapter_figures.sh [quality|view_stage|runtime_grid|attrs|candidates ...]
@@ -10,7 +10,7 @@ cd "$(dirname "$0")/.."
 RT_BASE=${RT_BASE:-results_preview}
 TOPTAU=${TOPTAU:-results_toptau}
 figs=${*:-quality view_stage runtime_grid attrs}
-RT_ENV="PQDE_RT_SWEEPS=k,data_fraction,view_fraction,tau PQDE_RT_SCALE=linear PQDE_RT_EXH_K_ONLY=1 PQDE_RT_SPLIT_K=1 PQDE_K7_METHOD=EXH_ALL PQDE_RT_EXTRA=healthcare_erica"
+RT_ENV="PQDE_RT_SWEEPS=k,data_fraction,view_fraction,tau PQDE_RT_SCALE=linear PQDE_RT_EXH_K_ONLY=1 PQDE_RT_SPLIT_K=1 PQDE_K7_METHOD=EXH_ALL"
 METHODS=PRIV_EXPL,OPT_PRIV_EXPL,B1,OPT,SINGLE_STAGE,EXH_ALL,EXH_NAIVE
 for f in $figs; do
   case $f in
