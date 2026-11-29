@@ -8,7 +8,7 @@ We evaluate \sys{} on seven datasets and $40$ query refinements, $14$ of them fr
 
 \paratitle{Summary of findings.}
 Every release describes the tuples that the refinement adds or removes, which neither query states.
-At $\epsilon=1$, \sys{} keeps $86\%$ of the utility of its noise-free counterpart, so privacy costs little once the views are fixed.
+At $\epsilon=1$, \sys{} keeps \added{$88\%$} of the utility of its noise-free counterpart, so privacy costs little once the views are fixed.
 The larger loss comes from the view stage, which keeps $72\%$ of the non-private optimum ut explains views that hold twice as much of both outputs.
 %and in exchange explains views that hold twice as much of the two outputs.
 Privacy adds no measurable running time, and the time of \sys{} grows linearly with the size of the database and the number of views.
@@ -150,7 +150,7 @@ The mean risk score of the output therefore falls from $6.89$ to $5.49$ because 
 \begin{table}[t]
 \centering
 \footnotesize
-\caption{Quality at the defaults, as the mean over the pairs of each dataset. The first four columns give the ApproxRatio against \NonPrivOpt{}, the fifth gives the ratio between the ApproxRatios of \sys{} and \NonPrivPEEQ{}, which is the cost of privacy, and the chance level of attribute@k appears in parentheses. The last row weights the $36$ pairs equally.\ifpaper\else{} Table~\ref{tab:quality-all} gives every method.\fi}
+\caption{Quality at the defaults, as the mean over the pairs of each dataset. The first four columns give the ApproxRatio against \NonPrivOpt{}, the fifth gives the ratio between the ApproxRatios of \sys{} and \NonPrivPEEQ{}, \added{computed per pair}, which is the cost of privacy, and the chance level of attribute@k appears in parentheses. The last row weights the $36$ pairs equally.\ifpaper\else{} Table~\ref{tab:quality-all} gives every method.\fi}
 \label{tab:quality}
 \setlength{\tabcolsep}{2pt}
 \resizebox{\columnwidth}{!}{\begin{tabular}{@{}lccccccccc@{}}
@@ -160,17 +160,17 @@ The mean risk score of the output therefore falls from $6.89$ to $5.49$ because 
 Dataset & \rotatebox{90}{\NonPrivPEEQ{}} & \rotatebox{90}{\sys{}} & \rotatebox{90}{\SingleStage{}} & \rotatebox{90}{\RandomExpl{}} & \sys{} & \sys{} & \rotatebox{90}{\sys{}} & \rotatebox{90}{\SingleStage{}} & \rotatebox{90}{\NonPrivOpt{}} \\
 \midrule
 Adult      & 0.76 & 0.74 & 0.99 & 0.04 & 0.97 & 0.87 (0.35) & 0.20 & 0.15 & 0.16 \\
-ACSIncome  & 0.66 & 0.49 & 0.85 & 0.06 & 0.74 & 0.68 (0.34) & 0.10 & 0.03 & 0.03 \\
-Tax        & 0.58 & 0.56 & 0.99 & 0.02 & 0.97 & 0.74 (0.28) & 0.22 & 0.08 & 0.09 \\
+ACSIncome  & 0.66 & 0.49 & 0.85 & 0.06 & \added{0.78} & 0.68 (0.34) & 0.10 & 0.03 & 0.03 \\
+Tax        & 0.58 & 0.56 & 0.99 & 0.02 & \added{0.96} & 0.74 (0.28) & 0.22 & 0.08 & 0.09 \\
 COMPAS     & 0.59 & 0.58 & 0.97 & 0.11 & 0.98 & 0.74 (0.35) & 0.34 & 0.16 & 0.19 \\
 Law Students & 0.83 & 0.78 & 0.96 & 0.10 & 0.94 & 0.81 (0.43) & 0.21 & 0.11 & 0.10 \\
-MEPS       & 0.93 & 0.68 & 0.76 & 0.16 & 0.73 & 0.70 (0.40) & 0.10 & 0.05 & 0.09 \\
+MEPS       & 0.93 & 0.68 & 0.76 & 0.16 & \added{0.74} & 0.70 (0.40) & 0.10 & 0.05 & 0.09 \\
 \midrule
-All $36$ pairs & 0.72 & 0.62 & 0.92 & 0.08 & 0.86 & 0.75 (0.36) & 0.18 & 0.09 & 0.10 \\
+All $36$ pairs & 0.72 & 0.62 & 0.92 & 0.08 & \added{0.88} & 0.75 (0.36) & 0.18 & 0.09 & 0.10 \\
 \bottomrule
 \end{tabular}}
 \end{table}
-\ag{Alon: the column \sys{} vs.\ \NonPrivPEEQ{} is now the ratio of the two dataset means, so please replace it by the mean of the per-pair ratios.}
+% (addressed) \ag{Alon: the column \sys{} vs.\ \NonPrivPEEQ{} is now the ratio of the two dataset means, so please replace it by the mean of the per-pair ratios.}
 
 \begin{table}[t]
 \centering
@@ -223,7 +223,7 @@ Distinct attributes & 4.9 & 4.7 & 4.3 & 3.5 & 2.5 &&&&&\\
 \end{figure*}
 
 \paratitle{Privacy costs little once the views are fixed.}
-At $\epsilon=1$, \sys{} keeps $0.86$ of the score of its noise-free counterpart \NonPrivPEEQ{}, and at least $0.94$ on four of the six datasets (Table~\ref{tab:quality}).
+At $\epsilon=1$, \sys{} keeps \added{$0.88$} of the score of its noise-free counterpart \NonPrivPEEQ{}, and at least $0.94$ on four of the six datasets (Table~\ref{tab:quality}).
 The loss concentrates on MEPS and on the ACSIncome pairs with the smallest outputs.
 This is because their best candidates score close to the resolution of about one unit that Eq.~\eqref{eq:gamma-rule} sets for the exponential mechanism, so the noise often selects a weaker candidate.
 The view stage itself is accurate and retains most of the exact top-$\tau$ views on every dataset but MEPS\ifpaper\else{} (Figure~\ref{fig:view-stage} in \Cref{app:exp-details})\fi.

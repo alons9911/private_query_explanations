@@ -7,8 +7,8 @@ We present \sys{}, the first framework to explain the difference between the out
 An explanation is a pair of privately released histograms of one attribute over the two outputs within a view, a conjunctive region of the data.
 We adapt four measures of explanation quality, representativeness, coverage, interestingness and diversity, to this setting, with sensitivity $1/(1+\gamma)$ for the interestingness of a candidate and at most $4/N$ for the score of a view.
 \sys{} privately selects representative views that cover both outputs, then diverse explanations whose distributions differ most, and releases their histograms with noise.
-On seven datasets and $40$ query refinements, a release at $\epsilon=1$ keeps $62\%$ of the objective of the best non-private selection and mostly explains the same attributes.
-\ag{Alon: Section~\ref{sec:experiments} now starts with the cost of privacy ($86\%$ of the utility of \NonPrivPEEQ{}) and the doubled coverage, so please update this sentence to match.}
+\added{On seven datasets and $40$ query refinements, a release at $\epsilon=1$ keeps $88\%$ of its noise-free utility, and the view stage doubles the coverage of the explanations.}
+% (addressed) \ag{Alon: Section~\ref{sec:experiments} now starts with the cost of privacy ($86\%$ of the utility of \NonPrivPEEQ{}) and the doubled coverage, so please update this sentence to match.}
 % (addressed) \ag{Alon: once the experiments are final, add one sentence of results here (datasets, number of query pairs, and the headline quality number at $\epsilon=1$), and replace ``bound their sensitivity'' by the two bounds, $1/(1+\gamma)$ for the interestingness of a candidate and $4/N$ for the score of a view. Keep the abstract within 200--220 words.}
 % Previous version:
 % Differential privacy (DP) is widely used for analyzing sensitive data, but it leaves analysts with noisy answers and no access to the underlying records.
