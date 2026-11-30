@@ -294,3 +294,4 @@ point); dense sweeps; 22 runtime pairs; eps up to 20; E1 with 10 releases.
   Verified: Table 3 77/77 and Table 6 217/217 coloured cells match the colour of their printed value. Open: the user
   finds 0.45/0.49 too neutral (by design of a scale with grey at 0.5); options A (linear) and B (steeper near 0.5) in
   docs/table3_scale_options.png.
+* 2026-11-30: the user chose scale A (linear, grey at 0.5) for the quality tables; no change needed.
