@@ -305,3 +305,13 @@ point); dense sweeps; 22 runtime pairs; eps up to 20; E1 with 10 releases.
   one job per point (pqde run --values; scripts/run_shard.sh 4th field), planned by scripts/plan_contrast_shards.py:
   22 timing shards ct-1..22 (~7 h each) and 5 quality shards cq-1..5. Tax XT2/XT3: views on the exemption attributes
   are near-copies of the groups (the generator derives the exemptions from MaritalStatus and HasChild) - flagged.
+* 2026-11-30 08:56 UTC: 27 cloud sessions started from 091bd04 (tags pqde-ct, pqde-cq; branches
+  claude/git-repo-experiments-f0705v-ct-<n> / -cq-<n>; `scripts/shards_status.sh ct|cq`). ct-1 session_01U646mYjt5ZAR5FVYkMYuFe,
+  ct-2 ..mb2XFgNgTefdRVJVb2, ct-3 ..mcFtDLF6RxYqXP81Qy, ct-4 ..mZw8XzdmAWZYCjz538, ct-5 ..mcHq36TQHKyoMSCpwr,
+  ct-6 ..maTCoJG5U5sLY2EKzS, ct-7 ..mZ5ERXGxjMdBC8syu9, ct-8 ..mbrM7GbzLFNMqKBbVQ, ct-9 ..mZsXzYX9LcZVTwx2aE,
+  ct-10 ..md1y5EPnbvgxNpa7We, ct-11 ..maEmSHKQuqDpcuBJPR, ct-12 ..mbb7KxYr75AnrUsvtJ, ct-13 ..mZX8eR32QSJmn95GGZ,
+  ct-14 ..mbfKKux5CCvZpHRUBm, ct-15 ..mbNscnBAm8uYw9bxfr, ct-16 ..mc78MLa7Bat9ZpJWBP, ct-17 ..mbWGNPd2dbk9zNwDfJ,
+  ct-18 ..ma6vtZAU5G7Un4v8Em, ct-19 ..mbsgiuRwqyLsCJehBe, ct-20 ..mc89NzTx725KWbATFd, ct-21 ..mdERvG3SQRJFsgkNJW,
+  ct-22 ..mbs13JMFmXhHiU3qLd, cq-1 ..mZfwjb4dJEjqqkFVfV, cq-2 ..mZZPaXLH4CtniSDP1s, cq-3 ..mZ8KiKVFpuUrcuYAc1,
+  cq-4 ..maCBuoFimxg2WHpXTQ, cq-5 ..mcjTQKnroLr5dPacHD (prefix session_01U646). Three more for the IPUMS-CPS
+  refinements once the search is approved.
