@@ -283,3 +283,6 @@ point); dense sweeps; 22 runtime pairs; eps up to 20; E1 with 10 releases.
 * 2026-11-30: Figure 2 (fig:candidates) keeps its single PDF with the panels (a) and (b); two empty subfigures with
   \phantomsubcaption give the labels fig:candidates-a/-b, and Example 1.1 and the example in Section 3 cite
   Figures 2a and 2b instead of "panel a/b". Same figure and page count; about one line of text moves from p. 2 to p. 3.
+* 2026-11-30: skill paper-write-review (.claude/skills/paper-write-review, packaged as docs/paper-write-review.skill):
+  writing and reviewing the paper, distilled from this project's corrections, the advisors' comments and how each was
+  resolved; includes scripts/paper_lint.py (references, float order, change markup, open comments, style leads, page budget).
