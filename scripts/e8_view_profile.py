@@ -8,11 +8,13 @@ tuple in the view), and the set's score F^0 (unsmoothed) and F^gamma (smoothed w
 pair's default gamma), so that the two can be compared.
 
 Usage: python scripts/e8_view_profile.py [pair ...]   (default: every pair of E8)
+       RESCORE_BASE=results_contrast python scripts/e8_view_profile.py   (another results directory)
 """
 
 from __future__ import annotations
 
 import json
+import os
 import sys
 from pathlib import Path
 
@@ -23,11 +25,12 @@ from pqde.baselines import objective
 from pqde.experiments.common import experiments_config, make_params
 from pqde.experiments.e8_review import _full_cache
 
+BASE = os.environ.get("RESCORE_BASE", "results")
 cfg = experiments_config()
 d = cfg["defaults"]
-opt = pd.read_csv("results/e8/raw/optimum.csv").set_index("pair")
-comp = pd.read_csv("results/e8/raw/competitors.csv")
-e2 = pd.read_csv("results/e2/raw/trials.csv")
+opt = pd.read_csv(BASE + "/e8/raw/optimum.csv").set_index("pair")
+comp = pd.read_csv(BASE + "/e8/raw/competitors.csv")
+e2 = pd.read_csv(BASE + "/e2/raw/trials.csv")
 pairs = sys.argv[1:] or list(opt.index)
 rows = []
 for pid in pairs:
@@ -59,7 +62,7 @@ for pid in pairs:
                      **prof.to_dict()})
     print(pid, flush=True)
     out = pd.DataFrame(rows)
-    f = Path("results/e8/view_profile.csv")
+    f = Path(BASE + "/e8/view_profile.csv")
     if f.exists():  # keep the rows of the pairs not profiled in this run
         old = pd.read_csv(f)
         out = pd.concat([old[~old["pair"].isin(set(pairs))], out], ignore_index=True)

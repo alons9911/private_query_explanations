@@ -6,11 +6,13 @@ tau of E8; the best HD_gamma (default gamma) among the candidates of the exact t
 the median support of a bin among the explained candidates of PrivExpl at the defaults.
 
 Usage: python scripts/review_numbers.py
+       RESCORE_BASE=results_contrast python scripts/review_numbers.py   (another results directory)
 """
 
 from __future__ import annotations
 
 import json
+import os
 from pathlib import Path
 
 import numpy as np
@@ -20,13 +22,14 @@ from pqde.baselines import exact_top_views
 from pqde.experiments.common import default_cache, experiments_config, make_params
 
 ROOT = Path(__file__).resolve().parents[1]
-OUT = ROOT / "results" / "rescored"
+BASE = ROOT / os.environ.get("RESCORE_BASE", "results")
+OUT = BASE / "rescored"
 cfg = experiments_config()
 d = cfg["defaults"]
 bf = pd.read_csv(OUT / "bf.csv").set_index("pair")
-e2 = pd.read_csv(ROOT / "results/e2/raw/trials.csv")
+e2 = pd.read_csv(BASE / "e2/raw/trials.csv")
 e2 = e2[np.isclose(e2.epsilon, 1.0)]
-tau = pd.read_csv(ROOT / "results/e8/raw/tau.csv")
+tau = pd.read_csv(BASE / "e8/raw/tau.csv")
 RN, CT = OUT / "review_numbers.csv", OUT / "coverage_tau.csv"
 rows = pd.read_csv(RN).to_dict("records") if RN.exists() else []  # resume: pairs already computed
 trows = pd.read_csv(CT).to_dict("records") if CT.exists() else []
