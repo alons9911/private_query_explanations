@@ -470,3 +470,4 @@ point); dense sweeps; 22 runtime pairs; eps up to 20; E1 with 10 releases.
   docs/overleaf_update (19 files: abstract, introduction, appendix, experiments, conclusion, pairs_table,
   quality_all_table and 12 figures) applied onto v23 compiles (28 pages). Overleaf's own cases.pdf and
   cases_top2.pdf (unused) left out. Flagged to the user: the advisor's "the two population" in the abstract.
+- 2026-11-30: appendix 'Query pairs' rewritten as one paragraph on both kinds (user: it read as refinements with contrasts appended); docs/overleaf_update = appendix.tex only.
