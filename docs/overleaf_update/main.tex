@@ -1,8 +1,7 @@
 % VLDB-Template (PVLDB Vol. 20 / VLDB 2027) enhances the ACM master template:
 % https://github.com/vldbproceedings/VLDB-Template
-% NOTE: the official template pins acmart.cls v2.19 (2026/06/27) and the
-% matching ACM-Reference-Format.bst; replace the copies in this folder with
-% the ones from the repository above before submitting.
+% acmart.cls v2.19 (2026/06/27), pvldb.sty and ACM-Reference-Format.bst in this
+% folder are the copies of that repository; do not edit them.
 
 \documentclass[sigconf, nonacm]{acmart}
 
@@ -12,16 +11,6 @@
                       % Do not remove -- required for consistent proceedings
                       % formatting across all VLDB submissions.
 %%% VLDB block end %%%
-
-% TEMPORARY compatibility shim. pvldb.sty assumes the acmart.cls v2.19 that the
-% official template bundles; the acmart.cls currently in this folder is v1.70
-% (2020), which already upper-cases section headings, so the override in
-% pvldb.sty would be applied twice and break the build. The shim is a no-op
-% with any acmart.cls newer than v1.70 -- delete it after replacing acmart.cls.
-\makeatletter
-\@ifclasslater{acmart}{2020/03/01}{}{%
-  \def\@secfont{\bfseries\Large\section@raggedright\MakeTextUppercase}}
-\makeatother
 
 %% The following must be set for each paper (values below are placeholders).
 %% Everything else (volume/issue/year defaults, the PVLDB Reference Format

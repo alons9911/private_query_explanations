@@ -273,3 +273,10 @@ point); dense sweeps; 22 runtime pairs; eps up to 20; E1 with 10 releases.
 * 2026-11-29: parameter table (tab:params) replaced by Figure fig:params: (a) ApproxRatio and coverage against tau
   on two y axes, (b) distinct attributes against lambda (paper_figures.fig_params); the split and the flat
   ApproxRatio in lambda are kept as numbers in the text.
+* 2026-11-30: paper/ synced with Overleaf v16 (PDF v34): old section versions, drafts, previews, main.pdf and the PNG
+  copies of the figures removed (main.pdf and paper/figures/exp/*.png are git-ignored).
+* 2026-11-30: template checked against the official VLDB-Template (github.com/vldbproceedings/VLDB-Template, linked
+  from the PVLDB Vol. 20 formatting page): pvldb.sty and ACM-Reference-Format.bst identical, main.tex VLDB blocks
+  as in the template; acmart.cls replaced by the pinned v2.19 (was v1.70) and the compatibility shim removed from
+  main.tex. Same page breaks from p. 4 on (p. 1 holds about three more lines), 27 pages in the full version, no
+  errors; the conference version still has 13 pages of body, as with v1.70.
