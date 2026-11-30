@@ -1,8 +1,8 @@
 """Explanatory chart of the alpha sweep (user, 2026-11-30): what changes when gamma_R = alpha * N changes.
 
 Four panels against alpha (log scale), each with its own y-axis, the default alpha = 0.01 marked:
-(a) ApproxRatio of PEEQ against NonPrivOpt, refinements and contrasts;
-(b) the same for the refinements, one line per dataset (only ACSIncome moves);
+(a) ApproxRatio of PEEQ against NonPrivOpt for the refinements, one line per dataset (only ACSIncome moves);
+(b) the same for the contrasts (flat on every dataset);
 (c) representativeness of the explained views, scored with the run's own alpha and with the default alpha;
 (d) coverage of the explained views.
 Means over the 40 runs of a pair, then over the pairs.  Reads results_alpha/rescored/e8_alpha.csv; writes
@@ -63,20 +63,18 @@ def frame(ax, title, ylabel, ylim):
     ax.set_title(title, loc="left", fontsize=10, color=INK)
 
 
-ax = axes[0]
-frame(ax, "(a) Quality of the release", "ApproxRatio vs. NonPrivOpt", (0, 1))
-line(ax, m(con, "ratio_BF"), ORANGE, "contrasts (34)", marker="s")
-line(ax, m(ref, "ratio_BF"), BLUE, "refinements (36)")
-ax.set_xlim(0.0006, 6)
+def by_dataset(ax, d, title):
+    frame(ax, title, "ApproxRatio vs. NonPrivOpt", (0, 1))
+    for ds, name, color, mk in DS:
+        s = m(d[d.dataset == ds], "ratio_BF")
+        ax.plot(s.index, s.values, color=color, lw=1.8, marker=mk, ms=6, mec="white", mew=1.0, zorder=3,
+                label=f"{name} ({d[d.dataset == ds].pair.nunique()})")
+    ax.legend(loc="lower right", ncol=2, fontsize=8, frameon=False, handlelength=2.2)
+    ax.set_xlim(0.0006, 6)
 
-ax = axes[1]
-frame(ax, "(b) Quality of the release, refinements by dataset", "ApproxRatio vs. NonPrivOpt", (0, 1))
-for ds, name, color, mk in DS:
-    s = m(ref[ref.dataset == ds], "ratio_BF")
-    ax.plot(s.index, s.values, color=color, lw=2.6 if ds == "acsincome" else 1.6, marker=mk, ms=6, mec="white",
-            mew=1.0, zorder=4 if ds == "acsincome" else 3, label=f"{name} ({ref[ref.dataset == ds].pair.nunique()})")
-ax.legend(loc="lower right", ncol=2, fontsize=8, frameon=False, handlelength=2.2)
-ax.set_xlim(0.0006, 6)
+
+by_dataset(axes[0], ref, "(a) Quality of the release, refinements (36 pairs)")
+by_dataset(axes[1], con, "(b) Quality of the release, contrasts (34 pairs)")
 
 ax = axes[2]
 frame(ax, "(c) Representativeness of the explained views", "mean Rep", (0, 1))
