@@ -726,7 +726,7 @@ XA5:
   q2: "workclass = 'Self-emp-not-inc'"
 
 XS1:
-  source: "ours: contrast (sex), DPXPlain-style"
+  source: "DPXPlain question I1 posed on ACSIncome: contrast (sex), DPXPlain-style"
   dataset: acsincome
   kind: contrast
   aggregate: PINCP
@@ -734,7 +734,7 @@ XS1:
   q2: "SEX = 'F'"
 
 XS2:
-  source: "ours: contrast (race: White, Black), DPXPlain-style"
+  source: "DPXPlain question I8 posed on ACSIncome: contrast (race: White, Black), DPXPlain-style"
   dataset: acsincome
   kind: contrast
   aggregate: PINCP
@@ -742,7 +742,7 @@ XS2:
   q2: "RAC1P = 2"
 
 XS3:
-  source: "ours: contrast (marital status: married, never married), DPXPlain-style"
+  source: "DPXPlain question I6 posed on ACSIncome: contrast (marital status: married, never married), DPXPlain-style"
   dataset: acsincome
   kind: contrast
   aggregate: PINCP
@@ -750,7 +750,7 @@ XS3:
   q2: "MAR = 5"
 
 XS4:
-  source: "ours: contrast (education: bachelor's degree, high school diploma or GED), DPXPlain-style"
+  source: "DPXPlain question I16 posed on ACSIncome: contrast (education: bachelor's degree, high school diploma or GED), DPXPlain-style"
   dataset: acsincome
   kind: contrast
   aggregate: PINCP
@@ -758,7 +758,7 @@ XS4:
   q2: "SCHL IN (16, 17)"
 
 XS5:
-  source: "ours: contrast (class of worker: private for-profit, self-employed not incorporated), DPXPlain-style"
+  source: "DPXPlain question I12 posed on ACSIncome: contrast (class of worker: private for-profit, self-employed not incorporated), DPXPlain-style"
   dataset: acsincome
   kind: contrast
   aggregate: PINCP
@@ -921,3 +921,88 @@ IR5:
   q1: "INCTOT >= 100000 AND AGE IN ('(50, 60]', '(60, 70]')"
   q2: "INCTOT >= 37000 AND AGE IN ('(50, 60]', '(60, 70]')"
   constraints: [{attr: SEX, value: Female, min_share: 0.4}]
+
+# ---------------------------------------------------------------------------------------------------------------
+# DPXPlain's remaining questions posed on ACSIncome (user, 2026-11-30: no IPUMS-CPS dataset; ACSIncome, like DPXPlain's
+# IPUMS-CPS extract, is US Census Bureau household microdata). With XS1-XS5 (I1, I8, I6, I16, I12) these are 15 of
+# DPXPlain's 17 questions; I10 and I11 (citizenship) have no ACSIncome attribute.
+
+XS6:
+  source: "DPXPlain question I2 posed on ACSIncome: spouse vs householder"
+  dataset: acsincome
+  kind: contrast
+  aggregate: PINCP
+  q1: "RELP = 1"
+  q2: "RELP = 0"
+
+XS7:
+  source: "DPXPlain question I3 posed on ACSIncome: spouse vs unmarried partner"
+  dataset: acsincome
+  kind: contrast
+  aggregate: PINCP
+  q1: "RELP = 1"
+  q2: "RELP = 13"
+
+XS8:
+  source: "DPXPlain question I4 posed on ACSIncome: householder vs child (biological, adopted or stepchild)"
+  dataset: acsincome
+  kind: contrast
+  aggregate: PINCP
+  q1: "RELP = 0"
+  q2: "RELP IN (2, 3, 4)"
+
+XS9:
+  source: "DPXPlain question I5 posed on ACSIncome: householder vs parent"
+  dataset: acsincome
+  kind: contrast
+  aggregate: PINCP
+  q1: "RELP = 0"
+  q2: "RELP = 6"
+
+XS10:
+  source: "DPXPlain question I7 posed on ACSIncome: divorced vs never married"
+  dataset: acsincome
+  kind: contrast
+  aggregate: PINCP
+  q1: "MAR = 3"
+  q2: "MAR = 5"
+
+XS11:
+  source: "DPXPlain question I9 posed on ACSIncome: Asian vs White"
+  dataset: acsincome
+  kind: contrast
+  aggregate: PINCP
+  q1: "RAC1P = 6"
+  q2: "RAC1P = 1"
+
+XS12:
+  source: "DPXPlain question I13 posed on ACSIncome: federal vs state government employees"
+  dataset: acsincome
+  kind: contrast
+  aggregate: PINCP
+  q1: "COW = '5'"
+  q2: "COW = '4'"
+
+XS13:
+  source: "DPXPlain question I14 posed on ACSIncome: age (40, 50] vs (30, 40]"
+  dataset: acsincome
+  kind: contrast
+  aggregate: PINCP
+  q1: "AGEP > 40 AND AGEP <= 50"
+  q2: "AGEP > 30 AND AGEP <= 40"
+
+XS14:
+  source: "DPXPlain question I15 posed on ACSIncome: age (60, 70] vs (20, 30]"
+  dataset: acsincome
+  kind: contrast
+  aggregate: PINCP
+  q1: "AGEP > 60 AND AGEP <= 70"
+  q2: "AGEP > 20 AND AGEP <= 30"
+
+XS15:
+  source: "DPXPlain question I17 posed on ACSIncome: master's vs bachelor's degree"
+  dataset: acsincome
+  kind: contrast
+  aggregate: PINCP
+  q1: "SCHL = 22"
+  q2: "SCHL = 21"

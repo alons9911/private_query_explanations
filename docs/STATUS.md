@@ -329,3 +329,9 @@ point); dense sweeps; 22 runtime pairs; eps up to 20; E1 with 10 releases.
   re-installed, re-downloaded the seven datasets and relaunched irq-1 and alpha-1 (finished jobs kept; logs now in
   results_shards/<name>/shard.log). After a restart: `pip install -e ".[test]"`, `python3 -m pqde data adult acsincome
   tax compas law meps ipums`, delete a spurious DONE, relaunch with the same CONFIG.
+* 2026-11-30 11:40 UTC: NO IPUMS-CPS DATASET (user): DPXPlain's questions are posed on ACSIncome instead (both are US
+  Census Bureau household microdata; write it that way, not as "the same dataset"). XS1-XS5 mirror I1, I8, I6, I16,
+  I12; XS6-XS15 add I2-I5, I7, I9, I13-I15, I17; I10/I11 (citizenship) have no ACSIncome attribute. IR1-IR5 dropped:
+  irt-1..3 archived; the I1-I17 jobs inside ct-1..22 run to the end but are not used. cq-1..5 archived (finished).
+  New shards cst-1..8 (running time, cloud) and csq-1 (quality, local) for XS6-XS15; alpha-1 restarted without IPUMS, with XS6-XS15
+  (70 pairs: 36 refinement + 34 contrasts).
