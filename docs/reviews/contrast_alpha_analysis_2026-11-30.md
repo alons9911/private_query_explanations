@@ -71,3 +71,22 @@ Options:
   at alpha = 0.1), where gamma_R = alpha N is large: smoothing compresses the usefulness of all views into a
   narrow range, and the view stage, whose noise does not change, separates them less well.
 - The default alpha = 0.01 sits in the flat range, so the results do not hinge on it.
+
+## 6. Update after excluding the proxies (user's option (a), 16:35 UTC)
+The 10 contrasts whose grouping attribute has declared proxies (AX1, AX3, SX3, SX6-SX10, TX2, TX3) were rerun without
+them (quality and alpha sweep); the reference NonPrivOpt changes with them, since it uses the same attributes.
+
+| pair | PEEQ before -> after | NonPrivPEEQ before -> after |
+|---|---|---|
+| TX2 (single vs married) | 0.98 -> 0.50 | 0.98 -> 0.61 |
+| TX3 (children vs none) | 0.97 -> 0.45 | 0.97 -> 0.61 |
+| SX6 (spouse vs householder) | 0.42 -> 0.66 | 0.44 -> 0.69 |
+| SX7 (spouse vs unmarried partner) | 0.97 -> 0.83 | 0.99 -> 0.88 |
+| SX9 | 0.75 -> 0.86 | 0.77 -> 0.88 |
+| AX1, AX3, SX3, SX8, SX10 | within 0.01 | within 0.01 |
+
+All 34 contrasts at the defaults now: PEEQ 0.71 (was 0.73), NonPrivPEEQ 0.78 (0.80), cost of privacy 0.90 (0.91),
+attribute@k 0.75 (chance 0.38), coverage 0.32 against 0.15 for NonPrivOpt. The Tax contrasts fall to 0.47 (cost of
+privacy 0.79): without the exemptions, the synthetic Tax groups differ little in the remaining attributes, and the
+candidates score close to the resolution of the mechanism. At eps = 0.1 the contrasts keep 0.66 (refinements 0.36).
+Alpha sweep, contrasts: 0.71 at every alpha (flat), coverage 0.32; refinements unchanged.

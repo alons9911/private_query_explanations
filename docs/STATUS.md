@@ -432,3 +432,6 @@ point); dense sweeps; 22 runtime pairs; eps up to 20; E1 with 10 releases.
   (one or two attributes more); to note or rerun.
 - 2026-11-30 15:57 UTC: cst-3 and cst-4 relaunched on their rebalanced 16-job lists (jobs file from 98a16ae; code unchanged, so the proxies are included as in every other runtime run); cst-9..cst-14 cloned before the proxy commit (cst-9 launched 15:57:40), same setting.
 - 2026-11-30 16:20 UTC check-in: ct: 6 shards left (ct-8 76/107, ct-9 102/105, others 1 job each); cst-1..8 pushing, cst-9..14 started 15:57; rescoring after the proxy reruns in progress.
+- 2026-11-30 16:35 UTC: contrast results after the proxy reruns: PEEQ 0.71 of NonPrivOpt (was 0.73), cost of privacy 0.90,
+  coverage 0.32 vs 0.15; TX2/TX3 fall from 0.98/0.97 to 0.50/0.45 (Tax contrasts 0.47), SX6 rises 0.42 -> 0.66; alpha
+  flat at 0.71 for the contrasts. docs/reviews/contrast_alpha_analysis_2026-11-30.md section 6.
