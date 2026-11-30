@@ -1,14 +1,14 @@
 \section{Experiments}
 \label{sec:experiments}
 
-We evaluate \sys{} on \added{6} datasets, $70$ query pairs ($36$ query refinements, and $34$ contrasts between groups), and ask three questions.
+We evaluate \sys{} on \added{6} datasets, $70$ query pairs ($36$ query refinements and $34$ contrasts between groups), and ask three questions.
 (1)~Do the explanations reveal how the outputs of the two queries differ (Section~\ref{sec:usecase-results})?
 (2)~How much utility does a private release lose, and which design choice causes the loss (Section~\ref{subsec:quality})?
 (3)~What does \sys{} cost in running time (Section~\ref{subsec:scalability})?
 
 \paratitle{Summary of findings.}
 Every release describes the tuples that the refinement adds or removes\added{, or those that set the two groups apart}, which neither query states.
-At $\epsilon=1$, \sys{} keeps $89$ of the utility of its noise-free counterpart, so privacy costs little once the views are fixed.
+At $\epsilon=1$, \sys{} keeps $89\%$ of the utility of its noise-free counterpart, so privacy costs little once the views are fixed.
 The larger loss comes from the view stage, which keeps \added{$75\%$} of the non-private optimum \added{but explains views with twice the coverage}.
 %and in exchange explains views that hold twice as much of the two outputs.
 Privacy adds no measurable running time, and \sys{} scales linearly with the database size and the number of views.
