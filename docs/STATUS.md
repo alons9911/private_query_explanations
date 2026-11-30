@@ -381,3 +381,6 @@ point); dense sweeps; 22 runtime pairs; eps up to 20; E1 with 10 releases.
   conclusion, setup and appendix (pairs construction, contrast details) follow. Pairs table: headers "Selection
   predicate of Q1/Q2", aggregate in each dataset row, and "A1 is the running example" (was A2, wrong). Abstract
   220 -> 226 words.
+- 2026-11-30: synced with Overleaf zip v20 / PDF v38: every .tex file identical, the PDF text identical to our build,
+  every figure the paper uses identical. Unused leftovers in Overleaf as before, plus the combined cases.pdf and
+  cases_top2.pdf there still carry the release counts (not used by the paper).
