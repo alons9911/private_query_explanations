@@ -412,3 +412,4 @@ point); dense sweeps; 22 runtime pairs; eps up to 20; E1 with 10 releases.
   Alpha: flat for 0.001-0.03, the default 0.01 is safe. OPEN (user): proxies of the grouping attribute explain
   TX2, TX3 (Tax exemptions derived from MaritalStatus / HasChild), AX3, SX3, SX6, SX7 (marital status and
   relationship); options (a) exclude declared proxies and rerun those pairs, (b) drop them, (c) keep and say so.
+- 2026-11-30 15:47 UTC: cst-3 restarted again (~15:43); cst-4 stalled at 3 jobs since 14:37. Diagnosis: both went idle with server-side ticks only, and an idle session's container appears to be reclaimed, killing the nohup runner; the healthy shards keep a harness-tracked background wait running and relaunch it on each notification (e.g. ct-8). Both told to adopt that pattern and to relaunch.
