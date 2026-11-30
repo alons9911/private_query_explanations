@@ -450,3 +450,17 @@ point); dense sweeps; 22 runtime pairs; eps up to 20; E1 with 10 releases.
   E7 with a fixed gamma (e7/raw/trials_fixed_gamma.csv, rescored/e7g.csv). results_all/README.md lists the files.
 - 2026-11-30: the 36 cloud sessions of the contrast runs (ct-1..22, cst-1..14) archived (user). Their results are on the shard branches and merged; what they had uncommitted was only the shard console logs.
 - 2026-11-30: the older finished worker sessions archived as well (user): 67 sessions of the earlier runs (rt-1..12, rt-12b, pv-1..12, pv-8b, tt-1..5, fix-1..3, new-1..6, all44-*, eqbins-*, e7k7-*, e8-review). All had pushed their results to their shard branches; the branches stay on GitHub. No worker session of this project is active any more.
+- 2026-11-30: PAPER ON ALL 70 PAIRS (user: pooled per dataset, Table 3 with summary rows for the 36 refinements, the 34
+  contrasts and all 70; numbers plus short sentences; running time pooled; no split by kind in the epsilon figure,
+  a sentence on small outputs instead, docs/reviews/eps_kind_analysis_2026-11-30.md). Figures redrawn from
+  results_all (scripts/draw_chapter_figures.sh now defaults to it; the attribute figure stops at the |Attrs| that
+  every pair of a dataset reaches, since the contrasts have one or two attributes fewer). Table 3 and the appendix
+  every-method table from QA_BASE=results_all scripts/quality_all_methods.py (the refinement row reproduces the
+  previous Table 3 exactly); the contrast view profile computed (results_contrast/e8/view_profile.csv). Appendix:
+  Table tab:pairs-contrasts and a paragraph on how the contrasts were built and which attributes are excluded.
+  Headline numbers: cost of privacy 0.89, PEEQ 0.67 and NonPrivPEEQ 0.75 of NonPrivOpt, coverage 0.25 against 0.12,
+  attribute@k 0.75 (Random 0.36), BatchPEEQ about 7x faster, PEEQ within 1% of NonPrivPEEQ in time.
+  Abstract, introduction and conclusion updated (89%, 36 refinements and 34 contrasts). Body still runs onto page 13
+  (it did before); the additions take about a third of a column more. Numbers: docs/reviews/*_all70.txt.
+  Next: the user uploads the current Overleaf version (the advisor is editing abstract and intro), and the changes
+  are merged file by file onto it (three-way, base = the version before this step) for docs/overleaf_update.

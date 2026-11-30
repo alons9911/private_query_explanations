@@ -74,12 +74,12 @@ def part(metrics, top: bool) -> list[str]:
     for ds in ORDER + ["all"]:
         if ds == "all":
             L.append(r"\midrule")
-        L.append(TITLE.get(ds, "All $36$ pairs") + " & " + " & ".join(fmt(met, m, ds) for met, _ in metrics for m in M) + r" \\")
+        L.append(TITLE.get(ds, f"All ${len(q)}$ pairs") + " & " + " & ".join(fmt(met, m, ds) for met, _ in metrics for m in M) + r" \\")
     L += [r"\bottomrule"]
     return L
 
 
-cap = (r"Quality at the defaults with every method, as the mean over the pairs of each dataset. "
+cap = (r"Quality at the defaults with every method, as the mean over the pairs of each dataset, refinements and contrasts together. "
        r"\BatchPEEQ{} releases what \sys{} releases and \ExhPEEQ{} what \NonPrivPEEQ{} releases, and \ExhTopK{} and "
        r"\ExhAll{} reach the objective of \NonPrivOpt{}. The ApproxRatio against \NonPrivPEEQ{} is computed per pair and "
        r"only for the methods that select from the views that the view stage retains, for which it is the cost of privacy; "
