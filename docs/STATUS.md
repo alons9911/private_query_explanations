@@ -464,3 +464,9 @@ point); dense sweeps; 22 runtime pairs; eps up to 20; E1 with 10 releases.
   (it did before); the additions take about a third of a column more. Numbers: docs/reviews/*_all70.txt.
   Next: the user uploads the current Overleaf version (the advisor is editing abstract and intro), and the changes
   are merged file by file onto it (three-way, base = the version before this step) for docs/overleaf_update.
+- 2026-11-30: merged onto Overleaf v23 / PDF v40 (the advisor is editing the abstract and introduction). Three-way merge,
+  base = 138037fa3: introduction and appendix clean; abstract results sentence conflicted, resolved with the
+  advisor's wording, the 70-pair numbers and "more than doubles" (user; 0.25 against 0.11 for SingleStage).
+  docs/overleaf_update (19 files: abstract, introduction, appendix, experiments, conclusion, pairs_table,
+  quality_all_table and 12 figures) applied onto v23 compiles (28 pages). Overleaf's own cases.pdf and
+  cases_top2.pdf (unused) left out. Flagged to the user: the advisor's "the two population" in the abstract.

@@ -671,6 +671,9 @@ Missing and out-of-domain values are mapped to dedicated bins, and Table~\ref{ta
 The ten pairs on ACSIncome~\cite{LMSJ23} use the \added{selection predicates}, constraints and minimal refinements of the Erica experiments\added{, whose queries do not aggregate, with the average income as their aggregate}.
 For the other $26$ pairs, a base query has at most two conditions and an output of at least $1{,}500$ tuples, and a constraint asks for a minimum share of a group that lies between its share in the base query and its share in the data.
 The refined query is a minimal refinement in the sense of Erica, so no other refinement that satisfies the constraint is closer to $Q_1$ in every condition, and we compute it with our implementation of Erica's search.
+\added{The $15$ contrasts on ACSIncome pose the group comparisons of DPXPlain~\cite{TaoGMR22} with the attributes of ACSIncome, and the $19$ contrasts on the other datasets compare groups in the same way, by sex, race, marital status, children, education, class of worker, age, charge degree, region or insurance (Table~\ref{tab:pairs-contrasts}).
+Besides the attribute that defines the groups, we exclude from the views and from $\Attrs$ the attributes that determine it or are derived from it, which the schema declares: \texttt{relationship} for \texttt{gender} and \texttt{maritalStatus} in Adult, \texttt{RELP} and \texttt{MAR} for each other in ACSIncome, and the exemptions for marital status and children in Tax.
+Otherwise such an attribute would restate the definition of the groups and take over the explanations of the contrast.}
 % Healthcare, out of the experiments (2026-11-29):
 % We measure quality only when both outputs hold more than $1{,}000$ tuples.
 % Below that size neither stage can work, since on Healthcare a refinement changes at most $26$ tuples, so every candidate scores $\HD_\gamma\le26/\gamma\approx0.18$, far below the resolution of about one unit that the selection achieves (Eq.~\eqref{eq:gamma-rule}).
@@ -695,7 +698,8 @@ A point that reaches the limit of $30$ minutes is run three times, and \ExhAll{}
 
 \paratitle{Accuracy of the view stage.}
 We run the view stage alone with $\epsilon_P$ from $0.01$ to $10$ and measure the fraction of the $\tau$ retained views that belong to the exact top-$\tau$ by usefulness (Figure~\ref{fig:view-stage}).
-At the default $\epsilon_P=1/3$ this overlap is $0.83$ to $0.95$ on every dataset but MEPS, where it is $0.72$.
+% At the default $\epsilon_P=1/3$ this overlap is $0.83$ to $0.95$ on every dataset but MEPS, where it is $0.72$.
+At the default $\epsilon_P=1/3$ this overlap is \added{between $0.84$ on MEPS and $0.96$ on ACSIncome and Tax}.
 This is because the noise of the view stage scales with the sensitivity $4/\bar N$ for every pair of a dataset, whereas usefulness shrinks with the outputs, so the views of a pair with small outputs are harder to tell apart.
 
 \begin{figure}[t]
@@ -707,12 +711,13 @@ This is because the noise of the view stage scales with the sensitivity $4/\bar 
 
 \added{\paratitle{Budget split.}
 Figure~\ref{fig:split} varies the share of the budget that goes to the view stage.
-The equal split is as good as any split that we tried, and only view-stage shares of $10\%$ or less lower the ApproxRatio, to $0.57$ at $10\%$ and $0.50$ at $5\%$ against $0.63$ at the default, because the view stage then retains fewer of the exact top-$\tau$ views (Figure~\ref{fig:view-stage}).}
+% The equal split is as good as any split that we tried, and only view-stage shares of $10\%$ or less lower the ApproxRatio, to $0.57$ at $10\%$ and $0.50$ at $5\%$ against $0.63$ at the default, because the view stage then retains fewer of the exact top-$\tau$ views (Figure~\ref{fig:view-stage}).
+The equal split is as good as any split that we tried, and only view-stage shares of $10\%$ or less lower the ApproxRatio, to $0.64$ at $10\%$ and $0.61$ at $5\%$ against $0.67$ at the default, because the view stage then retains fewer of the exact top-$\tau$ views (Figure~\ref{fig:view-stage}).}
 
 \begin{figure}[t]
 \centering
 \includegraphics[width=0.7\linewidth]{figures/exp/split.pdf}
-\caption{ApproxRatio of \sys{} against \NonPrivOpt{} when the budget split varies, as the mean over the $36$ pairs, with the default shaded. The splits $(\epsilon_P,\epsilon_S,\epsilon_H)/\epsilon$ are $(0.05,0.6,0.35)$, $(0.1,0.55,0.35)$, $(0.2,0.4,0.4)$, $(1/3,1/3,1/3)$ and $(0.5,0.25,0.25)$.}
+\caption{ApproxRatio of \sys{} against \NonPrivOpt{} when the budget split varies, as the mean over the $70$ pairs, with the default shaded. The splits $(\epsilon_P,\epsilon_S,\epsilon_H)/\epsilon$ are $(0.05,0.6,0.35)$, $(0.1,0.55,0.35)$, $(0.2,0.4,0.4)$, $(1/3,1/3,1/3)$ and $(0.5,0.25,0.25)$.}
 \label{fig:split}
 \end{figure}
 
@@ -741,7 +746,7 @@ With the smoothing of the run, $\Rep_{\alpha N}$ falls to $0.62$ at $\alpha=1$, 
 \caption{Representativeness of the explained views}
 \label{fig:alpha-rep}
 \end{subfigure}
-\caption{The effect of the smoothing of representativeness, $\gamma_R=\alpha N$, on \sys{} at the defaults, as the mean over the pairs of each dataset, refinements and contrasts together, with the default $\alpha=0.01$ shaded. The colours of (b) are those of (a). (c)~shows, over all pairs, the representativeness of the same explained views with the smoothing of the run, $\Rep_{\alpha N}$, and with the default smoothing, $\Rep_{N/100}$.}
+\caption{The effect of the smoothing of representativeness, $\gamma_R=\alpha N$, on \sys{} at the defaults, as the mean over the pairs of each dataset, with the default $\alpha=0.01$ shaded. The colours of (b) are those of (a). (c)~shows, over all pairs, the representativeness of the same explained views with the smoothing of the run, $\Rep_{\alpha N}$, and with the default smoothing, $\Rep_{N/100}$.}
 \label{fig:alpha}
 \end{figure*}
 
