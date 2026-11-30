@@ -2,15 +2,15 @@
 \begin{table*}[t]
 \centering
 \scriptsize
-\caption{The 36 query pairs of the experiments, by dataset. Bold: the case studies of Section~\ref{sec:usecase-results}. ACS codes are shown by name; \texttt{SCHL} 16 = high-school diploma, 19 = some college, 21 = bachelor's, 22 = master's, 23 = professional degree.}
+\caption{The 36 query pairs of the experiments, by dataset, with the aggregate that every query of a dataset computes and the selection predicates of the two queries of each pair. Bold: the case studies of Section~\ref{sec:usecase-results}. ACS codes are shown by name; \texttt{SCHL} 16 = high-school diploma, 19 = some college, 21 = bachelor's, 22 = master's, 23 = professional degree.}
 \label{tab:pairs}
 \setlength{\tabcolsep}{3pt}
 \renewcommand{\arraystretch}{1.08}
 \begin{tabularx}{\textwidth}{@{}l>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{4.4cm}@{}}
 \toprule
-ID & $Q_1$ & $Q_2$ & Constraint\\
+ID & Selection predicate of $Q_1$ & Selection predicate of $Q_2$ & Constraint\\
 \midrule
-\multicolumn{4}{@{}p{\textwidth}@{}}{\emph{Adult~\cite{adult-uci}: refinements under representation constraints (ours); A2 is the running example of Section~\ref{sec:introduction}.}}\\[1pt]
+\multicolumn{4}{@{}p{\textwidth}@{}}{\emph{Adult~\cite{adult-uci}: refinements under representation constraints (ours); A1 is the running example of Section~\ref{sec:introduction}. Every query computes \texttt{AVG(income)}, the fraction of high earners.}}\\[1pt]
 \textbf{A1} & \texttt{education IN (Bachelors, Masters) $\wedge$ hoursPerWeek$\,\ge\,$50} & \texttt{education = Masters $\wedge$ hoursPerWeek$\,\ge\,$30} & $\ge$25\% \texttt{gender = Female} \\
 A2 & \texttt{occupation = Craft-repair $\wedge$ hoursPerWeek$\,\ge\,$40} & \texttt{occupation IN (Adm-clerical, Craft-repair) $\wedge$ hoursPerWeek$\,\ge\,$40} & $\ge$25\% \texttt{gender = Female} \\
 A3 & \texttt{maritalStatus = Married-civ-spouse $\wedge$ hoursPerWeek$\,\ge\,$45} & \texttt{maritalStatus IN (Divorced, Married-civ-spouse, Never-married) $\wedge$ hoursPerWeek$\,\ge\,$38} & $\ge$25\% \texttt{gender = Female} \\
@@ -19,7 +19,7 @@ A5 & \texttt{occupation = Prof-specialty $\wedge$ maritalStatus = Married-civ-sp
 A6 & \texttt{maritalStatus = Married-civ-spouse $\wedge$ age$\,\ge\,$40} & \texttt{maritalStatus IN (Divorced, Married-civ-spouse, Widowed) $\wedge$ age$\,\ge\,$61} & $\ge$30\% \texttt{gender = Female} \\
 A7 & \texttt{occupation = Prof-specialty $\wedge$ hoursPerWeek$\,\ge\,$50} & \texttt{occupation IN (Other-service, Prof-specialty) $\wedge$ hoursPerWeek$\,\ge\,$30} & $\ge$25\% \texttt{age$\,<\,$30} \\
 \midrule
-\multicolumn{4}{@{}p{\textwidth}@{}}{\emph{ACSIncome~\cite{DingHMS21}: queries, constraints and refinements of Erica~\cite{LMSJ23}: the ten of its twelve query--constraint combinations whose refinement satisfies the constraints and, where Erica returns several refinements, the one that most changes the attributes the query and the constraints do not mention.}}\\[1pt]
+\multicolumn{4}{@{}p{\textwidth}@{}}{\emph{ACSIncome~\cite{DingHMS21}: queries, constraints and refinements of Erica~\cite{LMSJ23}, namely the ten of its twelve query--constraint combinations whose refinement satisfies the constraints and, where Erica returns several refinements, the one that most changes the attributes the query and the constraints do not mention. Every query computes \texttt{AVG(PINCP)}, the average income.}}\\[1pt]
 \textbf{S1} & \texttt{WKHP$\,\ge\,$40 $\wedge$ SCHL$\,\ge\,$19 $\wedge$ COW IN (local-gov, state-gov, federal-gov)} & \texttt{WKHP$\,\ge\,$40 $\wedge$ SCHL$\,\ge\,$19 $\wedge$ COW IN (local-gov, state-gov, federal-gov, private)} & $\ge$48{,}884 \texttt{SEX = F $\wedge$ MAR = married}; $\ge$15{,}719 \texttt{RAC1P = Black} \\
 S2 & \texttt{WKHP$\,\ge\,$40 $\wedge$ SCHL$\,\ge\,$19 $\wedge$ COW IN (local-gov, state-gov, federal-gov)} & \texttt{WKHP$\,\ge\,$41 $\wedge$ SCHL$\,\ge\,$19 $\wedge$ COW IN (local-gov, state-gov, federal-gov)} & $\le$15{,}249 \texttt{SEX = M $\wedge$ RELP = spouse}; $\le$11{,}498 \texttt{age\_bucket = 30-60 $\wedge$ MAR = divorced} \\
 S3 & \texttt{WKHP$\,\le\,$40 $\wedge$ SCHL$\,\le\,$19 $\wedge$ PINCP\_bucket IN ($<$20K, 20K-40K)} & \texttt{WKHP$\,\le\,$40 $\wedge$ SCHL$\,\le\,$19 $\wedge$ PINCP\_bucket IN ($<$20K, 20K-40K, 40K-60K)} & $\ge$125{,}492 \texttt{SEX = F $\wedge$ MAR = married}; $\ge$69{,}207 \texttt{RAC1P = Black} \\
@@ -31,27 +31,27 @@ S8 & \texttt{WKHP$\,\ge\,$60 $\wedge$ SCHL$\,\le\,$16 $\wedge$ PINCP\_bucket = $
 S9 & \texttt{WKHP$\,\ge\,$60 $\wedge$ SCHL$\,\ge\,$22 $\wedge$ PINCP\_bucket = $>$60K $\wedge$ COW IN (self-emp-not-inc, self-emp-inc)} & \texttt{WKHP$\,\ge\,$60 $\wedge$ SCHL$\,\ge\,$21 $\wedge$ PINCP\_bucket = $>$60K $\wedge$ COW IN (self-emp-not-inc, self-emp-inc)} & $\ge$552 \texttt{SEX = F}; $\ge$97 \texttt{RAC1P = Black}; $\ge$239 \texttt{MAR = divorced} \\
 S10 & \texttt{WKHP$\,\ge\,$60 $\wedge$ SCHL$\,\ge\,$22 $\wedge$ PINCP\_bucket = $>$60K $\wedge$ COW IN (self-emp-not-inc, self-emp-inc)} & \texttt{WKHP$\,\ge\,$60 $\wedge$ SCHL$\,\ge\,$23 $\wedge$ PINCP\_bucket = $>$60K $\wedge$ COW IN (self-emp-not-inc, self-emp-inc)} & $\le$1{,}862 \texttt{RAC1P = White}; $\le$1{,}727 \texttt{SEX = M} \\
 \midrule
-\multicolumn{4}{@{}p{\textwidth}@{}}{\emph{Tax~\cite{BohannonFGJK07,MahdaviAFMOST19}: refinements under representation constraints (ours).}}\\[1pt]
+\multicolumn{4}{@{}p{\textwidth}@{}}{\emph{Tax~\cite{BohannonFGJK07,MahdaviAFMOST19}: refinements under representation constraints (ours). Every query computes \texttt{AVG(Rate)}, the average tax rate.}}\\[1pt]
 T1 & \texttt{Rate$\,\ge\,$6 $\wedge$ HasChild = Y} & \texttt{Rate$\,\ge\,$5 $\wedge$ HasChild = Y} & $\ge$30\% \texttt{Salary$\,\le\,$40000} \\
 T2 & \texttt{MaritalStatus = S $\wedge$ HasChild = N $\wedge$ Salary$\,\ge\,$50000} & \texttt{MaritalStatus = S $\wedge$ Salary$\,\ge\,$50000} & $\ge$30\% \texttt{HasChild = Y} \\
 T3 & \texttt{Salary$\,\ge\,$60000 $\wedge$ Rate$\,\le\,$2} & \texttt{Salary$\,\ge\,$60000 $\wedge$ Rate$\,\le\,$3.9} & $\ge$40\% \texttt{Rate$\,>\,$0} \\
 T4 & \texttt{Salary$\,\le\,$30000 $\wedge$ Rate$\,\le\,$2} & \texttt{Salary$\,\le\,$30000 $\wedge$ Rate$\,\le\,$3.1799998} & $\ge$50\% \texttt{Rate$\,>\,$0} \\
 \midrule
-\multicolumn{4}{@{}p{\textwidth}@{}}{\emph{COMPAS~\cite{compas-propublica}: refinements under representation constraints on the attributes and groups of the Erica experiments~\cite{ERICA} (ours).}}\\[1pt]
+\multicolumn{4}{@{}p{\textwidth}@{}}{\emph{COMPAS~\cite{compas-propublica}: refinements under representation constraints on the attributes and groups of the Erica experiments~\cite{ERICA} (ours). Every query computes \texttt{AVG(decile\_score)}, the average risk score.}}\\[1pt]
 \textbf{C1} & \texttt{priors\_count$\,\ge\,$7} & \texttt{priors\_count$\,\ge\,$2} & $\ge$30\% \texttt{race = Caucasian} \\
 C2 & \texttt{priors\_count$\,\ge\,$4 $\wedge$ c\_charge\_degree = felony} & \texttt{priors\_count$\,\ge\,$1 $\wedge$ c\_charge\_degree = felony} & $\ge$30\% \texttt{race = Caucasian} \\
 C3 & \texttt{decile\_score$\,\ge\,$7 $\wedge$ c\_charge\_degree = felony} & \texttt{decile\_score$\,\ge\,$2 $\wedge$ c\_charge\_degree = felony} & $\ge$30\% \texttt{race = Caucasian} \\
 C4 & \texttt{decile\_score$\,\ge\,$7 $\wedge$ is\_recid = yes} & \texttt{decile\_score$\,\ge\,$5} & $\ge$18\% \texttt{sex = Female} \\
 C5 & \texttt{priors\_count$\,\ge\,$2 $\wedge$ is\_recid = yes} & \texttt{priors\_count$\,\ge\,$4 $\wedge$ is\_recid = yes} & $\ge$19\% \texttt{age\_cat = Greater than 45} \\
 \midrule
-\multicolumn{4}{@{}p{\textwidth}@{}}{\emph{Law Students~\cite{lsac-wightman98}: the dataset of~\cite{CSSM24}, refinements under representation constraints (ours).}}\\[1pt]
+\multicolumn{4}{@{}p{\textwidth}@{}}{\emph{Law Students~\cite{lsac-wightman98}: the dataset of~\cite{CSSM24}, refinements under representation constraints (ours). Every query computes \texttt{AVG(first\_pf)}, the first-year pass rate.}}\\[1pt]
 L1 & \texttt{LSAT$\,\ge\,$40 $\wedge$ region\_first IN (NE, GL)} & \texttt{LSAT$\,\ge\,$29 $\wedge$ region\_first IN (NE, GL)} & $\ge$6\% \texttt{race IN (Black, Hispanic, Mexican, Puertorican, Amerindian)} \\
 L2 & \texttt{UGPA$\,\ge\,$3.5 $\wedge$ region\_first IN (NE, GL)} & \texttt{UGPA$\,\ge\,$2.9 $\wedge$ region\_first IN (NE, GL)} & $\ge$6\% \texttt{race IN (Black, Hispanic, Mexican, Puertorican, Amerindian)} \\
 L3 & \texttt{sander\_index$\,\ge\,$0.8 $\wedge$ region\_first IN (NE, GL)} & \texttt{sander\_index$\,\ge\,$0.629761905 $\wedge$ region\_first IN (NE, GL)} & $\ge$6\% \texttt{race IN (Black, Hispanic, Mexican, Puertorican, Amerindian)} \\
 L4 & \texttt{LSAT$\,\ge\,$40 $\wedge$ region\_first IN (FW, SE, SC)} & \texttt{LSAT$\,\ge\,$30 $\wedge$ region\_first IN (FW, SE, SC)} & $\ge$3\% \texttt{race = Black} \\
 L5 & \texttt{sander\_index$\,\ge\,$0.8 $\wedge$ region\_first IN (FW, SE, SC)} & \texttt{sander\_index$\,\ge\,$0.651190476 $\wedge$ region\_first IN (FW, SE, SC)} & $\ge$3\% \texttt{race = Black} \\
 \midrule
-\multicolumn{4}{@{}p{\textwidth}@{}}{\emph{MEPS~\cite{meps-hc181}: refinements under representation constraints (ours).}}\\[1pt]
+\multicolumn{4}{@{}p{\textwidth}@{}}{\emph{MEPS~\cite{meps-hc181}: refinements under representation constraints (ours). Every query computes \texttt{AVG(UTILIZATION)}, the average use of health care.}}\\[1pt]
 M1 & \texttt{UTILIZATION$\,\ge\,$20} & \texttt{UTILIZATION$\,\ge\,$8} & $\ge$35\% \texttt{AGE$\,<\,$45} \\
 M2 & \texttt{TOTEXP$\,\ge\,$5000 $\wedge$ HIBPDX = yes} & \texttt{TOTEXP$\,\ge\,$523 $\wedge$ HIBPDX = yes} & $\ge$44\% \texttt{SEX = M} \\
 M3 & \texttt{HIBPDX = yes $\wedge$ INSCOV = public only} & \texttt{HIBPDX = yes $\wedge$ INSCOV IN (private, public only)} & $\ge$44\% \texttt{SEX = M} \\
@@ -71,7 +71,7 @@ M5 & \texttt{TOTEXP$\,\ge\,$5000 $\wedge$ INSCOV = public only} & \texttt{TOTEXP
 % \renewcommand{\arraystretch}{1.08}
 % \begin{tabularx}{\textwidth}{@{}l>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X@{}}
 % \toprule
-% ID & $Q_1$ & $Q_2$\\
+% ID & Selection predicate of $Q_1$ & Selection predicate of $Q_2$\\
 % \midrule
 % \multicolumn{3}{@{}p{\textwidth}@{}}{\emph{Tax-dirty~\cite{MahdaviAFMOST19}: consistent answers under the Tax rules of~\cite{NiMZWLY24} (ours).}}\\[1pt]
 % D1 & \texttt{State IN (AK, CA, HI, OR, WA)} & $Q_\Sigma$ \\

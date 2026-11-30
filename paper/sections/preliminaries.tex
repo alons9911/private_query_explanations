@@ -24,19 +24,25 @@ $P_{T,A}(v) = H_{T,A}(v)/|T|$.
 % \end{definition}
 
 \paragraph{Queries.}
-We consider queries that select tuples of $D$ by a Boolean predicate and possibly aggregate them,
+% We consider queries that select tuples of $D$ by a Boolean predicate and possibly aggregate them,
+We consider \added{aggregate queries of the form}
 \[
 \texttt{SELECT } agg(A)
 \texttt{ FROM } D
 \texttt{ WHERE } \varphi ,
 \]
-where $agg \in \{\texttt{COUNT},\texttt{SUM},\texttt{AVG}\}$ and $\varphi$ is a Boolean combination of \emph{atomic conditions}, which are comparisons such as $A \leq c$ or $A \geq c$, equalities $A = v$, and set memberships $A \in S$.
-Our explanations describe the \emph{population} that a query selects rather than the scalar that it may return, since it is the population whose composition changes when a query is refined.
-We therefore identify a query $Q$ with its selection and write
+where $agg \in \{\texttt{COUNT},\texttt{SUM},\texttt{AVG}\}$ and $\varphi$\added{, the \emph{selection predicate} of the query,} is a Boolean combination of \emph{atomic conditions}, which are comparisons such as $A \leq c$ or $A \geq c$, equalities $A = v$, and set memberships $A \in S$.
+% Our explanations describe the \emph{population} that a query selects rather than the scalar that it may return, since it is the population whose composition changes when a query is refined.
+% We therefore identify a query $Q$ with its selection and write
+\added{The query returns a single value, its \emph{result}, computed over the tuples that satisfy $\varphi$.
+Our explanations describe this \emph{population} rather than the result, since it is the population whose composition changes when a query is refined, and the result may change because of who is counted (Example~\ref{ex:intro}).
+We write}
 \[
 Q(D) \;=\; \sigma_{\varphi}(D) \;=\; \{t \in D \mid \varphi(t)=\texttt{true}\}
 \]
-for the \emph{output} of $Q$ on $D$.
+% for the \emph{output} of $Q$ on $D$.
+\added{for this population and call it the \emph{output} of $Q$ on $D$, as distinct from its result.
+The explanations depend on a query only through its output, so they apply to every aggregate function.}
 
 \paragraph{Views.}
 Explanation frameworks commonly localize a change to a subpopulation that is defined by a predicate~\cite{FEDEX,TaoGMR22,wu2013}, and so do we.
@@ -46,7 +52,7 @@ It is also given two public sets of attributes, which may overlap. These are the
 % The two sets are chosen independently and may overlap or coincide, as they do in our experiments; 
 An attribute that a view predicate constrains is used neither as an explanation attribute nor as a reference attribute for that view.
 
-Queries and views are both selections over $D$, so evaluating a query inside a view amounts to intersecting the two:
+\added{Outputs} and views are both selections over $D$, so evaluating a query inside a view amounts to intersecting the two:
 \begin{equation}
 Q(p(D)) \;=\; \sigma_{\varphi\wedge p}(D) \;=\; Q(D)\cap p(D)\;\subseteq\; p(D).
 \label{eq:view-restriction}

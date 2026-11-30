@@ -427,7 +427,7 @@ The pair $(H^1,H^2)$ has $L_1$-sensitivity at most $2$, and the difference $H^1-
 \end{lemma}
 
 \begin{proof}
-Since $Q_1$ and $Q_2$ are selections, one added tuple joins at most one bin of $A$, and it may be selected by both queries, by one of them, or by neither.
+Since \added{the outputs of} $Q_1$ and $Q_2$ are selections, one added tuple joins at most one bin of $A$, and it may be selected by both queries, by one of them, or by neither.
 It therefore changes each of the two histograms in at most one coordinate and by at most $1$, which gives $2$ for the pair.
 For the difference, the affected coordinate changes by $d_1-d_2$ with $d_1,d_2\in\{0,1\}$, so by at most $1$, and all other coordinates are unchanged.
 \end{proof}
@@ -568,11 +568,11 @@ DPXPlain~\cite{TaoGMR22} considers an analyst who receives noisy answers to a gr
 \]
 with $agg\in\{\texttt{COUNT},\texttt{SUM},\texttt{AVG}\}$, and asks why the aggregate value $o_1$ of a group $g_1$ is larger than the value $o_2$ of a group $g_2$.
 Instead of treating the group-by query as one query, we read it as one query per group, in which the aggregate is applied to the selection $\sigma_{\varphi\wedge A_{gb}=g}(D)$, as $Q_1$ of Example~\ref{ex:intro} applies \texttt{AVG} to a selection.
-The question is then the pair $Q_1=\sigma_{\varphi\wedge A_{gb}=g_1}$ and $Q_2=\sigma_{\varphi\wedge A_{gb}=g_2}$, and an explanation shows in which region of the data, and in which attribute, the two populations whose aggregate values differ are composed differently.
+The question is then the pair of queries $Q_1$ and $Q_2$ that compute the same aggregate over the outputs $\sigma_{\varphi\wedge A_{gb}=g_1}(D)$ and $\sigma_{\varphi\wedge A_{gb}=g_2}(D)$, and an explanation shows in which region of the data, and in which attribute, the two populations whose aggregate values differ are composed differently.
 
 \begin{example}
 \label{ex:contrast}
-DPXPlain's default question on its extract of the Current Population Survey asks why men have a higher average total income (\texttt{INCTOT}) than women; $Q_1$ selects the men and $Q_2$ the women.
+DPXPlain's default question on its extract of the Current Population Survey asks why men have a higher average total income (\texttt{INCTOT}) than women; $Q_1$ \added{computes this average over} the men and $Q_2$ \added{over} the women.
 An explanation for this pair is, for instance, a view on a range of low incomes together with an attribute such as the employment status, whose two histograms show how the men and the women in this range differ in number and in employment.
 \end{example}
 
@@ -598,7 +598,7 @@ An \texttt{AVG} question concerns instead the \emph{shares} of the two groups th
 Normalising each histogram by the size of its group would bring back the ratios of Proposition~\ref{prop:sensitivity-itemized}.
 A remedy that keeps the sensitivity low is to name the larger group $Q_1$ and to weight the counts of $Q_2$ by a public constant $\rho\ge1$ that approximates $|Q_1(D)|/|Q_2(D)|$, for example the ratio of the noisy group counts when these were released.
 The numerator of every bin in Eq.~\eqref{eq:hd-definition} becomes $|\hist{\Qone(\pD)}{A}(v)-\rho\,\hist{\Qtwo(\pD)}{A}(v)|$, which for an exact $\rho$ is $|Q_1(D)|$ times the difference between the shares of the two groups that fall in the bin.
-The sensitivity of the resulting score is at most $\rho/(1+\gamma)$, for any two selection queries.
+The sensitivity of the resulting score is at most $\rho/(1+\gamma)$, for any two \added{aggregate} queries.
 Indeed, in the notation of the proof of Lemma~\ref{lem:hd-sensitivity}, the numerators are now $x=|q_1-\rho q_2|$ and $x'=|q_1'-\rho q_2'|$, so that $0\le x\le\rho n$ and $|x'-x|\le|\delta_1-\rho\delta_2|\le\rho$.
 The two chains of that proof become
 \[
@@ -664,7 +664,8 @@ MEPS~\cite{meps-hc181} holds the $35{,}427$ respondents of the 2015 Medical Expe
 Missing and out-of-domain values are mapped to dedicated bins, and Table~\ref{tab:attributes} lists the attributes of every dataset.
 
 \paratitle{Query pairs.}
-The ten pairs on ACSIncome~\cite{LMSJ23} use the queries, constraints and minimal refinements of the Erica experiments.
+\added{Every query of a dataset computes the average of the same outcome attribute (Table~\ref{tab:pairs}).}
+The ten pairs on ACSIncome~\cite{LMSJ23} use the \added{selection predicates}, constraints and minimal refinements of the Erica experiments\added{, whose queries do not aggregate, with the average income as their aggregate}.
 For the other $26$ pairs, a base query has at most two conditions and an output of at least $1{,}500$ tuples, and a constraint asks for a minimum share of a group that lies between its share in the base query and its share in the data.
 The refined query is a minimal refinement in the sense of Erica, so no other refinement that satisfies the constraint is closer to $Q_1$ in every condition, and we compute it with our implementation of Erica's search.
 % Healthcare, out of the experiments (2026-11-29):

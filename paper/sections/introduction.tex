@@ -5,15 +5,18 @@ Organizations increasingly analyze data about people, such as census, medical an
 The U.S.\ Census Bureau adopted DP for the 2020 Census~\cite{Abowd18}, private query systems answer aggregate SQL queries under it~\cite{mcsherry2009,JNS18,JNHS20}, and data holders increasingly let external analysts explore sensitive data without seeing the records~\cite{GeHIM19}.
 The guarantee comes at a price for the analyst, who receives noisy aggregates and can no longer inspect the data to understand an answer, which has motivated explanations that are themselves released under DP~\cite{TaoGMR22,DPClustX}.
 
-In this paper, we study private explanations in the context of \emph{query refinement}, which adjusts a query by minimally modifying its selection predicates so that its output satisfies a given set of constraints~\cite{LMSJ23,SSAD22,CSSM24,MLJ22,HacohenMS25,CampbellSM24}.
-For example, when a query selects the candidates for interviews, scholarships or loans, or the population of a study, its output is often required to represent demographic groups adequately~\cite{SYJ18,AsudehJJ19,ICDE23,barocas-hardt-narayanan}.
+In this paper, we study private explanations in the context of \emph{query refinement}, which adjusts a query by minimally modifying its selection predicates so that its output\added{, the tuples over which it computes its aggregate,} satisfies a given set of constraints~\cite{LMSJ23,SSAD22,CSSM24,MLJ22,HacohenMS25,CampbellSM24}.
+% For example, when a query selects the candidates for interviews, scholarships or loans, or the population of a study, its output is often required to represent demographic groups adequately~\cite{SYJ18,AsudehJJ19,ICDE23,barocas-hardt-narayanan}.
+For example, when a query \added{aggregates over} the candidates for interviews, scholarships or loans, or \added{over} the population of a study, \added{this population} is often required to represent demographic groups adequately~\cite{SYJ18,AsudehJJ19,ICDE23,barocas-hardt-narayanan}.
 % Queries over data about people are often required to return an output with a prescribed composition.
 % Early work relaxed queries that return too few answers and refined them to meet cardinality constraints~\cite{chu1994structured,muslea2005online,KoudasLTV06,MK09}, and why-not questions ask how to change a query so that missing answers appear~\cite{CJ09,tran2010conquer, CMR23}.
 % More recently, the constraints express diversity and fairness: when a query selects the candidates for interviews, scholarships or loans, or the population of a study, its output is expected to represent demographic groups adequately~\cite{SYJ18,AsudehJJ19,ICDE23,barocas-hardt-narayanan}, and refinement systems minimally modify the selection predicates of the query until it does~\cite{LMSJ23,ERICA,SSAD22,CSSM24,MLJ22,HacohenMS25, CampbellSM24}.
 % The analyst then continues with the refined query instead of the original.
-Although the change to the query is minimal, the refined query may select a substantially different population, so a conclusion drawn from its output may reflect who is selected rather than a real effect.
+% Although the change to the query is minimal, the refined query may select a substantially different population, so a conclusion drawn from its output may reflect who is selected rather than a real effect.
+Although the change to the query is minimal, the refined query may \added{aggregate over} a substantially different population, so a conclusion drawn from its \added{result} may reflect who is \added{counted} rather than a real effect.
 Refinement systems return only the refined query, and under DP the analyst cannot inspect the tuples, which leads to our question.
-\emph{How does the population selected by the refined query differ from the original one, and how can we explain this difference without exposing individuals?}
+% \emph{How does the population selected by the refined query differ from the original one, and how can we explain this difference without exposing individuals?}
+\emph{How does the population \added{over which the refined query aggregates} differ from the original one, and how can we explain this difference without exposing individuals?}
 % \yuval{start the running example here?}
 
 \begin{figure}[t]
@@ -95,9 +98,9 @@ Released exactly, such histograms can disclose information about the few people 
 % (addressed) \ag{Alon: please regenerate Figure~\ref{fig:candidates} as a compact single-column vector figure that shows the noisy histograms that \sys{} releases instead of the exact counts, and update the last sentence of its caption accordingly.}
 % Previous version (figure*, exact counts): \includegraphics[width=\linewidth]{figures/candidates.png}; caption ended "Counts are exact, and \sys{} releases such pairs of histograms with noise." 
 
-To our knowledge, no prior work has focused on explaining how the outputs of two queries differ under DP.
+To our knowledge, no prior work has focused on explaining how the outputs of two \added{aggregate} queries differ under DP.
 DPXPlain~\cite{TaoGMR22} explains why the aggregate value of one group exceeds that of another, and DPClustX~\cite{DPClustX} characterizes the clusters produced by a clustering algorithm.
-Neither describes how the population selected by one query differs from that selected by another, and non-private explanation methods require access to the exact data (Section~\ref{sec:related}).
+Neither describes how the \added{populations over which two queries aggregate differ}, and non-private explanation methods require access to the exact data (Section~\ref{sec:related}).
 The problem raises three challenges.
 First, much of the change may lie in regions of the data that only one output reaches, such as the Bachelor's degree holders in Example~\ref{ex:intro}.
 There, the measures used in prior work break down, since a distance between the distributions of an attribute in the two outputs~\cite{SeeDB,FEDEX} is undefined and a support that counts only tuples of both outputs is zero.
@@ -117,7 +120,8 @@ It is released as the two noisy histograms of the attribute over the two outputs
 %To rank candidate explanations, we adapt four criteria from the explanation literature, interestingness, representativeness, coverage and diversity, to a pair of outputs, and smooth them so that their sensitivity is low.
 %\sys{} then selects in two private stages: it first retains a small set of views by representativeness and coverage, which do not depend on the attribute, and then selects explanations from the retained views by interestingness, discounting attributes that were already used, and releases their histograms with Laplace noise.
 For the queries of Example~\ref{ex:intro}, Figure~\ref{fig:case-a2} in Section~\ref{sec:usecase-results} shows \added{two} explanations of one release at $\epsilon=1$, including the occupational shift of Figure~\ref{fig:candidates}(a).
-Although we focus on refinement, \sys{} applies to any two selection queries over the same database.
+% Although we focus on refinement, \sys{} applies to any two selection queries over the same database.
+Although we focus on refinement, \sys{} applies to any two \added{aggregate} queries over the same database\added{, since it depends only on their selection predicates}.
 
 % \begin{example}[Refinement on the Adult dataset]
 % % \label{ex:intro}

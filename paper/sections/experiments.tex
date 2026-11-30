@@ -51,7 +51,8 @@ Table~\ref{tab:datasets} summarizes the \added{six} datasets, which come from fi
 Numeric attributes are bucketed into equal-width bins, and views are conjunctions of at most two conditions.
 
 \paratitle{Query pairs.}
-In every pair, $Q_2$ changes the predicates of $Q_1$ so that its output meets a representation constraint that $Q_1$ violates.
+% In every pair, $Q_2$ changes the predicates of $Q_1$ so that its output meets a representation constraint that $Q_1$ violates.
+In every pair, \added{both queries compute the average of an outcome attribute of the dataset, such as the income in Adult and ACSIncome, and} $Q_2$ changes the \added{selection} predicate of $Q_1$ so that its output meets a representation constraint that $Q_1$ violates.
 \added{Ten} pairs come from the experiments of Erica~\cite{LMSJ23}, and the other $26$ are minimal refinements that we compute with our implementation of its search \ifpaper\cite{fullversion}\else(Table~\ref{tab:pairs} lists all pairs, and \Cref{app:exp-details} describes their construction)\fi.
 % Healthcare, out of the experiments (2026-11-29):
 % We measure quality on the $36$ pairs whose two outputs hold more than $1{,}000$ tuples each, and we use the four Healthcare pairs, whose outputs are too small for either stage, for running time only.
@@ -103,7 +104,7 @@ We study three refinements, \added{A1} (Adult, the running example), S1 (ACSInco
 \caption{The queries of the case studies, with the aggregate that both queries compute. Only the changed conditions of the selection predicate of $Q_2$ are shown, with the new values in bold.}
 \label{tab:cases}
 \setlength{\tabcolsep}{3pt}
-\begin{tabularx}{\columnwidth}{@{}l>{\raggedright\arraybackslash}p{1.5cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{1.9cm}>{\raggedright\arraybackslash}p{1.5cm}@{}}
+\begin{tabularx}{\columnwidth}{@{}l>{\raggedright\arraybackslash}p{1.5cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{2.05cm}>{\raggedright\arraybackslash}p{1.5cm}@{}}
 \toprule
  & Aggregate & Selection predicate of $Q_1$ & Selection predicate of $Q_2$ & Constraint \\
 \midrule

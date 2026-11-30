@@ -373,3 +373,11 @@ point); dense sweeps; 22 runtime pairs; eps up to 20; E1 with 10 releases.
   Aggregate / Selection predicate of Q1 / of Q2 / Constraint). Open: aggregates for every pair of the appendix pairs
   table (user: add them there too), the term "output" for sigma_phi(D) (user asked for an explanation), and the
   sweep of the rest of the paper (abstract, intro, preliminaries, model, extension, conclusion).
+- 2026-11-30: aggregate framing applied (user: "output" kept with a sharper definition; aggregates in the pairs
+  table, one per dataset, as for the contrasts: Adult AVG(income), ACSIncome AVG(PINCP), Tax AVG(Rate), COMPAS
+  AVG(decile_score), Law AVG(first_pf), MEPS AVG(UTILIZATION)). Preliminaries define aggregate queries, the
+  selection predicate, the result and the output (the population the aggregate is computed over); abstract and
+  introduction speak of the population an aggregate query aggregates over; model, extension (Prop. 5.1 wording),
+  conclusion, setup and appendix (pairs construction, contrast details) follow. Pairs table: headers "Selection
+  predicate of Q1/Q2", aggregate in each dataset row, and "A1 is the running example" (was A2, wrong). Abstract
+  220 -> 226 words.

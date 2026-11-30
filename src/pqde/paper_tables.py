@@ -21,13 +21,23 @@ DUPLICATES = {"C4": "H1", "R6": "T2"}
 CASE_STUDIES = {"A2", "ACS_Q1C1", "CO1"}
 
 GROUPS = [
-    ("adult", r"Adult~\cite{adult-uci}: refinements under representation constraints (ours); A2 is the running example of Section~\ref{sec:introduction}."),
-    ("acsincome", r"ACSIncome~\cite{DingHMS21}: queries, constraints and refinements of Erica~\cite{LMSJ23}: the ten of its twelve query--constraint combinations whose refinement satisfies the constraints and, where Erica returns several refinements, the one that most changes the attributes the query and the constraints do not mention."),
+    ("adult", r"Adult~\cite{adult-uci}: refinements under representation constraints (ours); A1 is the running example of Section~\ref{sec:introduction}."),
+    ("acsincome", r"ACSIncome~\cite{DingHMS21}: queries, constraints and refinements of Erica~\cite{LMSJ23}, namely the ten of its twelve query--constraint combinations whose refinement satisfies the constraints and, where Erica returns several refinements, the one that most changes the attributes the query and the constraints do not mention."),
     ("tax", r"Tax~\cite{BohannonFGJK07,MahdaviAFMOST19}: refinements under representation constraints (ours)."),
     ("compas", r"COMPAS~\cite{compas-propublica}: refinements under representation constraints on the attributes and groups of the Erica experiments~\cite{ERICA} (ours)."),
     ("law", r"Law Students~\cite{lsac-wightman98}: the dataset of~\cite{CSSM24}, refinements under representation constraints (ours)."),
     ("meps", r"MEPS~\cite{meps-hc181}: refinements under representation constraints (ours)."),
 ]
+# The aggregate that every query of a dataset computes (user and advisors, 2026-11-30: a DP paper presents aggregate
+# queries; the explanations use only the selections). One per dataset, the same as its contrasts in pairs.yaml.
+AGGREGATES = {
+    "adult": r"\texttt{AVG(income)}, the fraction of high earners",
+    "acsincome": r"\texttt{AVG(PINCP)}, the average income",
+    "tax": r"\texttt{AVG(Rate)}, the average tax rate",
+    "compas": r"\texttt{AVG(decile\_score)}, the average risk score",
+    "law": r"\texttt{AVG(first\_pf)}, the first-year pass rate",
+    "meps": r"\texttt{AVG(UTILIZATION)}, the average use of health care",
+}
 # Healthcare is out of the experiments (user, 2026-11-29); it was the last group, running time only:
 # ("healthcare_erica", r"Healthcare~\cite{ERICA}: the queries and constraints of the Erica experiments and the stored refinement closest to $Q_1$; running time only."),
 # Erica's copies of Adult (EA1, EA2, EA4) and COMPAS (EC1-EC3) are out of the paper (user, 2026-11-28): the
@@ -148,7 +158,8 @@ def pairs_table() -> Path:
     def part(groups, first: bool) -> list[str]:
         """The first part (refinement pairs) has a constraint column; the second (CQA and contrasts) has none."""
         with_constraint = any(row[3] != "--" for g, _ in groups for row in rows[g])
-        cap = (rf"The {total} query pairs of the experiments, by dataset. "
+        cap = (rf"The {total} query pairs of the experiments, by dataset, with the aggregate that every query of a "
+               r"dataset computes and the selection predicates of the two queries of each pair. "
                r"Bold: the case studies of Section~\ref{sec:usecase-results}. "
                r"ACS codes are shown by name; "
                r"\texttt{SCHL} 16 = high-school diploma, 19 = some college, 21 = bachelor's, 22 = master's, 23 = professional degree.") \
@@ -163,11 +174,14 @@ def pairs_table() -> Path:
               (r"\begin{tabularx}{\textwidth}{@{}l>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{4.4cm}@{}}"
                if with_constraint else
                r"\begin{tabularx}{\textwidth}{@{}l>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X@{}}"),
-              r"\toprule", r"ID & $Q_1$ & $Q_2$ & Constraint\\" if with_constraint else r"ID & $Q_1$ & $Q_2$\\"]
+              r"\toprule", (r"ID & Selection predicate of $Q_1$ & Selection predicate of $Q_2$ & Constraint\\"
+                             if with_constraint else r"ID & Selection predicate of $Q_1$ & Selection predicate of $Q_2$\\")]
         ncol = 4 if with_constraint else 3
         for g, head in groups:
             if not rows[g]:
                 continue
+            if g in AGGREGATES:
+                head = head + rf" Every query computes {AGGREGATES[g]}."
             L += [r"\midrule", rf"\multicolumn{{{ncol}}}{{@{{}}p{{\textwidth}}@{{}}}}{{\emph{{{head}}}}}\\[1pt]"]
             L += [" & ".join(row[:ncol]) + r" \\" for row in rows[g]]
         L += [r"\bottomrule", r"\end{tabularx}", r"\end{table*}"]
