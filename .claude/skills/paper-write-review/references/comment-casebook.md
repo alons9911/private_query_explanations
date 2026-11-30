@@ -220,10 +220,12 @@ without an "addressed" note. Confirm those with the author before treating them 
 - **Student: "be critical of the results and make sure we don't get strange results that may
   come from mixing machines."** → Sanity checks were run on machine mixing, and comparisons were
   kept within a machine.
-- **Reviewer pass findings that were accepted**: state the fair runtime comparison (with
-  grouping applied to them, the competitors take 0.87–0.89 of BatchPEEQ's time); give the
-  variance statement; give concrete evidence for the view stage (output tuples per explanation)
-  instead of only coverage.
+- **Reviewer-pass proposals that were discussed but are not in the paper** (status checked
+  against the git history: never added): a fair runtime comparison (with grouping applied to
+  them, the competitors take about 0.87–0.89 of BatchPEEQ's time); a variance statement; concrete
+  evidence for the view stage (output tuples per explanation) instead of only coverage. The
+  student asked where each would go and whether experiments or prior work back it, and the
+  sentences were not inserted. Raise them again as decisions, not as accepted fixes.
 
 ## 7. Case studies
 - **AG: "regenerate Figure 4 to show only the top-2 explanations of each of the two strongest
