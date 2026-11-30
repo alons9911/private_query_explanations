@@ -107,3 +107,16 @@ Paired differences of the ApproxRatio of PEEQ against the default alpha = 0.01 (
   by representativeness to a ranking by coverage alone; in between, the representativeness differences between
   views shrink to the scale of the view stage's noise (fixed at 4/N~), so the stage separates the views less well.
   This is an interpretation; no run isolates it.
+
+## 8. Running time of the contrasts (all 36 cloud shards done, 18:29 UTC)
+Merged by scripts/merge_contrast_runtime.py into results_contrast_runtime/ (34 contrast pairs, without IPUMS-CPS):
+2,002 jobs, none missing, no duplicate; 7,368 points, each with 10 runs or 3 runs stopped at 30 minutes.
+- Default point (median of runs, mean over pairs, seconds; refinements in brackets): Adult 0.45 (0.59),
+  ACSIncome 19.2 (26.8), Tax 3.6 (3.6), COMPAS 0.11 (0.10), Law 0.13 (0.14), MEPS 0.28 (0.30). The contrasts are
+  a little faster because the grouping attribute and its proxies leave the views and the attributes.
+- Privacy costs no time: PEEQ / NonPrivPEEQ between 0.996 and 1.006 on every pair. BatchPEEQ is 5 to 9 times
+  faster than PEEQ (the paper says about eight for the refinements).
+- Linear in N and |P| (time at the full size over time at half: 2.0 on ACSIncome and Tax, less on the small
+  datasets, where fixed costs weigh), flat in k (0.97 to 1.12 from k = 1 to 10).
+- Exhaustive searches stop at 30 minutes from k = 8 (ExhTopK), 6 (ExhPEEQ) and 3 (ExhAll) on most datasets,
+  as for the refinements; on Law Students from 10, 7 and 4, on COMPAS ExhAll from 4.
