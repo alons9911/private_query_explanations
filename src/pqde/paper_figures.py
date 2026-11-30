@@ -668,7 +668,8 @@ def _kfmt(v, _):
 
 def fig_cases_compact(mode: str = "pair", top: int | None = None, width: float = 7.05, name: str = "cases",
                       cases=("A2", "ACS_Q1C1", "CO1", "XS1"), max_bins: int = 6, subdir: str = "e1",
-                      rank: str = "releases", row_parts: bool = False, rounds: dict | None = None) -> Path:
+                      rank: str = "releases", row_parts: bool = False, rounds: dict | None = None,
+                      badges: bool = False) -> Path:
     """All case studies in one figure, one row per pair and one small panel per explanation of release 1.
 
     mode="pair": the released histograms of Q1 and Q2 side by side, exact counts as ticks.
@@ -676,7 +677,8 @@ def fig_cases_compact(mode: str = "pair", top: int | None = None, width: float =
     the exact change as a tick.  ``top``: only the ``top`` explanations of release 1 (in release order), ranked
     by ``rank``: "score" = their utility (HD_gamma times the diversity discount; user, 2026-11-29: the most
     insightful), "releases" = the share of releases that contain them.
-    The number of releases with the same explanation is a badge in the corner of each panel.
+    ``badges``: the number of releases with the same explanation in the corner of each panel (off since the user's
+    2026-11-30 comment: the text states it where it matters).
     """
     reps = {pid: json.loads((RES / subdir / pid / "report.json").read_text()) for pid in cases}
     sel = {}
@@ -731,7 +733,7 @@ def fig_cases_compact(mode: str = "pair", top: int | None = None, width: float =
                 view = view.replace(", ", ",\n")
             ax.set_title(f"{view}\nby {ATTR_SHORT.get(e['attr'], e['attr'])}",
                          fontsize=5.0, pad=1.5, loc="left", linespacing=1.05)
-            if n_rel > 1 and "share_of_releases_with_this_explanation" in e:
+            if badges and n_rel > 1 and "share_of_releases_with_this_explanation" in e:
                 ax.set_title(f"{round(e['share_of_releases_with_this_explanation'] * n_rel)}/{n_rel}",
                              fontsize=4.8, pad=1.5, loc="right", color=P.MUTED)
             if j == 0:

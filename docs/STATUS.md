@@ -364,3 +364,6 @@ point); dense sweeps; 22 runtime pairs; eps up to 20; E1 with 10 releases.
   10.5 against 2.5 for hours; 25 occupation bins against 6; the third copy at weight 1/4 still beats hours). Options
   given: explain it in half a sentence in the SX1 paragraph (recommended), a smaller lambda for this case study, or
   normalise HD_gamma by the number of bins. Paper unchanged for now.
+- 2026-11-30: release counts ("6/10") removed from the case-study panels (user): fig_cases_compact badges=False;
+  Figures 4 and 12 regenerated (same sizes), the caption sentence about them removed; the text already states the
+  counts where they matter (A1, S1, C1, SX1 paragraphs). Skill reference figures-tables.md updated.

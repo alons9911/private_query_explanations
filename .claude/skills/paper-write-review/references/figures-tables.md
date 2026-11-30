@@ -34,8 +34,9 @@
 - **Use equal-width bins** for numeric attributes, so histograms are readable.
 - Show at most the six bins with the largest exact difference when domains are wide, and say so
   in the caption.
-- A count in the corner of each panel (how many of the ten releases contain this explanation)
-  shows stability without another figure. Define it in the caption.
+- Don't put the number of releases that contain an explanation in the corner of each panel. The
+  advisors removed these counts. State the stability in the text, only where it supports a point
+  ("Every release explains…", "only three of the ten releases").
 
 ## 3. Line plots and grids
 - One parameter per column and one dataset per row. All methods appear in each panel, in
