@@ -1,0 +1,956 @@
+{
+  "pair": {
+    "pair": "XM2",
+    "dataset": "meps",
+    "synthetic_data": false,
+    "N": 35427,
+    "kind": "contrast",
+    "Q1": "RACE = 'White'",
+    "Q2": "RACE = 'Black'",
+    "|Q1|": 13147,
+    "|Q2|": 6901,
+    "|Q1 & Q2|": 0,
+    "aggregate": "UTILIZATION",
+    "AVG_Q1": 10.402677416901195,
+    "AVG_Q2": 8.059991305607882,
+    "excluded_group_attrs": [
+      "RACE"
+    ],
+    "disjoint_outputs": true
+  },
+  "parameters": {
+    "k": 5,
+    "lambda": 0.5,
+    "epsilon": 1.0,
+    "eps_P": 0.333333333,
+    "eps_S": 0.333333333,
+    "eps_H": 0.333333334,
+    "tau": 15,
+    "gamma": 147.15824350031113,
+    "gamma_R": 354.27,
+    "|P|": 408,
+    "|Attrs|": 9,
+    "Delta_Use": 5.645411691647613e-05,
+    "laplace_scale_per_bin": 29.999999940000002,
+    "sigma_of_released_difference": 59.999999880000004
+  },
+  "view_stage": {
+    "exact_top_tau": [
+      {
+        "rank": 1,
+        "view": "ACTLIM='no'",
+        "use": 0.43775155823027306,
+        "coverage": 0.4579557964264544,
+        "representativeness": 0.9558816847524584
+      },
+      {
+        "rank": 2,
+        "view": "INSCOV='private'",
+        "use": 0.31019551140064505,
+        "coverage": 0.34521692494425155,
+        "representativeness": 0.8985524433680011
+      },
+      {
+        "rank": 3,
+        "view": "SEX='F'",
+        "use": 0.28655556542850286,
+        "coverage": 0.2959889349930844,
+        "representativeness": 0.9681293168448951
+      },
+      {
+        "rank": 4,
+        "view": "INSCOV='private' AND ACTLIM='no'",
+        "use": 0.26540692398004934,
+        "coverage": 0.30301747254918565,
+        "representativeness": 0.8758799344053291
+      },
+      {
+        "rank": 5,
+        "view": "SEX='M'",
+        "use": 0.2614379264877116,
+        "coverage": 0.2699071329776724,
+        "representativeness": 0.9686217759548378
+      },
+      {
+        "rank": 6,
+        "view": "REGION='South'",
+        "use": 0.23234615933170819,
+        "coverage": 0.24029694865498066,
+        "representativeness": 0.9669126496704366
+      },
+      {
+        "rank": 7,
+        "view": "SEX='F' AND ACTLIM='no'",
+        "use": 0.2263272629054406,
+        "coverage": 0.237135518107658,
+        "representativeness": 0.9544216096834953
+      },
+      {
+        "rank": 8,
+        "view": "SEX='M' AND ACTLIM='no'",
+        "use": 0.20639509645492674,
+        "coverage": 0.2208202783187964,
+        "representativeness": 0.9346745599014048
+      },
+      {
+        "rank": 9,
+        "view": "REGION='South' AND ACTLIM='no'",
+        "use": 0.18377313926458855,
+        "coverage": 0.1935247127896802,
+        "representativeness": 0.9496107066403994
+      },
+      {
+        "rank": 10,
+        "view": "RTHLTH='excellent'",
+        "use": 0.15998086507634146,
+        "coverage": 0.1781127388714822,
+        "representativeness": 0.898200016966648
+      },
+      {
+        "rank": 11,
+        "view": "RTHLTH='very good'",
+        "use": 0.15845527700732157,
+        "coverage": 0.1689953989894713,
+        "representativeness": 0.9376307163083984
+      },
+      {
+        "rank": 12,
+        "view": "SEX='F' AND INSCOV='private'",
+        "use": 0.156624982218013,
+        "coverage": 0.1768425212408615,
+        "representativeness": 0.8856748994473338
+      },
+      {
+        "rank": 13,
+        "view": "POVCAT='middle income'",
+        "use": 0.15518912634538265,
+        "coverage": 0.16272899201174246,
+        "representativeness": 0.9536661195208797
+      },
+      {
+        "rank": 14,
+        "view": "POVCAT='high income'",
+        "use": 0.1518039740533008,
+        "coverage": 0.17927004826826998,
+        "representativeness": 0.8467893857323707
+      },
+      {
+        "rank": 15,
+        "view": "SEX='M' AND INSCOV='private'",
+        "use": 0.14869545234656786,
+        "coverage": 0.16837440370339007,
+        "representativeness": 0.8831238541964559
+      }
+    ],
+    "retained": [
+      {
+        "noisy_rank": 1,
+        "view": "ACTLIM='no'",
+        "exact_rank": 1,
+        "use": 0.43775155823027306,
+        "coverage": 0.4579557964264544,
+        "representativeness": 0.9558816847524584
+      },
+      {
+        "noisy_rank": 2,
+        "view": "INSCOV='private'",
+        "exact_rank": 2,
+        "use": 0.31019551140064505,
+        "coverage": 0.34521692494425155,
+        "representativeness": 0.8985524433680011
+      },
+      {
+        "noisy_rank": 3,
+        "view": "SEX='F'",
+        "exact_rank": 3,
+        "use": 0.28655556542850286,
+        "coverage": 0.2959889349930844,
+        "representativeness": 0.9681293168448951
+      },
+      {
+        "noisy_rank": 4,
+        "view": "SEX='M'",
+        "exact_rank": 5,
+        "use": 0.2614379264877116,
+        "coverage": 0.2699071329776724,
+        "representativeness": 0.9686217759548378
+      },
+      {
+        "noisy_rank": 5,
+        "view": "INSCOV='private' AND ACTLIM='no'",
+        "exact_rank": 4,
+        "use": 0.26540692398004934,
+        "coverage": 0.30301747254918565,
+        "representativeness": 0.8758799344053291
+      },
+      {
+        "noisy_rank": 6,
+        "view": "REGION='South'",
+        "exact_rank": 6,
+        "use": 0.23234615933170819,
+        "coverage": 0.24029694865498066,
+        "representativeness": 0.9669126496704366
+      },
+      {
+        "noisy_rank": 7,
+        "view": "SEX='F' AND ACTLIM='no'",
+        "exact_rank": 7,
+        "use": 0.2263272629054406,
+        "coverage": 0.237135518107658,
+        "representativeness": 0.9544216096834953
+      },
+      {
+        "noisy_rank": 8,
+        "view": "SEX='M' AND ACTLIM='no'",
+        "exact_rank": 8,
+        "use": 0.20639509645492674,
+        "coverage": 0.2208202783187964,
+        "representativeness": 0.9346745599014048
+      },
+      {
+        "noisy_rank": 9,
+        "view": "REGION='South' AND ACTLIM='no'",
+        "exact_rank": 9,
+        "use": 0.18377313926458855,
+        "coverage": 0.1935247127896802,
+        "representativeness": 0.9496107066403994
+      },
+      {
+        "noisy_rank": 10,
+        "view": "RTHLTH='very good'",
+        "exact_rank": 11,
+        "use": 0.15845527700732157,
+        "coverage": 0.1689953989894713,
+        "representativeness": 0.9376307163083984
+      },
+      {
+        "noisy_rank": 11,
+        "view": "RTHLTH='excellent'",
+        "exact_rank": 10,
+        "use": 0.15998086507634146,
+        "coverage": 0.1781127388714822,
+        "representativeness": 0.898200016966648
+      },
+      {
+        "noisy_rank": 12,
+        "view": "SEX='F' AND INSCOV='private'",
+        "exact_rank": 12,
+        "use": 0.156624982218013,
+        "coverage": 0.1768425212408615,
+        "representativeness": 0.8856748994473338
+      },
+      {
+        "noisy_rank": 13,
+        "view": "POVCAT='high income'",
+        "exact_rank": 14,
+        "use": 0.1518039740533008,
+        "coverage": 0.17927004826826998,
+        "representativeness": 0.8467893857323707
+      },
+      {
+        "noisy_rank": 14,
+        "view": "SEX='M' AND INSCOV='private'",
+        "exact_rank": 15,
+        "use": 0.14869545234656786,
+        "coverage": 0.16837440370339007,
+        "representativeness": 0.8831238541964559
+      },
+      {
+        "noisy_rank": 15,
+        "view": "RTHLTH='excellent' AND ACTLIM='no'",
+        "exact_rank": 17,
+        "use": 0.1428337409879373,
+        "coverage": 0.15533350269568408,
+        "representativeness": 0.919529518804226
+      }
+    ],
+    "overlap_with_exact_top_tau": 0.9333333333333333,
+    "retained_atom_counts": {
+      "ACTLIM='no'": 6,
+      "INSCOV='private'": 4,
+      "SEX='F'": 3,
+      "SEX='M'": 3,
+      "REGION='South'": 2,
+      "RTHLTH='excellent'": 2,
+      "RTHLTH='very good'": 1,
+      "POVCAT='high income'": 1
+    },
+    "query_attribute_views": []
+  },
+  "explanations": [
+    {
+      "round": 1,
+      "view": "INSCOV='private'",
+      "attr": "MARRY",
+      "bins": [
+        "married",
+        "never-married",
+        "under-16",
+        "divorced",
+        "widowed",
+        "separated",
+        "NA"
+      ],
+      "noisy_h1": [
+        4607.716,
+        1878.264,
+        1447.628,
+        767.911,
+        422.53,
+        94.945,
+        -34.111
+      ],
+      "noisy_h2": [
+        1047.734,
+        1003.055,
+        419.548,
+        397.674,
+        89.33,
+        84.948,
+        10.935
+      ],
+      "exact_n": [
+        8376,
+        4665,
+        3236,
+        1523,
+        667,
+        310,
+        0
+      ],
+      "exact_h1": [
+        4597,
+        1873,
+        1430,
+        773,
+        435,
+        85,
+        0
+      ],
+      "exact_h2": [
+        1044,
+        1007,
+        419,
+        347,
+        132,
+        88,
+        0
+      ],
+      "hd_gamma": 1.5294497373372151,
+      "utility": 1.5294497373372151,
+      "n_candidates": 121,
+      "bins_clearing_2sigma": [
+        "married",
+        "never-married",
+        "under-16",
+        "divorced",
+        "widowed"
+      ],
+      "exact_share_q1": [
+        0.5001,
+        0.2037,
+        0.1556,
+        0.0841,
+        0.0473,
+        0.0092,
+        0.0
+      ],
+      "exact_share_q2": [
+        0.3438,
+        0.3316,
+        0.138,
+        0.1143,
+        0.0435,
+        0.029,
+        0.0
+      ],
+      "noisy_total_q1": 9184.883,
+      "noisy_total_q2": 3053.2239999999993,
+      "exact_total_q1": 9193,
+      "exact_total_q2": 3037,
+      "exact_abs_diff_total": 6162,
+      "share_of_releases_with_this_explanation": 0.1,
+      "share_of_releases_explaining_this_attr": 0.9
+    },
+    {
+      "round": 2,
+      "view": "POVCAT='high income'",
+      "attr": "RTHLTH",
+      "bins": [
+        "excellent",
+        "very good",
+        "good",
+        "fair",
+        "poor",
+        "NA"
+      ],
+      "noisy_h1": [
+        1867.617,
+        1899.084,
+        1032.429,
+        262.605,
+        70.438,
+        126.812
+      ],
+      "noisy_h2": [
+        366.62,
+        343.721,
+        335.083,
+        57.602,
+        4.614,
+        19.408
+      ],
+      "exact_n": [
+        3331,
+        3142,
+        1883,
+        526,
+        123,
+        206
+      ],
+      "exact_h1": [
+        1873,
+        1895,
+        1003,
+        283,
+        71,
+        109
+      ],
+      "exact_h2": [
+        371,
+        334,
+        306,
+        71,
+        12,
+        23
+      ],
+      "hd_gamma": 2.0265910419053235,
+      "utility": 2.0265910419053235,
+      "n_candidates": 120,
+      "bins_clearing_2sigma": [
+        "excellent",
+        "very good",
+        "good",
+        "fair"
+      ],
+      "exact_share_q1": [
+        0.3579,
+        0.3621,
+        0.1916,
+        0.0541,
+        0.0136,
+        0.0208
+      ],
+      "exact_share_q2": [
+        0.3321,
+        0.299,
+        0.2739,
+        0.0636,
+        0.0107,
+        0.0206
+      ],
+      "noisy_total_q1": 5258.985000000001,
+      "noisy_total_q2": 1127.048,
+      "exact_total_q1": 5234,
+      "exact_total_q2": 1117,
+      "exact_abs_diff_total": 4117,
+      "share_of_releases_with_this_explanation": 0.8,
+      "share_of_releases_explaining_this_attr": 1.0
+    },
+    {
+      "round": 3,
+      "view": "POVCAT='high income'",
+      "attr": "UTILIZATION",
+      "bins": [
+        "0",
+        "1-4",
+        "5-9",
+        "10-19",
+        "20+"
+      ],
+      "noisy_h1": [
+        858.162,
+        1978.606,
+        993.592,
+        761.564,
+        724.997
+      ],
+      "noisy_h2": [
+        294.937,
+        463.473,
+        177.116,
+        71.263,
+        88.306
+      ],
+      "exact_n": [
+        1922,
+        3732,
+        1552,
+        1072,
+        933
+      ],
+      "exact_h1": [
+        845,
+        1995,
+        991,
+        748,
+        655
+      ],
+      "exact_h2": [
+        280,
+        459,
+        180,
+        108,
+        90
+      ],
+      "hd_gamma": 2.194339115182623,
+      "utility": 2.194339115182623,
+      "n_candidates": 119,
+      "bins_clearing_2sigma": [
+        "0",
+        "1-4",
+        "5-9",
+        "10-19",
+        "20+"
+      ],
+      "exact_share_q1": [
+        0.1614,
+        0.3812,
+        0.1893,
+        0.1429,
+        0.1251
+      ],
+      "exact_share_q2": [
+        0.2507,
+        0.4109,
+        0.1611,
+        0.0967,
+        0.0806
+      ],
+      "noisy_total_q1": 5316.921,
+      "noisy_total_q2": 1095.095,
+      "exact_total_q1": 5234,
+      "exact_total_q2": 1117,
+      "exact_abs_diff_total": 4117,
+      "share_of_releases_with_this_explanation": 0.6,
+      "share_of_releases_explaining_this_attr": 1.0
+    },
+    {
+      "round": 4,
+      "view": "INSCOV='private'",
+      "attr": "AGE",
+      "bins": [
+        "<18",
+        "18-29",
+        "30-44",
+        "45-64",
+        "65+",
+        "NA"
+      ],
+      "noisy_h1": [
+        1640.61,
+        1375.251,
+        1821.946,
+        2887.053,
+        1492.35,
+        32.034
+      ],
+      "noisy_h2": [
+        502.327,
+        527.605,
+        672.801,
+        1061.2,
+        310.788,
+        12.624
+      ],
+      "exact_n": [
+        3746,
+        3195,
+        4150,
+        5610,
+        2005,
+        71
+      ],
+      "exact_h1": [
+        1623,
+        1382,
+        1864,
+        2838,
+        1444,
+        42
+      ],
+      "exact_h2": [
+        497,
+        515,
+        674,
+        1068,
+        270,
+        13
+      ],
+      "hd_gamma": 1.8114390443436799,
+      "utility": 1.8114390443436799,
+      "n_candidates": 118,
+      "bins_clearing_2sigma": [
+        "<18",
+        "18-29",
+        "30-44",
+        "45-64",
+        "65+"
+      ],
+      "exact_share_q1": [
+        0.1765,
+        0.1503,
+        0.2028,
+        0.3087,
+        0.1571,
+        0.0046
+      ],
+      "exact_share_q2": [
+        0.1636,
+        0.1696,
+        0.2219,
+        0.3517,
+        0.0889,
+        0.0043
+      ],
+      "noisy_total_q1": 9249.243999999999,
+      "noisy_total_q2": 3087.345,
+      "exact_total_q1": 9193,
+      "exact_total_q2": 3037,
+      "exact_abs_diff_total": 6156,
+      "share_of_releases_with_this_explanation": 0.1,
+      "share_of_releases_explaining_this_attr": 1.0
+    },
+    {
+      "round": 5,
+      "view": "INSCOV='private'",
+      "attr": "RTHLTH",
+      "bins": [
+        "excellent",
+        "very good",
+        "good",
+        "fair",
+        "poor",
+        "NA"
+      ],
+      "noisy_h1": [
+        3088.033,
+        3246.057,
+        1933.206,
+        573.695,
+        188.803,
+        216.52
+      ],
+      "noisy_h2": [
+        938.643,
+        902.167,
+        808.419,
+        228.947,
+        37.76,
+        56.333
+      ],
+      "exact_n": [
+        6453,
+        6150,
+        4208,
+        1291,
+        298,
+        377
+      ],
+      "exact_h1": [
+        3096,
+        3244,
+        1922,
+        569,
+        167,
+        195
+      ],
+      "exact_h2": [
+        948,
+        900,
+        823,
+        259,
+        48,
+        59
+      ],
+      "hd_gamma": 1.6923603544692243,
+      "utility": 0.8461801772346121,
+      "n_candidates": 117,
+      "bins_clearing_2sigma": [
+        "excellent",
+        "very good",
+        "good",
+        "fair",
+        "poor",
+        "NA"
+      ],
+      "exact_share_q1": [
+        0.3368,
+        0.3529,
+        0.2091,
+        0.0619,
+        0.0182,
+        0.0212
+      ],
+      "exact_share_q2": [
+        0.3122,
+        0.2963,
+        0.271,
+        0.0853,
+        0.0158,
+        0.0194
+      ],
+      "noisy_total_q1": 9246.314,
+      "noisy_total_q2": 2972.2690000000002,
+      "exact_total_q1": 9193,
+      "exact_total_q2": 3037,
+      "exact_abs_diff_total": 6156,
+      "share_of_releases_with_this_explanation": 0.2,
+      "share_of_releases_explaining_this_attr": 1.0
+    }
+  ],
+  "releases": {
+    "n": 10,
+    "selections": [
+      [
+        [
+          "INSCOV='private'",
+          "MARRY"
+        ],
+        [
+          "POVCAT='high income'",
+          "RTHLTH"
+        ],
+        [
+          "POVCAT='high income'",
+          "UTILIZATION"
+        ],
+        [
+          "INSCOV='private'",
+          "AGE"
+        ],
+        [
+          "INSCOV='private'",
+          "RTHLTH"
+        ]
+      ],
+      [
+        [
+          "POVCAT='middle income'",
+          "MARRY"
+        ],
+        [
+          "INSCOV='private'",
+          "UTILIZATION"
+        ],
+        [
+          "SEX='M'",
+          "AGE"
+        ],
+        [
+          "SEX='M' AND INSCOV='private'",
+          "AGE"
+        ],
+        [
+          "SEX='M' AND INSCOV='private'",
+          "RTHLTH"
+        ]
+      ],
+      [
+        [
+          "POVCAT='high income'",
+          "UTILIZATION"
+        ],
+        [
+          "POVCAT='high income'",
+          "AGE"
+        ],
+        [
+          "POVCAT='high income'",
+          "MARRY"
+        ],
+        [
+          "POVCAT='high income'",
+          "RTHLTH"
+        ],
+        [
+          "POVCAT='high income'",
+          "DIABDX"
+        ]
+      ],
+      [
+        [
+          "POVCAT='high income'",
+          "RTHLTH"
+        ],
+        [
+          "SEX='M' AND INSCOV='private'",
+          "UTILIZATION"
+        ],
+        [
+          "POVCAT='high income'",
+          "AGE"
+        ],
+        [
+          "INSCOV='private'",
+          "UTILIZATION"
+        ],
+        [
+          "SEX='F' AND INSCOV='private'",
+          "MARRY"
+        ]
+      ],
+      [
+        [
+          "POVCAT='high income'",
+          "MARRY"
+        ],
+        [
+          "POVCAT='high income'",
+          "RTHLTH"
+        ],
+        [
+          "POVCAT='high income'",
+          "UTILIZATION"
+        ],
+        [
+          "POVCAT='high income'",
+          "AGE"
+        ],
+        [
+          "INSCOV='private'",
+          "RTHLTH"
+        ]
+      ],
+      [
+        [
+          "POVCAT='high income'",
+          "UTILIZATION"
+        ],
+        [
+          "POVCAT='high income'",
+          "MARRY"
+        ],
+        [
+          "POVCAT='high income'",
+          "AGE"
+        ],
+        [
+          "POVCAT='high income'",
+          "RTHLTH"
+        ],
+        [
+          "POVCAT='high income'",
+          "EMPST"
+        ]
+      ],
+      [
+        [
+          "RTHLTH='excellent'",
+          "MARRY"
+        ],
+        [
+          "POVCAT='high income'",
+          "UTILIZATION"
+        ],
+        [
+          "POVCAT='high income'",
+          "AGE"
+        ],
+        [
+          "POVCAT='high income'",
+          "RTHLTH"
+        ],
+        [
+          "POVCAT='high income'",
+          "MARRY"
+        ]
+      ],
+      [
+        [
+          "RTHLTH='very good'",
+          "POVCAT"
+        ],
+        [
+          "SEX='M'",
+          "UTILIZATION"
+        ],
+        [
+          "INSCOV='private' AND ACTLIM='no'",
+          "AGE"
+        ],
+        [
+          "POVCAT='high income'",
+          "RTHLTH"
+        ],
+        [
+          "POVCAT='high income'",
+          "EMPST"
+        ]
+      ],
+      [
+        [
+          "INSCOV='private' AND ACTLIM='no'",
+          "RTHLTH"
+        ],
+        [
+          "RTHLTH='very good'",
+          "UTILIZATION"
+        ],
+        [
+          "INSCOV='private' AND ACTLIM='no'",
+          "MARRY"
+        ],
+        [
+          "POVCAT='high income'",
+          "AGE"
+        ],
+        [
+          "INSCOV='private' AND ACTLIM='no'",
+          "SEX"
+        ]
+      ],
+      [
+        [
+          "POVCAT='high income'",
+          "UTILIZATION"
+        ],
+        [
+          "SEX='M' AND INSCOV='private'",
+          "RTHLTH"
+        ],
+        [
+          "SEX='M' AND INSCOV='private'",
+          "AGE"
+        ],
+        [
+          "SEX='F' AND INSCOV='private'",
+          "MARRY"
+        ],
+        [
+          "POVCAT='high income'",
+          "RTHLTH"
+        ]
+      ]
+    ],
+    "retained_overlap_with_exact_top_tau": [
+      0.9333333333333333,
+      0.9333333333333333,
+      1.0,
+      1.0,
+      0.9333333333333333,
+      0.9333333333333333,
+      0.9333333333333333,
+      0.9333333333333333,
+      0.9333333333333333,
+      1.0
+    ]
+  },
+  "timings": {
+    "view_stage_ms": 0.3270619999966584,
+    "explanation_stage_ms": 15.893445000017437,
+    "mechanism_ms": 16.220507000014095,
+    "cache_build_s": 0.3541780979999771
+  },
+  "note": "exact_* fields are NOT differentially private; they are reported only to check the text."
+}
