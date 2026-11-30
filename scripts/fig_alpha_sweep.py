@@ -72,7 +72,7 @@ def by_dataset(ax, col, title, ylabel, ylim, legend=True):
         ax.legend(loc="lower right", ncol=1, fontsize=8, frameon=False, handlelength=2.2)
 
 
-by_dataset(axes[0], "ratio_BF", "(a) Quality of the release, by dataset", "ApproxRatio vs. NonPrivOpt", (0, 1))
+by_dataset(axes[0], "ratio_BF", "(a) ApproxRatio of PEEQ against NonPrivOpt, by dataset", "ApproxRatio", (0, 1))
 
 ax = axes[1]
 frame(ax, "(b) Representativeness of the explained views", "mean Rep", (0, 1))
