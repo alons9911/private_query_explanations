@@ -357,3 +357,6 @@ point); dense sweeps; 22 runtime pairs; eps up to 20; E1 with 10 releases.
   the repository, the PDF text is identical to our build, and figures/exp matches. Leftovers in Overleaf only, unused:
   figures/cases.pdf and figures/cases_top2_{a1,co1,s1,sx1}.pdf (copies at the wrong level),
   figures/exp/cases_top2_a2.pdf, "attrs (1).pdf", quality.pdf.
+- 2026-11-30: appendix case-study figure (Figure 12) split into one subfigure per row (user), like Figure 4:
+  fig_cases also saves cases_{a1,s1,co1,sx1}.pdf (row_parts); cases.pdf itself unchanged (pixel-identical);
+  labels fig:cases-all-{a1,s1,co1,sx1}; the old block is commented out.

@@ -603,8 +603,9 @@ CASES = [("A2", "case_a2", ("$Q_1$", "$Q_2$")), ("ACS_Q1C1", "case_acs", ("$Q_1$
 
 def fig_cases() -> list[Path]:
     """The case-study figure: all explanations of the first of the ten releases, one row per pair
-    (user, 2026-11-28: one compact figure instead of one per pair; fig_case draws the old ones)."""
-    return [fig_cases_compact("pair", None, 7.05, "cases", cases=tuple(pid for pid, _, _ in CASES))]
+    (user, 2026-11-28: one compact figure instead of one per pair; fig_case draws the old ones).  Each row is
+    also its own file, cases_{a1,s1,co1,sx1}.pdf, for subfigures in the appendix (user, 2026-11-30)."""
+    return [fig_cases_compact("pair", None, 7.05, "cases", cases=tuple(pid for pid, _, _ in CASES), row_parts=True)]
 
 
 def main() -> None:
