@@ -456,31 +456,32 @@ When only a rough size is known, a conservative bound costs little, since with $
 For the histograms, one tuple changes each of the two histograms of a candidate in at most one bin and by at most one, which gives the scale $2k/\epsilon_H$ of Line~8 of Algorithm~\ref{alg:topk}.
 Releasing only the difference of the two histograms would halve this scale (Lemma~\ref{prop:histogram-release-sensitivity}), at the price of hiding the two profiles from the analyst.
 
-\subsection{Proof of Proposition~\ref{prop:cqa-sensitivity}}
-\label{app:proof-cqa}
+% Consistent query answering removed from the paper (user, 2026-11-30): the proof of its proposition commented out.
+% \subsection{Proof of Proposition~\ref{prop:cqa-sensitivity}}
+% \label{app:proof-cqa}
 
-\begin{proof}
-Let $D'=D\cup\{t\}$ with $|D|=N$, and let $\Gamma(t)\subseteq D$ be the set of tuples that are in a violation with $t$, so that $|\Gamma(t)|\le c$.
-The constraints are denial constraints, so every violation of $D'$ that is not a violation of $D$ involves $t$.
-Hence the tuples of $D$ that are involved in a violation in $D'$ are those involved in a violation in $D$ together with $\Gamma(t)$, and
-\[
-Q_\Sigma(D')=\big(Q_\Sigma(D)\setminus\Gamma(t)\big)\cup T ,
-\]
-where $T=\{t\}$ if $\Gamma(t)=\emptyset$ and $Q$ selects $t$, and $T=\emptyset$ otherwise.
-We go from $D$ to $D'$ in two steps.
-Step~A keeps the database and the first output and replaces the second output $Q_\Sigma(D)$ by $O=Q_\Sigma(D)\setminus\Gamma(t)$, which removes at most $c$ tuples; if $\Gamma(t)=\emptyset$, nothing changes in this step.
-Step~B adds $t$ to the database, to the first output if $Q$ selects it, and to the second output if $t\in T$.
+% \begin{proof}
+% Let $D'=D\cup\{t\}$ with $|D|=N$, and let $\Gamma(t)\subseteq D$ be the set of tuples that are in a violation with $t$, so that $|\Gamma(t)|\le c$.
+% The constraints are denial constraints, so every violation of $D'$ that is not a violation of $D$ involves $t$.
+% Hence the tuples of $D$ that are involved in a violation in $D'$ are those involved in a violation in $D$ together with $\Gamma(t)$, and
+% \[
+% Q_\Sigma(D')=\big(Q_\Sigma(D)\setminus\Gamma(t)\big)\cup T ,
+% \]
+% where $T=\{t\}$ if $\Gamma(t)=\emptyset$ and $Q$ selects $t$, and $T=\emptyset$ otherwise.
+% We go from $D$ to $D'$ in two steps.
+% Step~A keeps the database and the first output and replaces the second output $Q_\Sigma(D)$ by $O=Q_\Sigma(D)\setminus\Gamma(t)$, which removes at most $c$ tuples; if $\Gamma(t)=\emptyset$, nothing changes in this step.
+% Step~B adds $t$ to the database, to the first output if $Q$ selects it, and to the second output if $t\in T$.
 
-In step~B each output changes by at most the tuple $t$, and both outputs are subsets of the view before and after it.
-This is all that the proofs of Lemmas~\ref{lem:hd-sensitivity} and~\ref{lem:usefulness} and of Lemma~\ref{prop:histogram-release-sensitivity} use about the two outputs, so in step~B the usefulness of a view changes by at most $4/N$, the smoothed histogram distance of a candidate by at most $1/(1+\gamma)$, and its pair of histograms by at most $2$ in $L_1$ norm, and by at most $1$ if $\Gamma(t)\neq\emptyset$, since $t$ then does not enter the second output.
+% In step~B each output changes by at most the tuple $t$, and both outputs are subsets of the view before and after it.
+% This is all that the proofs of Lemmas~\ref{lem:hd-sensitivity} and~\ref{lem:usefulness} and of Lemma~\ref{prop:histogram-release-sensitivity} use about the two outputs, so in step~B the usefulness of a view changes by at most $4/N$, the smoothed histogram distance of a candidate by at most $1/(1+\gamma)$, and its pair of histograms by at most $2$ in $L_1$ norm, and by at most $1$ if $\Gamma(t)\neq\emptyset$, since $t$ then does not enter the second output.
 
-In step~A, the removal of a tuple $u$ from the second output inside a view changes only the bin of $u$ in the second histogram, by one.
-The numerator of that bin in Eq.~\eqref{eq:hd-definition} changes by at most one, and its denominator is unchanged and at least $1+\gamma$, since $u$ belongs to the view; over at most $c$ removals, the smoothed histogram distance changes by at most $c/(1+\gamma)$ and the second histogram by at most $c$ in $L_1$ norm.
-Coverage decreases by at most $c/N$, and representativeness does not depend on the outputs and is at most $1$, so the usefulness changes by at most $c/N$.
+% In step~A, the removal of a tuple $u$ from the second output inside a view changes only the bin of $u$ in the second histogram, by one.
+% The numerator of that bin in Eq.~\eqref{eq:hd-definition} changes by at most one, and its denominator is unchanged and at least $1+\gamma$, since $u$ belongs to the view; over at most $c$ removals, the smoothed histogram distance changes by at most $c/(1+\gamma)$ and the second histogram by at most $c$ in $L_1$ norm.
+% Coverage decreases by at most $c/N$, and representativeness does not depend on the outputs and is at most $1$, so the usefulness changes by at most $c/N$.
 
-Adding the two steps gives $(4+c)/N$ for the usefulness and $(c+1)/(1+\gamma)$ for the smoothed histogram distance.
-For the pair of histograms it gives $c+1$ if $\Gamma(t)\neq\emptyset$, and $2\le c+1$ otherwise.
-\end{proof}
+% Adding the two steps gives $(4+c)/N$ for the usefulness and $(c+1)/(1+\gamma)$ for the smoothed histogram distance.
+% For the pair of histograms it gives $c+1$ if $\Gamma(t)\neq\emptyset$, and $2\le c+1$ otherwise.
+% \end{proof}
 
 \subsection{Proof of Proposition~\ref{prop:contrast-sensitivity}}
 \label{app:proof-contrast}
@@ -617,37 +618,38 @@ DPXPlain uses the same unbounded neighbouring relation as we do.
 Its accounting uses zero-concentrated differential privacy~\cite{bun2016}, which $\epsilon$-differential privacy implies with parameter $\epsilon^2/2$, so the cost of \sys{} can be added to that of the noisy answers in either framework.
 The explanations of \sys{} do not depend on the direction of the comparison, since $\HD_\gamma$ is symmetric in the two outputs.
 
-\subsection{Consistent Query Answering: Details}
-\label{app:cqa-details}
+% Consistent query answering removed from the paper (user, 2026-11-30): appendix B.4 commented out.
+% \subsection{Consistent Query Answering: Details}
+% \label{app:cqa-details}
 
-We expand on Section~\ref{subsec:ext-cqa}.
+% We expand on Section~\ref{subsec:ext-cqa}.
 
-\paragraph{Background.}
-Given a set $\Sigma$ of denial constraints that $D$ violates, such as functional dependencies, a \emph{repair} of $D$ is a maximal subset of $D$ that satisfies $\Sigma$, and the \emph{consistent answer} $Q_\Sigma(D)$ to a query $Q$ is the set of tuples that $Q$ returns on every repair~\cite{arenas1999,bertossi2006,bertossi2011}; for a selection query, these are the tuples of $Q(D)$ that are involved in no violation~\cite{chomicki2004}.
-The pair to explain is $(Q(D),Q_\Sigma(D))$: the analyst wants to know which part of the selected population the inconsistencies remove, and whether they remove it evenly.
+% \paragraph{Background.}
+% Given a set $\Sigma$ of denial constraints that $D$ violates, such as functional dependencies, a \emph{repair} of $D$ is a maximal subset of $D$ that satisfies $\Sigma$, and the \emph{consistent answer} $Q_\Sigma(D)$ to a query $Q$ is the set of tuples that $Q$ returns on every repair~\cite{arenas1999,bertossi2006,bertossi2011}; for a selection query, these are the tuples of $Q(D)$ that are involved in no violation~\cite{chomicki2004}.
+% The pair to explain is $(Q(D),Q_\Sigma(D))$: the analyst wants to know which part of the selected population the inconsistencies remove, and whether they remove it evenly.
 
-\begin{example}
-\label{ex:cqa}
-In the dirty version of the Tax dataset~\cite{MahdaviAFMOST19}, the consistent answer to a query that selects the taxpayers of the five Pacific states drops $12\%$ of the selected tuples under seven integrity rules, but Alaska loses half of its tuples and every other state at most $7\%$, which raises the average tax rate from $4.74$ to $5.23$.
-\end{example}
+% \begin{example}
+% \label{ex:cqa}
+% In the dirty version of the Tax dataset~\cite{MahdaviAFMOST19}, the consistent answer to a query that selects the taxpayers of the five Pacific states drops $12\%$ of the selected tuples under seven integrity rules, but Alaska loses half of its tuples and every other state at most $7\%$, which raises the average tax rate from $4.74$ to $5.23$.
+% \end{example}
 
-\paragraph{Why the analysis does not carry over.}
-For selections, adding a tuple $t$ to $D$ changes each output by at most $t$.
-For the consistent answer, let $\Gamma(t)\subseteq D$ be the set of tuples that are in a violation with $t$.
-Adding $t$ creates no violation among the other tuples, so $Q_\Sigma(D\cup\{t\})$ is $Q_\Sigma(D)\setminus\Gamma(t)$, together with $t$ itself if $\Gamma(t)=\emptyset$ and $Q$ selects $t$.
-A single tuple can thus remove $|\Gamma(t)|$ tuples from the second output: under $\texttt{AreaCode}\to\texttt{State}$, for instance, one tuple with an existing area code and a different state puts every tuple with that area code in conflict.
-Since $|\Gamma(t)|$ is unbounded, the sensitivities of Proposition~\ref{prop:stage-sensitivity} no longer hold.
+% \paragraph{Why the analysis does not carry over.}
+% For selections, adding a tuple $t$ to $D$ changes each output by at most $t$.
+% For the consistent answer, let $\Gamma(t)\subseteq D$ be the set of tuples that are in a violation with $t$.
+% Adding $t$ creates no violation among the other tuples, so $Q_\Sigma(D\cup\{t\})$ is $Q_\Sigma(D)\setminus\Gamma(t)$, together with $t$ itself if $\Gamma(t)=\emptyset$ and $Q$ selects $t$.
+% A single tuple can thus remove $|\Gamma(t)|$ tuples from the second output: under $\texttt{AreaCode}\to\texttt{State}$, for instance, one tuple with an existing area code and a different state puts every tuple with that area code in conflict.
+% Since $|\Gamma(t)|$ is unbounded, the sensitivities of Proposition~\ref{prop:stage-sensitivity} no longer hold.
 
-\paragraph{Option 1: the algorithm under bounded conflicts.}
-The algorithms adapt by a change of scales only: the view stage is calibrated to $(4+c)/\bar N$, the exponential mechanism of the explanation stage to $(c+1)/(1+\gamma)$, so that Eq.~\eqref{eq:gamma-rule} becomes $\gamma=2(c+1)\ln(\tau|\Attrs|)/\epsilon_i$, and the Laplace noise has scale $(c+1)k/\epsilon_H$.
-Theorem~\ref{thm:framework-dp} then holds over the databases of size at least $\bar N$ that satisfy the bound.
-The price is noise that grows linearly with $c$, which is acceptable for small $c$, whereas a dependency whose left-hand side is shared by many tuples admits no small bound.
-The bound then has to be enforced, for example by projecting the conflict graph onto a graph of bounded degree, as is done under node differential privacy~\cite{KasiviswanathanNRS13,DayLL16} and for measures of inconsistency~\cite{MohapatraGHK25}; we leave the analysis of such a projection for future work.
+% \paragraph{Option 1: the algorithm under bounded conflicts.}
+% The algorithms adapt by a change of scales only: the view stage is calibrated to $(4+c)/\bar N$, the exponential mechanism of the explanation stage to $(c+1)/(1+\gamma)$, so that Eq.~\eqref{eq:gamma-rule} becomes $\gamma=2(c+1)\ln(\tau|\Attrs|)/\epsilon_i$, and the Laplace noise has scale $(c+1)k/\epsilon_H$.
+% Theorem~\ref{thm:framework-dp} then holds over the databases of size at least $\bar N$ that satisfy the bound.
+% The price is noise that grows linearly with $c$, which is acceptable for small $c$, whereas a dependency whose left-hand side is shared by many tuples admits no small bound.
+% The bound then has to be enforced, for example by projecting the conflict graph onto a graph of bounded degree, as is done under node differential privacy~\cite{KasiviswanathanNRS13,DayLL16} and for measures of inconsistency~\cite{MohapatraGHK25}; we leave the analysis of such a projection for future work.
 
-\paragraph{Option 2: the annotated database.}
-The server holds the database $D^\Sigma$ in which every tuple carries a Boolean attribute that states whether it is involved in a violation, and the second query selects the tuples that $Q$ selects and that are not flagged.
-Both outputs are then selections over $D^\Sigma$, so the measures, the sensitivities and the algorithms apply unchanged.
-What changes is the guarantee: \sys{} is $\epsilon$-differentially private with respect to neighbouring \emph{annotated} databases, so it protects the presence of a tuple given the flags of the other tuples, but not the effect of the tuple on those flags, whose privacy cost belongs to the annotation step and composes with ours.
+% \paragraph{Option 2: the annotated database.}
+% The server holds the database $D^\Sigma$ in which every tuple carries a Boolean attribute that states whether it is involved in a violation, and the second query selects the tuples that $Q$ selects and that are not flagged.
+% Both outputs are then selections over $D^\Sigma$, so the measures, the sensitivities and the algorithms apply unchanged.
+% What changes is the guarantee: \sys{} is $\epsilon$-differentially private with respect to neighbouring \emph{annotated} databases, so it protects the presence of a tuple given the flags of the other tuples, but not the effect of the tuple on those flags, whose privacy cost belongs to the annotation step and composes with ours.
 
 \section{Additional Experimental Details}
 \label{app:exp-details}\label{app:attributes}

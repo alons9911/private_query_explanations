@@ -384,3 +384,7 @@ point); dense sweeps; 22 runtime pairs; eps up to 20; E1 with 10 releases.
 - 2026-11-30: synced with Overleaf zip v20 / PDF v38: every .tex file identical, the PDF text identical to our build,
   every figure the paper uses identical. Unused leftovers in Overleaf as before, plus the combined cases.pdf and
   cases_top2.pdf there still carry the release counts (not used by the paper).
+- 2026-11-30: CQA removed from the paper entirely (user): appendix B.4 (Consistent Query Answering: Details) and the
+  proof of prop:cqa-sensitivity (old A.9) commented out; model.tex and related.tex sentences on it commented out; the
+  contributions bullet now names only the contrast extension; the conclusion's future work drops "consistent query
+  answers". No undefined references remain; full version 27 -> 26 pages, conference version 15.
