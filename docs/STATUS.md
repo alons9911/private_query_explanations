@@ -286,3 +286,6 @@ point); dense sweeps; 22 runtime pairs; eps up to 20; E1 with 10 releases.
 * 2026-11-30: skill paper-write-review (.claude/skills/paper-write-review, packaged as docs/paper-write-review.skill):
   writing and reviewing the paper, distilled from this project's corrections, the advisors' comments and how each was
   resolved; includes scripts/paper_lint.py (references, float order, change markup, open comments, style leads, page budget).
+* 2026-11-30: quality tables (Table 3 tab:quality and Table 6 tab:quality-all) coloured by value on [0,1] (the advisor's
+  choice) instead of relative to PEEQ, and green replaces blue (red - grey - green, src/pqde/table_colors.py); PEEQ stays
+  in bold; captions and colour bars updated. Coverage (0.01-0.45) is red throughout on this scale.

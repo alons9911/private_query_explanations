@@ -49,7 +49,7 @@ def fmt(metric, m, ds):
         return "--"
     v = val(metric, m, ds)
     s = f"{v:.2f}"
-    if mode == "relative" and m == "PEEQ":
+    if mode in ("relative", "value") and m == "PEEQ":  # PEEQ in bold, as in the chapter's table
         s = r"\textbf{" + s + "}"
     if "private" in FLAGS and m not in PRIVATE:  # noise-free methods: not coloured, in grey
         return r"\textcolor{black!55}{" + s + "}"
@@ -86,9 +86,9 @@ cap = (r"Quality at the defaults with every method, as the mean over the pairs o
        r"the other methods select from all views, so they have a dash. The attribute@k of \RandomExpl{} is its "
        r"chance level.")
 if mode == "value":
-    cap += r" Every cell is coloured by its value, from $0$ (red) through $0.5$ (grey) to $1$ (blue)."
+    cap += r" Every cell is coloured by its value, from $0$ (red) through $0.5$ (grey) to $1$ (green)."
 elif mode == "relative":
-    cap += (r" Every cell%s is coloured by its ratio to \sys{} (bold) in the same row and metric: grey where equal, blue "
+    cap += (r" Every cell%s is coloured by its ratio to \sys{} (bold) in the same row and metric: grey where equal, green "
             r"where higher and red where lower, darkest at four times higher or lower." % (
                 r" of a private method" if "private" in FLAGS else ""))
 if "private" in FLAGS:

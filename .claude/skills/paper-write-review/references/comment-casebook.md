@@ -268,9 +268,11 @@ without an "addressed" note. Confirm those with the author before treating them 
   offered for panel (a).
 - **Student: make the main quality table clearer, so the conclusions stand out (a heatmap, or
   highlight good and bad cells); verify every value.** → All 77 cells were verified against the
-  data. The colour options converged on a continuous red–grey–blue scale coloured relative to
-  PEEQ, with equal values getting equal colours. Corrections along the way: "the colours aren't
-  coherent", "two 0.16 cells have different colours", "PEEQ looks bad next to the rest".
+  data. The colour options converged on a continuous red–grey–blue scale, with equal values
+  getting equal colours, at first coloured relative to PEEQ. Corrections along the way: "the
+  colours aren't coherent", "two 0.16 cells have different colours", "PEEQ looks bad next to the
+  rest". **Advisor (via the student): prefer the 0–1 version, and change blue to green.** →
+  Both tables were coloured by value on [0, 1], red–grey–green, with PEEQ still in bold.
 - **Student: "why is the chance level only on attribute@k and only on PEEQ?… then put Random next
   to it in Table 3."** → A Random column replaced the parenthesised chance level.
 - **Student: "I don't want 'references' written"; header "ApproxRatio vs. NonPrivPEEQ".** →

@@ -101,7 +101,7 @@ the selections stored in the raw runs into `results/rescored/`.
 | Paper | Run | Outputs | Tables, figures and numbers |
 |---|---|---|---|
 | Case studies (Section 6.2) | `python -m pqde run e1` | `results/e1/<pair>/report.json` | `pqde.paper_figures.fig_cases_top2()`, `fig_cases()` |
-| Quality at the defaults (Section 6.3) | `python -m pqde run e2 e8`, then `scripts/rescore_bruteforce.py` and `scripts/quality_all_methods.py` | `results/rescored/quality_all.csv` | `scripts/quality_main_rows.py` (Table 3), `scripts/quality_all_table.py relative paper/sections/quality_all_table.tex group` (Table 6), `scripts/chapter_numbers.py` |
+| Quality at the defaults (Section 6.3) | `python -m pqde run e2 e8`, then `scripts/rescore_bruteforce.py` and `scripts/quality_all_methods.py` | `results/rescored/quality_all.csv` | `scripts/quality_main_rows.py` (Table 3), `scripts/quality_all_table.py value paper/sections/quality_all_table.tex group` (Table 6), `scripts/chapter_numbers.py` |
 | Parameters ε, γ, τ, λ and the budget split (Section 6.3, Appendix C) | `python -m pqde run e2 e3 e6 e8` | `results/e2`, `e3`, `e6`, `e8` | `scripts/draw_chapter_figures.sh quality view_stage`, `pqde.paper_figures.fig_params()`, `fig_split()` |
 | Number of explanation attributes (Section 6.3) | `python -m pqde run e7a e7t` | `results/e7`, `results_full/e7` | `RT_BASE=results_full scripts/draw_chapter_figures.sh attrs` |
 | Running time (Section 6.4, Appendix C) | `python -m pqde run e4 e5 e7t7` (sharded, below) | `results_full/`, `results_toptau/` | `RT_BASE=results_full scripts/draw_chapter_figures.sh runtime_grid`, `scripts/runtime_numbers.py results_full`, `scripts/runtime_sanity.py results_full` |

@@ -82,17 +82,22 @@
   whole replacement block.
 
 ## 6. Heatmap colouring of result tables
-The user tried several options and settled on the rules below. The lessons:
+The user tried several options, and the advisor chose the final one. The lessons:
 - **Use one global scale for the whole table.** Two cells with the same value must have the
   same colour. In an early option, two 0.16 cells got different colours, which the user rejected
   at once.
-- Use a continuous diverging scale: dark red (bad) → light grey (middle) → dark blue (good).
-  The shade varies smoothly with the value.
-- **Colour relative to the main method** for the comparison table: position = 0.5 +
-  log2(x / x_main) / 4, clipped to [0, 1]. With that scale the main method's own column is
-  neutral grey. Explain this in the caption and add a colour bar. Absolute 0–1 colouring made
-  the main method look weak among exhaustive non-private references, although it's the only
-  private one.
+- Use a continuous diverging scale: dark red (bad) → light grey (middle) → dark green (good).
+  The shade varies smoothly with the value. Green replaced blue at the advisor's request; it has
+  about the same lightness as the blue, so both halves of the scale read equally strong.
+- **Two candidate positions were compared.** In the absolute version, position = value on
+  [0, 1]. In the relative version, position = 0.5 + log2(x / x_main) / 4, which makes the main
+  method's own column neutral grey. The advisor preferred the absolute 0–1 version. The relative
+  one is still in the code (`relative` mode) if it's ever needed again.
+- On the absolute scale, a metric whose natural range isn't [0, 1] (coverage here, at most 0.45
+  in the data) shows up red throughout. Tell the author, so it's a known effect and not a
+  surprise.
+- Keep the main method in bold. Add a colour bar labelled 0 … 1 under each table, and explain
+  the scale in one caption sentence.
 - Values above 1 need an explanation (a ratio against a reference that isn't an upper bound).
 - Keep the colouring code in one module so the body and appendix tables use the same scale.
 

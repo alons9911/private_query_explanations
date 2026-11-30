@@ -1,5 +1,6 @@
-"""Cell colours for the quality tables (user, 2026-11-29): one smooth diverging scale, red (0) - light grey (0.5) - blue
-(1), the colour depending on the position alone, so that equal positions get equal colours.
+"""Cell colours for the quality tables (user, 2026-11-29): one smooth diverging scale, red (0) - light grey (0.5) - green
+(1), the colour depending on the position alone, so that equal positions get equal colours. Green replaced blue at the
+advisor's request (2026-11-30), with about the same lightness as the blue it replaced.
 
 * value mode: the position is the value itself, clipped to [0, 1];
 * relative mode: the position is the ratio to PEEQ in the same row and metric on a log scale, 1/4 -> 0, equal -> 0.5,
@@ -7,13 +8,13 @@
 """
 import math
 
-RED, MID, BLUE = (0xEC, 0x46, 0x47), (0xF2, 0xF2, 0xF2), (0x51, 0x9C, 0xED)
+RED, MID, GREEN = (0xEC, 0x46, 0x47), (0xF2, 0xF2, 0xF2), (0x4C, 0xAF, 0x50)
 
 
 def color(t: float) -> str:
-    """Hex colour (no '#') of the position t in [0, 1] on the red-grey-blue scale, linear in each half."""
+    """Hex colour (no '#') of the position t in [0, 1] on the red-grey-green scale, linear in each half."""
     t = min(max(t, 0.0), 1.0)
-    a, b, u = (RED, MID, t / 0.5) if t <= 0.5 else (MID, BLUE, (t - 0.5) / 0.5)
+    a, b, u = (RED, MID, t / 0.5) if t <= 0.5 else (MID, GREEN, (t - 0.5) / 0.5)
     return "".join(f"{round(p + (q - p) * u):02X}" for p, q in zip(a, b))
 
 
