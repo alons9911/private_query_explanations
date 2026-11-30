@@ -442,3 +442,9 @@ point); dense sweeps; 22 runtime pairs; eps up to 20; E1 with 10 releases.
 - 2026-11-30: alpha sweep in the paper (user): appendix C paragraph 'Smoothing of representativeness' with Figure fig:alpha (subfigures alpha_ratio/alpha_rep/alpha_cov, pqde.paper_figures.fig_alpha, all 70 pairs pooled by dataset, default shaded), and two sentences in Section 5.3 ('The smoothing of representativeness hardly matters...') pointing to it. The appendix names the 34 contrasts, which the experiments do not yet describe (contrast shift pending).
 - 2026-11-30 18:30 UTC: ALL RUNS DONE (ct-1..22, cst-1..14). Contrast running time merged into results_contrast_runtime/ (scripts/merge_contrast_runtime.py; 2,002 jobs, none missing) and checked (section 8 of docs/reviews/contrast_alpha_analysis_2026-11-30.md): same picture as the refinements.
 - 2026-11-30: synced with Overleaf v22 / PDF v39 (user's edits in abstract, introduction, preliminaries, model, experiments, appendix; Figure 7 caption 'added one at a time in ten random orders'); the alpha additions (two sentences in 5.3, appendix paragraph and Figure fig:alpha), which v22 did not contain, re-applied on top of v22.
+- 2026-11-30: ALL RESULTS MERGED (user: a new directory, results/ untouched) into results_all/ by
+  scripts/merge_all_results.py: every raw and rescored CSV of both use cases with a column kind (refinement |
+  contrast): 36 refinements (quality and rescoring from results/; running time from results_full/ plus the ExhPEEQ rows
+  of results_toptau/, the sources of the paper's runtime figures and numbers), 34 contrasts (results_contrast/,
+  results_contrast_runtime/), the alpha sweep on all 70 pairs; E1 reports of 58 pairs. Not run for the contrasts:
+  E7 with a fixed gamma (e7/raw/trials_fixed_gamma.csv, rescored/e7g.csv). results_all/README.md lists the files.
