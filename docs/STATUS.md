@@ -325,3 +325,7 @@ point); dense sweeps; 22 runtime pairs; eps up to 20; E1 with 10 releases.
   e8_review.py), alpha in {0.001, 0.003, 0.01, 0.03, 0.1, 1}, 40 runs of PEEQ and NonPrivPEEQ per alpha on all 82 pairs
   (36 refinement + 41 contrasts + IR1-5), with the mean Rep (at alpha and at the default) and Cov of the explained
   views; rescored by scripts/rescore_bruteforce.py (e8_alpha). configs/experiments_alpha.yaml, shard alpha-1, local.
+* 2026-11-30 11:31 UTC: the main session's container restarted (data/raw, the pip install and the scratchpad were lost);
+  re-installed, re-downloaded the seven datasets and relaunched irq-1 and alpha-1 (finished jobs kept; logs now in
+  results_shards/<name>/shard.log). After a restart: `pip install -e ".[test]"`, `python3 -m pqde data adult acsincome
+  tax compas law meps ipums`, delete a spurious DONE, relaunch with the same CONFIG.
