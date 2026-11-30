@@ -97,7 +97,8 @@ An explanation has no ground truth, so we measure each release against reference
 % Each accuracy point averages $40$ runs per pair and then the pairs of a dataset, or all $36$ pairs with equal weight where stated.
 Unless stated otherwise, we use all of $D$ and all views with $k=5$, $\lambda=0.5$, $\epsilon=1$ split equally, $\gamma_R=N/100$, $\tau=15$, $\gamma$ by Eq.~\eqref{eq:gamma-rule} (between \added{$135$} and $150$), and $\bar N=|D|$.
 Each accuracy point averages $40$ runs per pair and then the pairs of a dataset, \added{refinements and contrasts together,} or all \added{$70$} pairs with equal weight where stated.
-We implemented all methods in Python~3.13 with Pandas and NumPy and timed them on machines with four cores of an Intel Xeon CPU at $2.3$\,GHz and $16$\,GB of RAM, with ten runs per point and a limit of $30$ minutes per run\ifpaper\else{} (\Cref{app:exp-details} gives the timing protocol)\fi.
+% We implemented all methods in Python~3.13 with Pandas and NumPy and timed them on machines with four cores of an Intel Xeon CPU at $2.3$\,GHz and $16$\,GB of RAM,
+We implemented all methods in Python~3.13 with Pandas and NumPy and timed them on machines with four cores of an Intel Xeon CPU at \added{$2.1$ to $2.3$}\,GHz and $16$\,GB of RAM, with ten runs per point and a limit of $30$ minutes per run\ifpaper\else{} (\Cref{app:exp-details} gives the timing protocol)\fi.
 
 % ---------------------------------------------------------------
 \subsection{Case Studies}

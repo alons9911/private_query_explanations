@@ -31,6 +31,13 @@ for m in M:
     s = SRC.get(m, m)
     q[f"vsnpp_{m}"] = q[f"ratio_{s}"] / q.ratio_NonPrivate  # per pair, as the chapter's column
 by = q.groupby("dataset").mean(numeric_only=True).reindex(ORDER)
+SUMMARY = ["all"]
+if "kind" in q and q.kind.nunique() > 1:  # all pairs (user, 2026-11-30): a summary row per kind, as in Table 3
+    for kind, label in (("refinement", "refinements"), ("contrast", "contrasts")):
+        sub = q[q.kind == kind]
+        by.loc[kind] = sub.mean(numeric_only=True)
+        TITLE[kind] = f"All ${len(sub)}$ {label}"
+    SUMMARY = ["refinement", "contrast", "all"]
 by.loc["all"] = q.mean(numeric_only=True)
 METRICS = [("ratio", r"ApproxRatio vs.\ \NonPrivOpt{}"), ("vsnpp", r"ApproxRatio vs.\ \NonPrivPEEQ{}"),
            ("attr", "Attribute@k"), ("cov", "Coverage")]
@@ -71,15 +78,15 @@ def part(metrics, top: bool) -> list[str]:
             "".join(r"\cmidrule(lr){%d-%d}\cmidrule(lr){%d-%d}" % (2 + 9 * i, 5 + 9 * i, 6 + 9 * i, 10 + 9 * i)
                     for i in range(len(metrics)))] if "group" in FLAGS else []),
          "Dataset & " + " & ".join(r"\rotatebox{90}{" + MACRO[m] + "}" for _ in metrics for m in M) + r" \\", r"\midrule"]
-    for ds in ORDER + ["all"]:
-        if ds == "all":
+    for ds in ORDER + SUMMARY:
+        if ds == SUMMARY[0]:
             L.append(r"\midrule")
         L.append(TITLE.get(ds, f"All ${len(q)}$ pairs") + " & " + " & ".join(fmt(met, m, ds) for met, _ in metrics for m in M) + r" \\")
     L += [r"\bottomrule"]
     return L
 
 
-cap = (r"Quality at the defaults with every method, as the mean over the pairs of each dataset, refinements and contrasts together. "
+cap = (r"Quality at the defaults with every method, as the mean over the pairs of each dataset, refinements and contrasts together, and the last three rows weight the pairs of each kind and all pairs equally. "
        r"\BatchPEEQ{} releases what \sys{} releases and \ExhPEEQ{} what \NonPrivPEEQ{} releases, and \ExhTopK{} and "
        r"\ExhAll{} reach the objective of \NonPrivOpt{}. The ApproxRatio against \NonPrivPEEQ{} is computed per pair and "
        r"only for the methods that select from the views that the view stage retains, for which it is the cost of privacy; "

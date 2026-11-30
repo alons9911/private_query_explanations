@@ -30,8 +30,8 @@ pd.concat([a, b[b.method == "EXH_TOPTAU"]], ignore_index=True).to_csv("results_f
 PY
         env PQDE_RESULTS=results_fig PQDE_RT_METHODS=$METHODS,EXH_TOPTAU $RT_ENV \
             PYTHONPATH=src python3 -c "from pqde import paper_figures as F; print(F.fig_runtime_grid(datasets=['adult', 'acsincome', 'compas'])); print(F.fig_runtime_grid(name='runtime_grid_all'))"
-      else
-        env PQDE_RESULTS="$RT_BASE" PQDE_RT_METHODS=$METHODS $RT_ENV \
+      else  # results_all holds the ExhPEEQ (EXH_TOPTAU) rows itself
+        env PQDE_RESULTS="$RT_BASE" PQDE_RT_METHODS=$METHODS,EXH_TOPTAU $RT_ENV \
             PYTHONPATH=src python3 -c "from pqde import paper_figures as F; print(F.fig_runtime_grid(datasets=['adult', 'acsincome', 'compas'])); print(F.fig_runtime_grid(name='runtime_grid_all'))"
       fi ;;
     attrs)
