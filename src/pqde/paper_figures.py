@@ -595,7 +595,7 @@ def fig_case(pid: str, rounds: list[int] | None, name: str, q_names=("Q", "Q'"),
 
 
 CASES = [("A2", "case_a2", ("$Q_1$", "$Q_2$")), ("ACS_Q1C1", "case_acs", ("$Q_1$", "$Q_2$")),
-         ("CO1", "case_co1", ("$Q_1$", "$Q_2$"))]
+         ("CO1", "case_co1", ("$Q_1$", "$Q_2$")), ("XS1", "case_sx1", ("$Q_1$", "$Q_2$"))]
 # CQA and contrast case studies, out of the chapter for now:
 # CASES = [("A2", "case_a2", ("$Q_1$", "$Q_2$")), ("ACS_Q1C1", "case_acs", ("$Q_1$", "$Q_2$")),
 #          ("C1", "case_c1", ("$Q_1$", r"$Q_2=Q_\Sigma$")), ("I1", "case_i1", ("$Q_1$ (men)", "$Q_2$ (women)"))]
@@ -624,12 +624,15 @@ if __name__ == "__main__":
 ATTR_SHORT = {"OCCP_bucket": "occupation", "RAC1P": "race", "RELP": "relationship", "SCHL": "education",
               "WKHP": "hours", "COW": "worker class", "decile_score": "risk score", "priors_count": "priors",
               "maritalStatus": "marital status", "is_recid": "reoffended", "hoursPerWeek": "hours"}
-CASE_TITLE = {"A2": "A1 (Adult)", "ACS_Q1C1": "S1 (ACSIncome)", "CO1": "C1 (COMPAS)"}  # paper IDs (internal A2 = A1)
-CASE_FILE = {"A2": "a1", "ACS_Q1C1": "s1", "CO1": "co1"}
+CASE_TITLE = {"A2": "A1 (Adult)", "ACS_Q1C1": "S1 (ACSIncome)", "CO1": "C1 (COMPAS)",
+              "XS1": "SX1 (ACSIncome)"}  # paper IDs (internal A2 = A1; contrasts XS1 = SX1)
+CASE_FILE = {"A2": "a1", "ACS_Q1C1": "s1", "CO1": "co1", "XS1": "sx1"}
 # Figure 4: two of the five explanations of release 1 of each case study (rounds of the release). A2 and C1: the
 # two in the most releases; S1: occupation and education, since relationship, in all ten releases, says little
 # about the refinement (user, 2026-11-29)
-CASES_TOP2 = {"A2": [1, 4], "ACS_Q1C1": [1, 4], "CO1": [1, 2]}
+# SX1, the contrast (men against women, DPXPlain's default question on ACSIncome; user, 2026-11-30): occupation and
+# hours, the two attributes on which the populations differ most (explanations 2, 3 repeat occupation)
+CASES_TOP2 = {"A2": [1, 4], "ACS_Q1C1": [1, 4], "CO1": [1, 2], "XS1": [1, 4]}
 
 
 def fig_cases_top2() -> Path:
@@ -663,7 +666,7 @@ def _kfmt(v, _):
 
 
 def fig_cases_compact(mode: str = "pair", top: int | None = None, width: float = 7.05, name: str = "cases",
-                      cases=("A2", "ACS_Q1C1", "CO1"), max_bins: int = 6, subdir: str = "e1",
+                      cases=("A2", "ACS_Q1C1", "CO1", "XS1"), max_bins: int = 6, subdir: str = "e1",
                       rank: str = "releases", row_parts: bool = False, rounds: dict | None = None) -> Path:
     """All case studies in one figure, one row per pair and one small panel per explanation of release 1.
 

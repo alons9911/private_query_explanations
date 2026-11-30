@@ -64,6 +64,10 @@ def display_ids() -> dict[str, str]:
         ds = P[pid]["dataset"]
         count[ds] = count.get(ds, 0) + 1
         out[pid] = f"{PREFIX[ds]}{count[ds]}"
+    # contrasts between groups (user, 2026-11-30): dataset letter, X, number (internal XS1 = SX1, XA1 = AX1, ...)
+    for pid, spec in P.items():
+        if spec.get("kind") == "contrast" and spec.get("dataset") in PREFIX and pid.startswith("X"):
+            out[pid] = f"{PREFIX[spec['dataset']]}X{pid[2:]}"
     return out
 
 
