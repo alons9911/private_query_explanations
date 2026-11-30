@@ -1,8 +1,8 @@
 """Rows of the chapter's quality table (tab:quality), coloured like the appendix table (src/pqde/table_colors.py).
 value mode (default; the advisor's choice, 2026-11-30): every cell by its value on the 0-1 scale;
 relative mode: every cell by its ratio to PEEQ in the same row and metric. PEEQ is in bold in both.
-Columns: NonPrivPEEQ, PEEQ, SingleStage, Random (ApproxRatio vs. NonPrivOpt) | PEEQ vs. NonPrivPEEQ | attribute@k
-of PEEQ and Random (Random's is the chance level) | coverage of NonPrivPEEQ, PEEQ, SingleStage, NonPrivOpt. Prints the
+Columns: PEEQ, NonPrivPEEQ, SingleStage, Random (ApproxRatio vs. NonPrivOpt) | PEEQ vs. NonPrivPEEQ | attribute@k
+of PEEQ and Random (Random's is the chance level) | coverage of PEEQ, NonPrivPEEQ, SingleStage, NonPrivOpt. Prints the
 rows and then the colour bar; from results/rescored/quality_all.csv.
 
 Usage: python scripts/quality_main_rows.py [value|relative]
@@ -41,10 +41,11 @@ for ds in ORDER + SUMMARY:
     else:  # value: the colour depends on the value alone
         rel = lambda x, ref: TC.cell(f2(x), TC.value_pos(x))
         peeq = lambda s: TC.cell(r"\textbf{" + s + "}", TC.value_pos(float(s)))
-    cells = [rel(r.ratio_NonPrivate, r.ratio_PEEQ), peeq(f2(r.ratio_PEEQ)), rel(r.ratio_SingleStage, r.ratio_PEEQ),
+    # the same order of methods in every group, PEEQ first (user, 2026-11-30)
+    cells = [peeq(f2(r.ratio_PEEQ)), rel(r.ratio_NonPrivate, r.ratio_PEEQ), rel(r.ratio_SingleStage, r.ratio_PEEQ),
              rel(r.ratio_Random, r.ratio_PEEQ), peeq(f2(r.cost)),
              peeq(f2(r.attr_PEEQ)), rel(r.attr_Random, r.attr_PEEQ),
-             rel(r.cov_NonPrivate, r.cov_PEEQ), peeq(f2(r.cov_PEEQ)), rel(r.cov_SingleStage, r.cov_PEEQ),
+             peeq(f2(r.cov_PEEQ)), rel(r.cov_NonPrivate, r.cov_PEEQ), rel(r.cov_SingleStage, r.cov_PEEQ),
              rel(r.cov_OPT, r.cov_PEEQ)]
     if ds == SUMMARY[0]:
         print(r"\midrule")
