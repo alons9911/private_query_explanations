@@ -72,7 +72,7 @@ We compare \sys{} with three baselines and a random reference.
   \item \added{\ExhTopK{} searches all views exhaustively over the $k$ best candidates of each attribute, which loses nothing, because a set that uses a worse candidate of an attribute can swap it for an unused better one.}
   \item \added{\ExhAll{} searches exhaustively over every candidate of every view.}
 \end{itemize}
-\added{The three exhaustive searches are what one would run without Proposition~\ref{prop:greedy-exact}: they reach the optima of \NonPrivPEEQ{} and \NonPrivOpt{}, and they show the time that greedy selection saves.}\par}
+\added{The three exhaustive searches are what one would run without Proposition~\ref{prop:greedy-exact}. They reach the optima of \NonPrivPEEQ{} and \NonPrivOpt{} and show the time that greedy selection saves.}\par}
 % (addressed) \yuval{No description of these methods in paper?}
 
 \paratitle{Metrics.}
@@ -242,7 +242,7 @@ All $36$ pairs & \cellcolor[HTML]{A9D5AB}0.72 & \cellcolor[HTML]{CAE2CB}\textbf{
 \caption{Against $\lambda$.}
 \label{fig:params-lambda}
 \end{subfigure}
-\caption{The effect of $\tau$ and $\lambda$ on \sys{}, as the mean over the $36$ pairs, with the defaults shaded: (a)~the ApproxRatio against \NonPrivOpt{} (left axis) and the coverage (right axis), where $\tau=\mathrm{all}$ retains every view, and (b)~the ApproxRatio (left axis) and the number of distinct explanation attributes per release (right axis).}
+\caption{The effect of $\tau$ and $\lambda$ on \sys{}, as the mean over the $36$ pairs, on (a)~the ApproxRatio against \NonPrivOpt{} (left axis) and the coverage (right axis), where $\tau=\mathrm{all}$ retains every view, and (b)~the ApproxRatio (left axis) and the number of distinct explanation attributes per release (right axis). The defaults are shaded.}
 \label{fig:params}
 \end{figure}
 % Replaced by Figure~\ref{fig:params} and the text (user, 2026-11-29):

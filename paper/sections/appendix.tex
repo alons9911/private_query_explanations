@@ -43,7 +43,7 @@ whenever those counts are integers.
 
 \emph{Below.} From $d^A_v\le c^A_v$ we get $y_v\le c^A_v/M=(N/M)\,x_v$, so $x_v\ge(M/N)\,y_v$; and
 $y_v\ge(M/N)\,y_v$ whenever $M\le N$. Hence $\min(x_v,y_v)\ge(M/N)\,y_v$ for every $v$, and
-summing, $S\ge(M/N)(m/M)=m/N$. A view sitting on a single value attains it: let one value occur
+summing, $S\ge(M/N)(m/M)=m/N$. A view sitting on a single value attains it. Let one value occur
 exactly $m$ times in $D$ with all of its tuples inside the view, so that
 $S=\min(m/N,\,m/M)=m/N$.
 
@@ -52,10 +52,10 @@ If instead $M\ge N$ then $y_v\le c^A_v/M\le c^A_v/N=x_v$ for every $v$, so $S=m/
 interval is a point.
 Substituting the two ends of the range of $S$ into the expression for $\Rep^A_{\gamma_R}$ gives the interval of the statement, and $S=m/M$ gives the value $\tfrac12+\tfrac{m}{2M}$ for $M\ge N$.
 
-For $\Rep_{\gamma_R}$, every term of the average lies in the same interval, and both ends are attained on all reference attributes at once: by a database in which every reference attribute takes a single value, and by a database in which the $m$ tuples of the view share one value on every reference attribute and all other tuples share another.
+For $\Rep_{\gamma_R}$, every term of the average lies in the same interval, and both ends are attained on all reference attributes at once, one by a database in which every reference attribute takes a single value, and the other by a database in which the $m$ tuples of the view share one value on every reference attribute and all other tuples share another.
 \end{proof}
 
-Proposition~\ref{prop:rep-range} shows what smoothing costs: the scores of all views of size $m$ fit in an interval whose length is at most the fidelity $\theta=m/M$.
+Proposition~\ref{prop:rep-range} shows what smoothing costs. The scores of all views of size $m$ fit in an interval whose length is at most the fidelity $\theta=m/M$.
 If we chose $\gamma_R=N$, the interval would collapse to a single value for every view at once, and the score would no longer depend on the reference attributes.
 With $\gamma_R=\alpha N$, in contrast, a view is read at fidelity $\tfrac12$ once it holds an $\alpha$ fraction of the database.
 In the running example, the view $\texttt{education}=\texttt{Masters}$ has a representativeness of $0.80$, where the upper end of the interval for a view of its size is $0.92$; with $\gamma_R=N$, every view of this size would score $0.53$ whatever its profile.
@@ -106,7 +106,7 @@ The special cases $\lambda=0$ and $\lambda=1$ recover a group maximum and a modu
 
 \begin{proof}
 (1) Let $Q_1(\pD)=\{t\}$ with $t[A]=v_1$, and let all tuples of $Q_2(\pD)$ fall in a bin $v_2\ne v_1$, so that the two distributions are point masses at $v_1$ and at $v_2$ and their distance is $1$.
-Add one tuple of the view that only $Q_1$ selects and whose $A$-value is $v_2$: the first distribution becomes uniform on $\{v_1,v_2\}$ and the distance drops to $\tfrac12$.
+Adding one tuple of the view that only $Q_1$ selects, with $A$-value $v_2$, makes the first distribution uniform on $\{v_1,v_2\}$ and drops the distance to $\tfrac12$.
 The rest of $D$ is unconstrained, so a change of $\tfrac12$ is available at every database size.
 
 (2) Let $D$ hold one tuple of the view carrying the value $v_1$ on every attribute of $\mathcal{A}_R(p)$, together with $N-1$ tuples outside the view carrying $v_2$.
@@ -153,7 +153,7 @@ Let $\lambda=\tfrac12$ and $k=3$, and let five candidates carry the scores $9$ a
 The marginal gains available are $9$ and $\tfrac12\cdot4=2$ in the first group, and $7$, $\tfrac12\cdot6=3$ and $\tfrac14\cdot2=0.5$ in the second.
 Greedy takes $9$, then $7$, then $3$, for a total of $19$.
 These are the three largest gains in the list, so no set of three candidates can do better, and enumerating all ten subsets confirms that $19$ is the optimum.
-Taking the two best scores of the first group instead, $9$ and $4$, together with $7$, gives $18$: the second copy of an attribute is discounted, which is what makes the greedy order follow the discounted gains rather than the raw scores.
+Taking the two best scores of the first group instead, $9$ and $4$, together with $7$, gives only $18$, because the second copy of an attribute is discounted. This is what makes the greedy order follow the discounted gains rather than the raw scores.
 \end{example}
 
 \subsection{Proof of Proposition~\ref{prop:utility}}
@@ -254,10 +254,10 @@ The terms $2n\gamma+\gamma+\gamma^2$ occur in both lines and cancel, leaving $n^
 K-(2n+\gamma)(1+\gamma)=(n^2+n)-2n=n(n-1),
 \]
 which is non-negative for every integer $n\ge0$, vanishing only at $n=0$ and $n=1$.
-Equality holds for a bin holding one tuple of the view selected by $Q_1$ only, whose term is $\frac{1}{1+\gamma}$: adding a tuple of the same bin selected by $Q_2$ only makes the two counts equal and the term $0$.
+Equality holds for a bin holding one tuple of the view selected by $Q_1$ only, whose term is $\frac{1}{1+\gamma}$. Adding a tuple of the same bin selected by $Q_2$ only makes the two counts equal and the term $0$.
 \end{proof}
 
-Step $(\star)$ is an equality exactly when $n(n-1)=0$, that is for $n\in\{0,1\}$: a bin the new tuple populates from empty, or one already holding a single tuple of the view.
+Step $(\star)$ is an equality exactly when $n(n-1)=0$, that is, for a bin that the new tuple populates from empty ($n=0$) or one that already holds a single tuple of the view ($n=1$).
 For $n\ge2$ the bound $(2n+\gamma)/\big((n+\gamma)(n+1+\gamma)\big)$ is strictly smaller, and it falls as $n$ grows.
 The sensitivity is therefore dictated by the sparsest bins of any view, whereas the candidates that make good explanations rest on well-populated ones.
 
@@ -297,7 +297,7 @@ reverse triangle inequality for the $L_1$ norm gives
 |\chg\Rep^A_{\gamma_R}|&=\tfrac12\Big|\,\|x'^A-y'^A\|_1-\|x^A-y^A\|_1\Big|\\
 &\le\;\tfrac12\big\|(x'^A-y'^A)-(x^A-y^A)\big\|_1\;=\;\tfrac12\|w^A\|_1 .
 \end{align*}
-What matters is that $w^A$ stays whole: when the view mirrors the database the arrival of $t$
+What matters is that $w^A$ stays whole. When the view mirrors the database, the arrival of $t$
 rescales both profiles in step and $w^A$ nearly cancels, which bounding $\|\chg y^A\|_1$ and
 $\|\chg x^A\|_1$ apart would hide.
 
@@ -358,7 +358,7 @@ so $|\chg\Use|\le4/(N+1)$ exactly when $\alpha(N+1)\ge1$.
 \emph{Step 5: $t$ falls inside the view.}
 Now $m$ becomes $m+1$ and $d^A_{v(t)}$ becomes $d^A_{v(t)}+1$, while $s$ becomes $s+\delta$ with
 $\delta\in\{0,1,2\}$.
-The range of $\delta$ is the number of the two queries that select $t$: an output is
+The range of $\delta$ is the number of the two queries that select $t$. An output is
 $\sigma_\varphi(D)$ (Section~\ref{subsec:prelim-db-queries}), decided tuple by tuple, so $t$
 cannot change whether any other tuple is selected.
 Here $\Lambda=1+\alpha$ and $|\rho|=|1/M'-1/(N+1)|$, while $|\chg\Cov|=|\delta N-s|/(N(N+1))$
@@ -366,7 +366,7 @@ is at most $\max(2N-s,\,s)/(N(N+1))$, which ties it to $\Cov=s/N$ rather than le
 their extremes at once.
 Multiplying Eqs.~\eqref{eq:w-move} and~\eqref{eq:use-split} by $N+1$ splits
 $(N+1)|\chg\Use|$ into three terms, which we bound in turn.
-First, $\Cov(1+\kappa\theta)/2\le\Cov/2+1/(1+\alpha)$: by $\Cov\le2m/N$,
+First, $\Cov(1+\kappa\theta)/2\le\Cov/2+1/(1+\alpha)$. By $\Cov\le2m/N$,
 $\Cov\,\kappa\theta/2\le\frac{(1+\alpha)(N+1)}{N}\cdot\frac{m}{M}\cdot\frac{m}{M'}$, and both ratios
 increase in $m$, so they are at most their values $\frac1{1+\alpha}$ and
 $\frac{N}{(1+\alpha)(N+1)}$ at $m=N$.
@@ -393,7 +393,7 @@ A neighbour of a database of size $N$ has size $N+1$ or $N-1$.
 Steps 4 and 5 bound the change to a size-$(N+1)$ neighbour by $4/(N+1)$, Step~4 when
 $\alpha(N+1)\ge1$ and Step~5 always.
 Run at base size $N-1$ they bound the change to a size-$(N-1)$ neighbour by $4/N$, now
-when $\alpha N\ge1$: the
+when $\alpha N\ge1$. The
 computation is unchanged, because $\gamma_R=\alpha n$ leaves $\alpha$ fixed as the base size $n$
 varies, and every bound above carries $n+1$ in its denominator.
 The second is the larger of the two, and it is what fixes the constant and the
@@ -438,12 +438,12 @@ For the difference, the affected coordinate changes by $d_1-d_2$ with $d_1,d_2\i
 \begin{proof}
 Take Algorithm~\ref{alg:topk} first.
 Each round invokes the exponential mechanism with budget $\epsilon_S/k$ on a utility of sensitivity $1/(1+\gamma)$ (Lemma~\ref{lem:selection-utility}), which is $(\epsilon_S/k)$-DP, and the Laplace mechanism with budget $\epsilon_H/k$ on a pair of histograms of $L_1$-sensitivity $2$ (Lemma~\ref{prop:histogram-release-sensitivity}), which is $(\epsilon_H/k)$-DP.
-Both calibrations are legitimate because $\gamma$ is a constant of the mechanism rather than a function of the input: by Eq.~\eqref{eq:gamma-rule} it is determined by $k$, $|\views|$, $|\Attrs|$ and the budget, all of which are fixed before the data is read, so the sensitivity bound it induces holds uniformly over all databases.
+Both calibrations are legitimate because $\gamma$ is a constant of the mechanism rather than a function of the input. By Eq.~\eqref{eq:gamma-rule} it is determined by $k$, $|\views|$, $|\Attrs|$ and the budget, all of which are fixed before the data is read, so the sensitivity bound it induces holds uniformly over all databases.
 The rounds are adaptive, since $u_i$ depends on the attributes already selected, but adaptive sequential composition applies~\cite{DBLP:series/synthesis/2016Li} and gives $k(\epsilon_S/k+\epsilon_H/k)=\epsilon_S+\epsilon_H$.
-The conditioning covers the candidate set as well as the utility: $C_i$ is fixed by $\widehat{\mathcal{P}}$ and by what has already been released, both of them outputs of earlier steps, so for a fixed history it is the same set on neighbouring databases.
+The conditioning covers the candidate set as well as the utility, since $C_i$ is fixed by $\widehat{\mathcal{P}}$ and by what has already been released, both of them outputs of earlier steps, so for a fixed history it is the same set on neighbouring databases.
 
-For Algorithm~\ref{alg:main}, view selection is $\epsilon_P$-DP by the guarantee of the one-shot top-$\tau$ mechanism~\cite{DurfeeRogers19} together with the bound $4/\bar N$ that the algorithm passes to the mechanism: on a neighbouring pair of sizes $n$ and $n+1$, both at least $\bar N$, Lemma~\ref{lem:usefulness} at base size $n+1\ge1/\alpha$ bounds the change of $\Use$ by $4/(n+1)\le4/\bar N$.
-This is the one place the hypothesis on $\bar N$ is used, and it is used for the calibration rather than for the bound: Lemma~\ref{lem:usefulness} already covers neighbours of different sizes, but the guarantee being invoked compares a \emph{single} mechanism on two inputs, and a $\Delta$ recomputed from each input would make the runs on $D$ and on $D'$ two different mechanisms.
+For Algorithm~\ref{alg:main}, view selection is $\epsilon_P$-DP by the guarantee of the one-shot top-$\tau$ mechanism~\cite{DurfeeRogers19} together with the bound $4/\bar N$ that the algorithm passes to the mechanism. On a neighbouring pair of sizes $n$ and $n+1$, both at least $\bar N$, Lemma~\ref{lem:usefulness} at base size $n+1\ge1/\alpha$ bounds the change of $\Use$ by $4/(n+1)\le4/\bar N$.
+This is the one place the hypothesis on $\bar N$ is used, and it is used for the calibration rather than for the bound. Lemma~\ref{lem:usefulness} already covers neighbours of different sizes, but the guarantee being invoked compares a \emph{single} mechanism on two inputs, and a $\Delta$ recomputed from each input would make the runs on $D$ and on $D'$ two different mechanisms.
 A $\Delta$ fixed from $\bar N$ before $D$ is read is the same on both.
 Candidate construction is post-processing.
 Sequential composition over the two stages gives $\epsilon_P+\epsilon_S+\epsilon_H=\epsilon$, so the pipeline as a whole is $\epsilon$-differentially private.
@@ -579,7 +579,7 @@ An explanation for this pair is, for instance, a view on a range of low incomes 
 \paragraph{Views and attributes.}
 A view that constrains $A_{gb}$ is reached by at most one output whatever the data, and a candidate with the attribute $A_{gb}$ places the two outputs in different bins, so such candidates would obtain the highest scores while stating only the definition of the groups.
 We therefore remove $A_{gb}$ from the attributes of the views and from $\Attrs$, a choice that depends on the query alone.
-The aggregated attribute, in contrast, is kept, bucketised if it is numerical: a view on a range of $A_{agg}$ in which one group outnumbers the other, as in Example~\ref{ex:contrast}, or a candidate with the attribute $A_{agg}$, relates the explanation directly to the two aggregate values.
+The aggregated attribute, in contrast, is kept, bucketised if it is numerical. A view on a range of $A_{agg}$ in which one group outnumbers the other, as in Example~\ref{ex:contrast}, or a candidate with the attribute $A_{agg}$ relates the explanation directly to the two aggregate values.
 
 \paragraph{The question and its privacy cost.}
 The question is posed on noisy aggregate values, whose release is outside \sys{}, like the refinement mechanism, and whose privacy cost composes with ours.
@@ -589,12 +589,12 @@ Because of the noise, the observed order of the two values may not hold in the d
 A comparison of a group with all the others is the pair $Q_1=\sigma_{\varphi\wedge A_{gb}=g_1}$ and $Q_2=\sigma_{\varphi\wedge A_{gb}\neq g_1}$, whose conditions are again mutually exclusive, so Proposition~\ref{prop:contrast-sensitivity} applies to it as well.
 
 \paragraph{Reading aggregate values from a release.}
-The released histograms relate an explanation to the aggregate by post-processing, at no privacy cost: the bars of a group in a view sum to an estimate of its \texttt{COUNT} in the view, and when the attribute of the candidate is $A_{agg}$, its histogram gives estimates of the \texttt{SUM} and the \texttt{AVG} of the group in the view, exactly up to the noise if $A_{agg}$ is categorical and up to the width of the buckets otherwise.
+The released histograms relate an explanation to the aggregate by post-processing, at no privacy cost. The bars of a group in a view sum to an estimate of its \texttt{COUNT} in the view, and when the attribute of the candidate is $A_{agg}$, its histogram gives estimates of the \texttt{SUM} and the \texttt{AVG} of the group in the view, exactly up to the noise if $A_{agg}$ is categorical and up to the width of the buckets otherwise.
 
 \paragraph{Counts and shares.}
 The smoothed histogram distance compares the two histograms in counts.
 This suits a refinement, where the question is which tuples left and entered the output, and questions on \texttt{COUNT} and \texttt{SUM}, which the number of tuples drives.
-An \texttt{AVG} question concerns instead the \emph{shares} of the two groups that fall in a bin, and when the groups differ in size the counts reflect the size as well: if $Q_1(D)$ is three times as large as $Q_2(D)$ and the two are distributed identically, every non-empty bin of every view still contributes to $\HD_\gamma$.
+An \texttt{AVG} question concerns instead the \emph{shares} of the two groups that fall in a bin, and when the groups differ in size the counts reflect the size as well. If $Q_1(D)$ is three times as large as $Q_2(D)$ and the two are distributed identically, every non-empty bin of every view still contributes to $\HD_\gamma$.
 Normalising each histogram by the size of its group would bring back the ratios of Proposition~\ref{prop:sensitivity-itemized}.
 A remedy that keeps the sensitivity low is to name the larger group $Q_1$ and to weight the counts of $Q_2$ by a public constant $\rho\ge1$ that approximates $|Q_1(D)|/|Q_2(D)|$, for example the ratio of the noisy group counts when these were released.
 The numerator of every bin in Eq.~\eqref{eq:hd-definition} becomes $|\hist{\Qone(\pD)}{A}(v)-\rho\,\hist{\Qtwo(\pD)}{A}(v)|$, which for an exact $\rho$ is $|Q_1(D)|$ times the difference between the shares of the two groups that fall in the bin.

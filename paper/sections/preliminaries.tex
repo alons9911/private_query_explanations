@@ -12,7 +12,7 @@ Let $D$ be a relation with attribute set $\Attr(D)$~\cite{Foundations}.
 Each tuple $t\in D$ is the record of one individual, and we write $N=|D|$.
 Every attribute $A$ has a domain $\Dom(A)$, and $t[A]\in\Dom(A)$ denotes the value of $t$ on $A$.
 For ease of presentation, we treat all attributes as categorical; a numerical attribute is bucketized into ranges, which then form its domain.
-The domains are declared by the schema and are therefore \emph{public}: they do not depend on the contents of $D$, whereas a domain read off the data would itself disclose information about it. The \emph{histogram} of an attribute $A$ over a set of tuples $T\subseteq D$ is the function $H_{T,A}:\Dom(A)\rightarrow\mathbb{N}$ with $H_{T,A}(v)=|\{t\in T \mid t[A]=v\}|$. For $T \neq \emptyset$, the \emph{distribution} of $A$ over $T$ is
+The domains are declared by the schema and are therefore \emph{public}. They do not depend on the contents of $D$, whereas a domain read off the data would itself disclose information about it. The \emph{histogram} of an attribute $A$ over a set of tuples $T\subseteq D$ is the function $H_{T,A}:\Dom(A)\rightarrow\mathbb{N}$ with $H_{T,A}(v)=|\{t\in T \mid t[A]=v\}|$. For $T \neq \emptyset$, the \emph{distribution} of $A$ over $T$ is
 $P_{T,A}(v) = H_{T,A}(v)/|T|$.
 
 % \begin{definition}[Histogram]
@@ -30,7 +30,7 @@ We consider queries that select tuples of $D$ by a Boolean predicate and possibl
 \texttt{ FROM } D
 \texttt{ WHERE } \varphi ,
 \]
-where $agg \in \{\texttt{COUNT},\texttt{SUM},\texttt{AVG}\}$ and $\varphi$ is a Boolean combination of \emph{atomic conditions}: comparisons such as $A \leq c$ or $A \geq c$, equalities $A = v$, and set memberships $A \in S$.
+where $agg \in \{\texttt{COUNT},\texttt{SUM},\texttt{AVG}\}$ and $\varphi$ is a Boolean combination of \emph{atomic conditions}, which are comparisons such as $A \leq c$ or $A \geq c$, equalities $A = v$, and set memberships $A \in S$.
 Our explanations describe the \emph{population} that a query selects rather than the scalar that it may return, since it is the population whose composition changes when a query is refined.
 We therefore identify a query $Q$ with its selection and write
 \[
@@ -42,7 +42,7 @@ for the \emph{output} of $Q$ on $D$.
 Explanation frameworks commonly localize a change to a subpopulation that is defined by a predicate~\cite{FEDEX,TaoGMR22,wu2013}, and so do we.
 A \emph{view predicate} $p$ is a conjunction of at most $\ell$ atomic conditions over a designated set of view attributes, for a small $\ell$ (at most $2$ in our experiments), and its \emph{view} is $p(D)=\{t\in D \mid p(t)=\texttt{true}\}$.
 The framework is given a finite collection $\views$ of view predicates, enumerated from the public schema, so $\views$ does not depend on the contents of $D$.
-It is also given two public sets of attributes, which may overlap: the \emph{explanation attributes} $\Attrs\subseteq\Attr(D)$, whose histograms may be released, and the \emph{reference attributes} $\mathcal{A}_R\subseteq\Attr(D)$, on which a view is compared with the whole database (Section~\ref{sec:explanation-quality}).
+It is also given two public sets of attributes, which may overlap. These are the \emph{explanation attributes} $\Attrs\subseteq\Attr(D)$, whose histograms may be released, and the \emph{reference attributes} $\mathcal{A}_R\subseteq\Attr(D)$, on which a view is compared with the whole database (Section~\ref{sec:explanation-quality}).
 % The two sets are chosen independently and may overlap or coincide, as they do in our experiments; 
 An attribute that a view predicate constrains is used neither as an explanation attribute nor as a reference attribute for that view.
 

@@ -10,7 +10,7 @@ We first explain why the measures are combined in two stages rather than in one 
 \paratitle{Selecting from all candidates at once.}
 A natural first attempt is to combine the four measures into one score, for instance their product, and to run $k$ rounds of private selection over the whole candidate space $\mathcal{E}$.
 This approach has two drawbacks.
-The first is cost: the selection must build the histograms of $|\views|\cdot|\Attrs|$ candidates, more than ten thousand in the running example.
+The first is cost, since the selection must build the histograms of $|\views|\cdot|\Attrs|$ candidates, more than ten thousand in the running example.
 The second is sensitivity.
 By the product rule, the change of a product includes the change of each factor multiplied by the \emph{value} of the others, so the sensitivity of the combined score is governed by the largest value that the view-level measures can take, which is close to $2$, whereas the differences between actual candidates are scaled by the values that these measures take on their views, for instance $0.068\cdot0.80\approx0.054$ for the Master's view of the running example.
 The noise of every round would thus double, while the differences that it has to resolve would shrink by more than an order of magnitude.

@@ -72,7 +72,7 @@ We compare \sys{} with three baselines and a random reference.
   \item \added{\ExhTopK{} searches all views exhaustively over the $k$ best candidates of each attribute, which loses nothing, because a set that uses a worse candidate of an attribute can swap it for an unused better one.}
   \item \added{\ExhAll{} searches exhaustively over every candidate of every view.}
 \end{itemize}
-\added{The three exhaustive searches are what one would run without Proposition~\ref{prop:greedy-exact}: they reach the optima of \NonPrivPEEQ{} and \NonPrivOpt{}, and they show the time that greedy selection saves.}\par}
+\added{The three exhaustive searches are what one would run without Proposition~\ref{prop:greedy-exact}. They reach the optima of \NonPrivPEEQ{} and \NonPrivOpt{} and show the time that greedy selection saves.}\par}
 % (addressed) \yuval{No description of these methods in paper?}
 
 \paratitle{Metrics.}
@@ -167,7 +167,7 @@ The mean risk score of the output therefore falls from $6.89$ to $5.49$ because 
 
 \added{\paratitle{The contrast SX1 separates men and women by occupation and hours.}
 In SX1, $Q_1$ and $Q_2$ select the men and the women of ACSIncome, the two groups of the default question of DPXPlain~\cite{TaoGMR22}, whose average incomes are \$67{,}763 and \$44{,}605.
-Every release explains the occupations of married white workers (Figure~\ref{fig:case-sx1}): $19\%$ of the women among them work in office and administrative support against $5\%$ of the men, and $9\%$ of the men work in construction against fewer than $1\%$ of the women.
+Every release explains the occupations of married white workers (Figure~\ref{fig:case-sx1}). Among them, $19\%$ of the women work in office and administrative support against $5\%$ of the men, and $9\%$ of the men work in construction against fewer than $1\%$ of the women.
 Six of the ten releases also explain the weekly hours of married private-sector workers, of whom $28\%$ of the men work $50$ hours or more against $11\%$ of the women.
 Where DPXPlain reports which predicates contribute most to the gap in average income, the release shows how the two populations differ in composition.}
 
@@ -242,7 +242,7 @@ All $36$ pairs & \cellcolor[HTML]{A9D5AB}0.72 & \cellcolor[HTML]{CAE2CB}\textbf{
 \caption{Against $\lambda$.}
 \label{fig:params-lambda}
 \end{subfigure}
-\caption{The effect of $\tau$ and $\lambda$ on \sys{}, as the mean over the $36$ pairs, with the defaults shaded: (a)~the ApproxRatio against \NonPrivOpt{} (left axis) and the coverage (right axis), where $\tau=\mathrm{all}$ retains every view, and (b)~the ApproxRatio (left axis) and the number of distinct explanation attributes per release (right axis).}
+\caption{The effect of $\tau$ and $\lambda$ on \sys{}, as the mean over the $36$ pairs, on (a)~the ApproxRatio against \NonPrivOpt{} (left axis) and the coverage (right axis), where $\tau=\mathrm{all}$ retains every view, and (b)~the ApproxRatio (left axis) and the number of distinct explanation attributes per release (right axis). The defaults are shaded.}
 \label{fig:params}
 \end{figure}
 % Replaced by Figure~\ref{fig:params} and the text (user, 2026-11-29):
