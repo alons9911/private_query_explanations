@@ -654,7 +654,14 @@ BIN_SHORT = {"Prof-specialty": "Prof-spec.", "Exec-managerial": "Exec-man.", "Ad
              "Not-in-family": "Not-in-fam.", "Other-relative": "Other-rel.", "Self-emp-not-inc": "Self-emp.",
              "Self-emp-inc": "Self-emp-inc", "reference-person": "householder", "biological-child": "child",
              "unmarried-partner": "partner", "housemate-roommate": "roommate", "some college": "some coll.",
-             "African-American": "Afr.-Amer.", "other-race": "other", "two-or-more": "two+"}
+             "African-American": "Afr.-Amer.", "other-race": "other", "two-or-more": "two+",
+             # ACS occupation groups (Erica's buckets, pqde.data.sources._OCC_RANGES) by name instead of their codes,
+             # so that the captions need no list of codes (user, 2026-11-30)
+             "MBSA": "Management", "BOS": "Business", "FS": "Finance", "CMO": "Computing", "AEO": "Engineering",
+             "LPSSO": "Science", "CSSO": "Social serv.", "LO": "Legal", "ETLO": "Education", "ASESMO": "Arts, media",
+             "HPTO": "Healthcare", "HSO": "Health supp.", "PSO": "Protective", "FPASO": "Food", "BGCMO": "Cleaning",
+             "PCSO": "Personal care", "SRO": "Sales", "OASO": "Office", "FFFO": "Farming", "CEO": "Construction",
+             "EW": "Extraction", "IMRW": "Repair", "PO": "Production", "TMMO": "Transport", "MSO": "Military"}
 
 
 def _short_view(view: str) -> str:
