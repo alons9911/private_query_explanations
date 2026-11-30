@@ -335,3 +335,7 @@ point); dense sweeps; 22 runtime pairs; eps up to 20; E1 with 10 releases.
   irt-1..3 archived; the I1-I17 jobs inside ct-1..22 run to the end but are not used. cq-1..5 archived (finished).
   New shards cst-1..8 (running time, cloud) and csq-1 (quality, local) for XS6-XS15; alpha-1 restarted without IPUMS, with XS6-XS15
   (70 pairs: 36 refinement + 34 contrasts).
+* 2026-11-30 12:04 UTC: cst-1 session_01U646maVoojwwxFjJVf8HKH, cst-2 ..mZsmdWAZHSCkZG2tYQ, cst-3 ..mcdbBKAHox8WwaofBC,
+  cst-4 ..mb1L5DnvRcn2KrwHMw, cst-5 ..mbY9jCKuvWyYG8KabY, cst-6 ..mcfdU8NrUmZNswCRiC, cst-7 ..mYpjnNvkVKuMibCyfM,
+  cst-8 ..mdFG32DhgyRXBLEgJ9 (`scripts/shards_status.sh cst`). Local: alpha-1 (70 pairs) and csq-1, 2 jobs each.
+  Cloud machines now: ct-1..22 + cst-1..8 = 30.
