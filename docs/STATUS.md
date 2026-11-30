@@ -295,3 +295,13 @@ point); dense sweeps; 22 runtime pairs; eps up to 20; E1 with 10 releases.
   finds 0.45/0.49 too neutral (by design of a scale with grey at 0.5); options A (linear) and B (steeper near 0.5) in
   docs/table3_scale_options.png.
 * 2026-11-30: the user chose scale A (linear, grey at 0.5) for the quality tables; no change needed.
+* 2026-11-30: CONTRASTS INTO THE BODY (user): contrast experiments on all datasets, plus IPUMS-CPS as a seventh dataset
+  with both use cases. Approved: 24 contrasts on the six datasets (configs/pairs.yaml XA1-5, XS1-5, XT1-3, XC1-4, XL1-3,
+  XM1-4), DPXPlain's 17 IPUMS-CPS contrasts (I1-I17), 4-5 IPUMS-CPS refinements from our search (IR*, pending), the
+  tight calibration of Prop. 5.1 for disjoint outputs (Delta_Use = 2/N~, release L1 = 1; set from the pair's kind in
+  pairs.py; tests), the full suite with 10 runs per point, 30 machines. Writing and the case study: later (user).
+  Running time: configs/experiments_contrast.yaml times only what the figures draw (grid methods + EXH_TOPTAU in the
+  same runs, sweeps k/data_fraction/view_fraction/tau, exhaustive methods in the k sweep only, PEEQ+ExhTopK at k=7),
+  one job per point (pqde run --values; scripts/run_shard.sh 4th field), planned by scripts/plan_contrast_shards.py:
+  22 timing shards ct-1..22 (~7 h each) and 5 quality shards cq-1..5. Tax XT2/XT3: views on the exemption attributes
+  are near-copies of the groups (the generator derives the exemptions from MaritalStatus and HasChild) - flagged.

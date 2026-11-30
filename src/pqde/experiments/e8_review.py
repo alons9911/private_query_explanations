@@ -35,7 +35,7 @@ from types import SimpleNamespace
 import numpy as np
 import pandas as pd
 
-from ..algorithm import choose_gamma, explain, find_top_k_explanations
+from ..algorithm import choose_gamma, explain, find_top_k_explanations, release_sensitivity
 from ..baselines import b1, b3, greedy, objective
 from ..metrics import release_metrics, set_metrics
 from ..mechanisms import laplace_mechanism
@@ -67,8 +67,8 @@ def _release(cache, sel, eps_H: float, k: int, rng) -> list:
     for v, a in sel:
         n, h1, h2 = cache.histograms(v, a)
         out.append(SimpleNamespace(view=v, attr=a, exact_h1=h1, exact_h2=h2,
-                                   noisy_h1=laplace_mechanism(h1, 2.0, eps_H / k, rng),
-                                   noisy_h2=laplace_mechanism(h2, 2.0, eps_H / k, rng)))
+                                   noisy_h1=laplace_mechanism(h1, release_sensitivity(cache), eps_H / k, rng),
+                                   noisy_h2=laplace_mechanism(h2, release_sensitivity(cache), eps_H / k, rng)))
     return out
 
 

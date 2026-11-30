@@ -62,3 +62,4 @@ def test_ipums_as_dpxplain_and_contrast_exclusion():
     assert (int(p.q1.sum()), int(p.q2.sum())) == (556_230, 590_322)
     assert "SEX" not in p.dataset.explain_attrs and "SEX" not in p.dataset.view_attrs
     assert all("SEX" not in v.attrs for v in enumerate_views(p.dataset))
+    assert p.dataset.meta.get("disjoint_outputs") is True  # contrast: the tighter sensitivities of Prop. 5.1

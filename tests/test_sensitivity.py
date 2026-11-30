@@ -138,3 +138,44 @@ def test_prior_forms_do_not_decay_prop_3_9():
     # (iii) two-sided support: change 2N + 1 when the view is the whole database
     N = 50
     assert coverage_product(N + 1, N + 1) - coverage_product(N, N) == 2 * N + 1
+
+
+def random_disjoint_instance(rng, n):
+    """Two queries with mutually exclusive conditions (a contrast between groups): no tuple is in both outputs."""
+    codes, q1, _ = random_instance(rng, n)
+    q2 = ~q1 & (rng.random(n) < rng.uniform(0.2, 1.0))
+    return codes, q1, q2
+
+
+def disjoint_neighbour(rng, codes, q1, q2):
+    """Add or remove one tuple; an added tuple enters at most one of the two outputs."""
+    n = len(q1)
+    if rng.random() < 0.5 and n > 2:
+        keep = np.ones(n, dtype=bool)
+        keep[rng.integers(n)] = False
+        return {k: v[keep] for k, v in codes.items()}, q1[keep], q2[keep]
+    t = {k: rng.integers(0, s) for k, s in ATTRS.items()}
+    side = rng.integers(3)  # 0: Q1 only, 1: Q2 only, 2: neither
+    return ({k: np.append(v, t[k]) for k, v in codes.items()}, np.append(q1, side == 0), np.append(q2, side == 1))
+
+
+@pytest.mark.parametrize("alpha", [0.01, 0.05, 0.2, 1.0])
+@pytest.mark.parametrize("seed", range(3))
+def test_use_sensitivity_disjoint_prop_5_1(alpha, seed):
+    """Disjoint outputs: GS(Use) <= 2 / N with gamma_R = alpha N on each side (Proposition 5.1 (1))."""
+    rng = np.random.default_rng(300 + seed)
+    worst = 0.0
+    for _ in range(150):
+        n = int(rng.integers(3, 40))
+        if alpha * n < 1:  # the proposition holds for N >= 1 / alpha
+            n = int(np.ceil(1 / alpha)) + int(rng.integers(0, 20))
+        codes, q1, q2 = random_disjoint_instance(rng, n)
+        ds = make_ds(codes)
+        views = enumerate_views(ds, 2)
+        c = build_cache(ds, q1, q2, views, gamma_R=alpha * n)
+        codes2, q1b, q2b = disjoint_neighbour(rng, codes, q1, q2)
+        c2 = build_cache(make_ds(codes2), q1b, q2b, views, gamma_R=alpha * len(q1b))
+        ratio = np.max(np.abs(c2.use - c.use)) * max(n, len(q1b))  # the bound is 2 / (size of the larger database)
+        worst = max(worst, ratio)
+        assert ratio <= 2 + 1e-12
+    assert worst > 0.25  # the check is not vacuous

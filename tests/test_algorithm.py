@@ -87,3 +87,26 @@ def test_release_noise_scale(cache):
 def test_diff_release(cache):
     r = explain(cache, Params(k=2, release="diff"), rng=0)
     assert all(np.all(e.noisy_h2 == 0) for e in r.explanations)
+
+
+def test_release_noise_scale_disjoint_outputs(toy):
+    """Disjoint outputs (contrasts): Laplace(k / eps_H) per bin and Delta = 2 / N for the view stage (Prop. 5.1)."""
+    from dataclasses import replace
+
+    from pqde.algorithm import select_views
+
+    ds = replace(toy, meta={**toy.meta, "disjoint_outputs": True})
+    q1 = parse("a = 'a0'").evaluate(toy.raw)
+    q2 = parse("a = 'a1'").evaluate(toy.raw)
+    c = build_cache(ds, q1, q2)
+    p = Params(k=2, epsilon=3.0)
+    diffs = []
+    for s in range(300):
+        r = explain(c, p, rng=s)
+        assert r.use_sensitivity == pytest.approx(2.0 / c.N)
+        for e in r.explanations:
+            diffs.extend((e.noisy_h1 - e.exact_h1).tolist())
+    b = p.k / (p.epsilon / 3)
+    assert np.std(diffs) == pytest.approx(np.sqrt(2) * b, rel=0.1)
+    _, delta = select_views(build_cache(toy, q1, q2), 3, 1.0, np.random.default_rng(0))
+    assert delta == pytest.approx(4.0 / c.N)  # the same pair without the flag keeps 4 / N

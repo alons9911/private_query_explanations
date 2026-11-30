@@ -30,6 +30,15 @@ EXP = "e4"
 PARAM_SWEEPS = ("k", "epsilon", "tau", "gamma_mult")
 
 
+def _num_str(v) -> str:
+    """A config value as a job file writes it (7 and 7.0 both as "7")."""
+    try:
+        f = float(v)
+        return str(int(f)) if f.is_integer() else str(f)
+    except (TypeError, ValueError):
+        return str(v)
+
+
 def _views(ds, fraction: float, seed: int):
     if fraction >= 1.0:
         return None
@@ -80,6 +89,9 @@ def run(cfg: dict, pairs: list[str] | None = None, base=None, quick: bool = Fals
                                              | set(e.get("extra_data_fraction", {}).get(ds_name, [])))
         if e.get("only_sweeps"):  # one job per sweep (pqde run e4 --sweeps ...)
             sweeps = {k: v for k, v in sweeps.items() if k in e["only_sweeps"]}
+        if e.get("only_values"):  # one job per point (pqde run e4 --sweeps S --values V ...)
+            want = set(e["only_values"])
+            sweeps = {k: [v for v in vs if str(v) in want or _num_str(v) in want] for k, vs in sweeps.items()}
         if quick:
             sweeps = {k: [v[0], v[-1]] for k, v in sweeps.items()}
         for pid in pids:
@@ -104,6 +116,9 @@ def run(cfg: dict, pairs: list[str] | None = None, base=None, quick: bool = Fals
                     # every method is timed in every repeat; a method that hits the time limit
                     # is run timeout_repeats times at this point and then no more
                     point_methods = runtime_methods(sweep in e.get("naive_sweeps", ["k"]), d.get("runtime_methods"))
+                    if "exh_sweeps" in e and sweep not in e["exh_sweeps"]:
+                        # the exhaustive searches are drawn only in these sweeps (the paper's grid: k)
+                        point_methods = tuple(m for m in point_methods if not m.startswith("EXH_") and m != "B2")
                     for r in range(repeats):
                         if r in done_reps:
                             continue

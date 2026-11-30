@@ -677,3 +677,202 @@ EH5:
   q1: "income >= 200 AND num_children >= 3 AND county IN ('county2', 'county3')"
   q2: "income >= 318 AND num_children >= 3 AND county IN ('county2', 'county3')"
   constraints: [{where: "race = 'race2'", max_count: 5}, {where: "age_group = 'group2'", max_count: 283}]
+
+# ---------------------------------------------------------------------------------------------------------------
+# Contrasts between groups on the six datasets of the paper (user, 2026-11-30): DPXPlain-style questions, one query
+# per group over the whole dataset, fixed before any result was seen: the dataset's demographic attributes and one or
+# two central attributes, two established groups each, both of at least 1,000 tuples. The group attribute is removed
+# from the views and the explanation attributes (pairs.py), and the disjoint outputs use the tighter sensitivities of
+# Proposition 5.1. `aggregate` is the attribute the DPXPlain-style question would average (information only).
+
+XA1:
+  source: "ours: contrast (sex), DPXPlain-style"
+  dataset: adult
+  kind: contrast
+  aggregate: income
+  q1: "gender = 'Male'"
+  q2: "gender = 'Female'"
+
+XA2:
+  source: "ours: contrast (race), DPXPlain-style"
+  dataset: adult
+  kind: contrast
+  aggregate: income
+  q1: "race = 'White'"
+  q2: "race = 'Black'"
+
+XA3:
+  source: "ours: contrast (marital status), DPXPlain-style"
+  dataset: adult
+  kind: contrast
+  aggregate: income
+  q1: "maritalStatus = 'Married-civ-spouse'"
+  q2: "maritalStatus = 'Never-married'"
+
+XA4:
+  source: "ours: contrast (education), DPXPlain-style"
+  dataset: adult
+  kind: contrast
+  aggregate: income
+  q1: "education = 'Bachelors'"
+  q2: "education = 'HS-grad'"
+
+XA5:
+  source: "ours: contrast (class of worker), DPXPlain-style"
+  dataset: adult
+  kind: contrast
+  aggregate: income
+  q1: "workclass = 'Private'"
+  q2: "workclass = 'Self-emp-not-inc'"
+
+XS1:
+  source: "ours: contrast (sex), DPXPlain-style"
+  dataset: acsincome
+  kind: contrast
+  aggregate: PINCP
+  q1: "SEX = 'M'"
+  q2: "SEX = 'F'"
+
+XS2:
+  source: "ours: contrast (race: White, Black), DPXPlain-style"
+  dataset: acsincome
+  kind: contrast
+  aggregate: PINCP
+  q1: "RAC1P = 1"
+  q2: "RAC1P = 2"
+
+XS3:
+  source: "ours: contrast (marital status: married, never married), DPXPlain-style"
+  dataset: acsincome
+  kind: contrast
+  aggregate: PINCP
+  q1: "MAR = 1"
+  q2: "MAR = 5"
+
+XS4:
+  source: "ours: contrast (education: bachelor's degree, high school diploma or GED), DPXPlain-style"
+  dataset: acsincome
+  kind: contrast
+  aggregate: PINCP
+  q1: "SCHL = 21"
+  q2: "SCHL IN (16, 17)"
+
+XS5:
+  source: "ours: contrast (class of worker: private for-profit, self-employed not incorporated), DPXPlain-style"
+  dataset: acsincome
+  kind: contrast
+  aggregate: PINCP
+  q1: "COW = '1'"
+  q2: "COW = '6'"
+
+XT1:
+  source: "ours: contrast (gender), DPXPlain-style"
+  dataset: tax
+  kind: contrast
+  aggregate: Rate
+  q1: "Gender = 'F'"
+  q2: "Gender = 'M'"
+
+XT2:
+  source: "ours: contrast (marital status), DPXPlain-style"
+  dataset: tax
+  kind: contrast
+  aggregate: Rate
+  q1: "MaritalStatus = 'S'"
+  q2: "MaritalStatus = 'M'"
+
+XT3:
+  source: "ours: contrast (children), DPXPlain-style"
+  dataset: tax
+  kind: contrast
+  aggregate: Rate
+  q1: "HasChild = 'Y'"
+  q2: "HasChild = 'N'"
+
+XC1:
+  source: "ours: contrast (race), the ProPublica question"
+  dataset: compas
+  kind: contrast
+  aggregate: decile_score
+  q1: "race = 'African-American'"
+  q2: "race = 'Caucasian'"
+
+XC2:
+  source: "ours: contrast (sex), DPXPlain-style"
+  dataset: compas
+  kind: contrast
+  aggregate: decile_score
+  q1: "sex = 'Male'"
+  q2: "sex = 'Female'"
+
+XC3:
+  source: "ours: contrast (age: under 25, over 45), DPXPlain-style"
+  dataset: compas
+  kind: contrast
+  aggregate: decile_score
+  q1: "age < 25"
+  q2: "age > 45"
+
+XC4:
+  source: "ours: contrast (charge degree), DPXPlain-style"
+  dataset: compas
+  kind: contrast
+  aggregate: decile_score
+  q1: "c_charge_degree = 'felony'"
+  q2: "c_charge_degree = 'misdemeanor'"
+
+XL1:
+  source: "ours: contrast (race), DPXPlain-style"
+  dataset: law
+  kind: contrast
+  aggregate: first_pf
+  q1: "race = 'White'"
+  q2: "race = 'Black'"
+
+XL2:
+  source: "ours: contrast (sex), DPXPlain-style"
+  dataset: law
+  kind: contrast
+  aggregate: first_pf
+  q1: "sex = 'M'"
+  q2: "sex = 'F'"
+
+XL3:
+  source: "ours: contrast (region: Northeast, Great Lakes), DPXPlain-style"
+  dataset: law
+  kind: contrast
+  aggregate: first_pf
+  q1: "region_first = 'NE'"
+  q2: "region_first = 'GL'"
+
+XM1:
+  source: "ours: contrast (sex), DPXPlain-style"
+  dataset: meps
+  kind: contrast
+  aggregate: UTILIZATION
+  q1: "SEX = 'F'"
+  q2: "SEX = 'M'"
+
+XM2:
+  source: "ours: contrast (race: White, Black), DPXPlain-style"
+  dataset: meps
+  kind: contrast
+  aggregate: UTILIZATION
+  q1: "RACE = 'White'"
+  q2: "RACE = 'Black'"
+
+XM3:
+  source: "ours: contrast (race: White, Hispanic), DPXPlain-style"
+  dataset: meps
+  kind: contrast
+  aggregate: UTILIZATION
+  q1: "RACE = 'White'"
+  q2: "RACE = 'Hispanic'"
+
+XM4:
+  source: "ours: contrast (insurance: private, public only), DPXPlain-style"
+  dataset: meps
+  kind: contrast
+  aggregate: UTILIZATION
+  q1: "INSCOV = 'private'"
+  q2: "INSCOV = 'public only'"

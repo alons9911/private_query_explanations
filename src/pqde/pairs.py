@@ -117,6 +117,14 @@ def _resolve(pair_id: str, config_path: str | None) -> QueryPair:
                      view_attrs=[a for a in ds.view_attrs if a not in group_attrs],
                      meta={**ds.meta, "excluded_group_attrs": sorted(group_attrs)})
         info["excluded_group_attrs"] = sorted(group_attrs)
+    if kind == "contrast":
+        # Mutually exclusive conditions (one query per group): a tuple enters at most one output, so the view stage
+        # and the release use the tighter sensitivities of Proposition 5.1.  The flag follows from the queries; the
+        # check below only guards against a misdeclared pair.
+        if np.any(q1 & q2):
+            raise ValueError(f"contrast pair {pair_id}: the two outputs overlap ({int(np.sum(q1 & q2))} tuples)")
+        ds = replace(ds, meta={**ds.meta, "disjoint_outputs": True})
+        info["disjoint_outputs"] = True
     return QueryPair(pair_id, ds, kind, q1_sql, q2_sql, q1, q2, constraints, info)
 
 

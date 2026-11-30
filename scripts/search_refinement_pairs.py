@@ -18,6 +18,7 @@ Usage: python scripts/search_refinement_pairs.py compas law meps [--top 12]
 from __future__ import annotations
 
 import argparse
+from dataclasses import replace
 
 import numpy as np
 import pandas as pd
@@ -45,6 +46,14 @@ od = out_dir("pair_search")
 for name in args.datasets:
     spec = space[name]
     ds = load_dataset(name)
+    for col, step in (spec.get("round") or {}).items():
+        # a wide numeric attribute offers one threshold per distinct value, which the search cannot hold in memory on a
+        # large dataset (IPUMS-CPS: 132k incomes); thresholds are searched on a grid of `step` (floor keeps every value
+        # in its public bin, whose edges are multiples of the step), so the refinements are minimal on that grid
+        raw = ds.raw.copy()
+        raw[col] = (pd.to_numeric(raw[col], errors="coerce") // step) * step
+        ds = replace(ds, raw=raw)
+        print(f"{name}: {col} searched on a grid of {step}", flush=True)
     print(f"{name}: N = {ds.N}, searching ...", flush=True)
     cands = refinement_candidates(ds, spec["atoms"], spec["constraints"], min_size=spec["min_size"],
                                   max_size=spec["max_size"], agg=spec.get("agg"), proxies=spec.get("proxies"))

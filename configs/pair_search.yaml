@@ -124,6 +124,32 @@ refinement:
       - {attr: SEX, value: M, min_share: 0.44}
       - {where: "AGE < 45", min_share: 0.35}
 
+  # IPUMS-CPS (DPXPlain's extract), added 2026-11-30 so that the seventh dataset has refinement pairs as well
+  ipums:
+    agg: INCTOT
+    round: {INCTOT: 1000}   # income thresholds on a 1,000-dollar grid (memory); minimal on that grid
+    min_size: 10000
+    max_size: 150000
+    proxies: {SEX: [], RACE: [], CITIZEN: [], AGE: []}
+    atoms:
+      - "INCTOT >= 50000"
+      - "INCTOT >= 75000"
+      - "INCTOT >= 100000"
+      - "EDUC IN ('Bachelor''s degree', 'Master''s degree')"
+      - "EDUC = 'Master''s degree'"
+      - "CLASSWKR = 'Wage/salary, private'"
+      - "CLASSWKR IN ('Local government employee', 'State government employee', 'Federal government employee')"
+      - "CLASSWKR IN ('Self-employed, not incorporated', 'Self-employed, incorporated')"
+      - "MARST = 'Married, spouse present'"
+      - "AGE IN ('(30, 40]', '(40, 50]')"
+      - "AGE IN ('(50, 60]', '(60, 70]')"
+      - "CITIZEN = 'Born in U.S'"
+    constraints:
+      - {attr: SEX, value: Female, min_share: 0.4}
+      - {attr: RACE, value: Black, min_share: 0.1}
+      - {attr: CITIZEN, values: ['Not a citizen', 'Naturalized citizen'], min_share: 0.15}
+      - {where: "AGE IN ('(20, 30]', '(30, 40]')", min_share: 0.35}
+
 cqa:
   tax_dirty:
     agg: Rate

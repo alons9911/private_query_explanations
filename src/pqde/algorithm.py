@@ -32,6 +32,26 @@ from .mechanisms import exponential_mechanism, laplace_mechanism, one_shot_top_k
 from .stats import GAMMA_R_ALPHA, StatsCache  # noqa: F401  (gamma_R = alpha N, Eq. (4))
 
 USE_SENSITIVITY_CONST = 4.0  # Proposition 3.11: GS(Use) <= 4 / N at gamma_R = alpha N, alpha in [0, 1]
+# Disjoint outputs (contrasts between groups, Proposition 5.1): a tuple enters at most one output, so
+# GS(Use) <= 2 / N and the two histograms of a candidate have L1-sensitivity 1 instead of 2.  The choice is
+# made from the query pair (kind "contrast", mutually exclusive conditions), never from the data.
+USE_SENSITIVITY_CONST_DISJOINT = 2.0
+RELEASE_L1 = 2.0
+RELEASE_L1_DISJOINT = 1.0
+
+
+def disjoint_outputs(cache) -> bool:
+    """True for a query pair whose conditions are mutually exclusive (set by pqde.pairs from the pair's kind)."""
+    return bool(cache.ds.meta.get("disjoint_outputs", False))
+
+
+def use_sensitivity_const(cache) -> float:
+    return USE_SENSITIVITY_CONST_DISJOINT if disjoint_outputs(cache) else USE_SENSITIVITY_CONST
+
+
+def release_sensitivity(cache) -> float:
+    """L1-sensitivity of the pair of histograms of one candidate: the Laplace scale per bin is this times k / eps_H."""
+    return RELEASE_L1_DISJOINT if disjoint_outputs(cache) else RELEASE_L1
 
 
 @dataclass
@@ -128,11 +148,12 @@ class Result:
 
 def select_views(cache: StatsCache, tau: int, eps_P: float, rng: np.random.Generator,
                  N_public: int | None = None) -> tuple[np.ndarray, float]:
-    """Line 5 of Algorithm 1: one-shot top-tau over ``Use`` with Delta = 4 / N~ (Proposition 3.11)."""
+    """Line 5 of Algorithm 1: one-shot top-tau over ``Use`` with Delta = 4 / N~ (Proposition 3.11), or 2 / N~ for
+    disjoint outputs (Proposition 5.1)."""
     n_pub = cache.N if N_public is None else int(N_public)
     if n_pub > cache.N:
         raise ValueError("N_public must not exceed |D| (the bound needs N~ <= |D|)")
-    delta = USE_SENSITIVITY_CONST / n_pub
+    delta = use_sensitivity_const(cache) / n_pub
     return one_shot_top_k(cache.use, tau, delta, eps_P, rng), delta
 
 
@@ -148,6 +169,7 @@ def find_top_k_explanations(cache: StatsCache, retained: np.ndarray, *, k: int, 
     eps_i = eps_S / k
     eps_round_H = eps_H / k
     em_delta = 1.0 / (1.0 + gamma)
+    rel_l1 = release_sensitivity(cache)
     out: list[Explanation] = []
     for i in range(k):
         util = hd * np.power(lam, counts)[None, :]
@@ -160,9 +182,9 @@ def find_top_k_explanations(cache: StatsCache, retained: np.ndarray, *, k: int, 
         view, attr = int(retained[r]), attrs[a]
         n, h1, h2 = cache.histograms(view, attr)
         eps_rel = math.inf if noiseless else eps_round_H
-        if release == "pair":
-            nh1 = laplace_mechanism(h1, 2.0, eps_rel, rng)
-            nh2 = laplace_mechanism(h2, 2.0, eps_rel, rng)
+        if release == "pair":  # Laplace(2k / eps_H) per bin, or k / eps_H for disjoint outputs (Proposition 5.1)
+            nh1 = laplace_mechanism(h1, rel_l1, eps_rel, rng)
+            nh2 = laplace_mechanism(h2, rel_l1, eps_rel, rng)
         elif release == "diff":
             d = laplace_mechanism(h1 - h2, 1.0, eps_rel, rng)
             nh1, nh2 = d, np.zeros_like(d)

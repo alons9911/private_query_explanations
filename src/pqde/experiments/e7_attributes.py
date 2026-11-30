@@ -75,6 +75,8 @@ def run_runtime(cfg: dict, pairs: list[str] | None = None, base=None, quick: boo
     seed, timeout_s = int(d["seed"]), float(d["timeout_s"])
     timeout_reps = int(d.get("timeout_repeats", 3))
     n_orders = 2 if quick else int(e["orders"])
+    # the methods timed: defaults.runtime_methods, or e7.k7_methods for the run at k = 7 when the config sets them
+    point_list = e.get("k7_methods") if (k is not None and e.get("k7_methods")) else d.get("runtime_methods")
     pids = pairs or cfg.get("runtime_pairs", cfg["pairs"])
     rows, prev = resume_runs(EXP, raw_name, base, ("pair", "value"))
     save = Checkpoint(EXP, raw_name, base)
@@ -86,13 +88,15 @@ def run_runtime(cfg: dict, pairs: list[str] | None = None, base=None, quick: boo
             n_views = len(enumerate_views(pair.dataset))
             print(f"  E7t {ds_name}/{pid}: {len(pool)} attributes", flush=True)
             ms = sizes(pool, e)
+            if e.get("only_values"):  # one job per point (pqde run e7t --values M ...)
+                ms = [m for m in ms if str(m) in set(e["only_values"])]
             for m in (ms if not quick else [ms[0], ms[-1]]):
                 # runs measured before an interruption are kept; the point continues from its next run
                 done_reps, n_to = run_state(prev.get(point_key({"pair": pid, "value": m}, ("pair", "value")), []))
                 for r, order in enumerate(orders):
                     if r in done_reps:
                         continue
-                    methods = tuple(x for x in runtime_methods(False, d.get("runtime_methods")) if n_to.get(x, 0) < timeout_reps)
+                    methods = tuple(x for x in runtime_methods(False, point_list) if n_to.get(x, 0) < timeout_reps)
                     if not methods:
                         break
                     ds_m = replace(pair.dataset, explain_attrs=order[:m])
@@ -113,7 +117,7 @@ def run_runtime(cfg: dict, pairs: list[str] | None = None, base=None, quick: boo
                     save(rows)  # checkpoint (at most once a minute) after every run of the point
                 print(f"    |Attrs|={m}: " + "  ".join(
                     f"{x} {np.median([w['total_s'] for w in rows if w['pair'] == pid and w['value'] == m and w['method'] == x]):.3g}s"
-                    for x in runtime_methods(False, d.get("runtime_methods"))), flush=True)
+                    for x in runtime_methods(False, point_list)), flush=True)
                 save(rows, force=True)
     write_json(run_metadata(cfg, experiment="e7t" if k is None else f"e7t-k{k}", orders=n_orders, timeout_s=timeout_s),
                out_dir(EXP, base) / f"metadata_{raw_name}.json")
