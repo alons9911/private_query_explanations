@@ -90,3 +90,20 @@ attribute@k 0.75 (chance 0.38), coverage 0.32 against 0.15 for NonPrivOpt. The T
 privacy 0.79): without the exemptions, the synthetic Tax groups differ little in the remaining attributes, and the
 candidates score close to the resolution of the mechanism. At eps = 0.1 the contrasts keep 0.66 (refinements 0.36).
 Alpha sweep, contrasts: 0.71 at every alpha (flat), coverage 0.32; refinements unchanged.
+
+## 7. Alpha sweep, final (70 pairs, after the proxy reruns)
+Paired differences of the ApproxRatio of PEEQ against the default alpha = 0.01 (mean over pairs, standard error):
+
+| alpha | 0.001 | 0.003 | 0.03 | 0.1 | 1 |
+|---|---|---|---|---|---|
+| refinements (36) | +0.012 (0.006) | +0.015 (0.010) | -0.014 (0.008) | -0.039 (0.014) | -0.024 (0.009) |
+| contrasts (34) | +0.001 (0.002) | -0.002 (0.001) | +0.001 (0.002) | +0.007 (0.004) | +0.002 (0.004) |
+
+- Contrasts: flat. Refinements: flat on five datasets; the whole effect is on ACSIncome, and there on five of the ten
+  pairs (Q3C4-Q4C8), e.g. Q3C4 0.93 at the default, 0.84 at 0.03, 0.57 at 0.1 and 0.94 again at 1.
+- The explained views do not change in kind: their coverage (0.18 refinements, 0.32 contrasts) and their
+  representativeness measured at the default smoothing (0.90, 0.92) are flat in alpha.
+- The non-monotone pattern on ACSIncome suggests that as gamma_R = alpha N grows, usefulness moves from a ranking
+  by representativeness to a ranking by coverage alone; in between, the representativeness differences between
+  views shrink to the scale of the view stage's noise (fixed at 4/N~), so the stage separates the views less well.
+  This is an interpretation; no run isolates it.
