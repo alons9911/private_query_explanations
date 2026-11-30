@@ -280,3 +280,6 @@ point); dense sweeps; 22 runtime pairs; eps up to 20; E1 with 10 releases.
   as in the template; acmart.cls replaced by the pinned v2.19 (was v1.70) and the compatibility shim removed from
   main.tex. Same page breaks from p. 4 on (p. 1 holds about three more lines), 27 pages in the full version, no
   errors; the conference version still has 13 pages of body, as with v1.70.
+* 2026-11-30: Figure 2 (fig:candidates) keeps its single PDF with the panels (a) and (b); two empty subfigures with
+  \phantomsubcaption give the labels fig:candidates-a/-b, and Example 1.1 and the example in Section 3 cite
+  Figures 2a and 2b instead of "panel a/b". Same figure and page count; about one line of text moves from p. 2 to p. 3.
