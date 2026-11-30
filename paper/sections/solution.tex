@@ -64,7 +64,7 @@ The \emph{view stage} scores each view by its \emph{usefulness}, the product of 
 \end{equation}
 and privately retains the $\tau$ most useful views.
 The product requires a view to be both typical and well covered.
-It also keeps the sensitivity of the stage low (Section~\ref{subsec:dp-proof}), because the views on which smoothed representativeness is unstable are the small ones, and on those coverage is close to zero.
+% It also keeps the sensitivity of the stage low (Section~\ref{subsec:dp-proof}), because the views on which smoothed representativeness is unstable are the small ones, and on those coverage is close to zero.
 The \emph{explanation stage} then runs $k$ rounds over the candidates of the retained views only.
 In round $i$, it scores a candidate $c=(p,A)$ by
 \begin{equation}
@@ -74,8 +74,8 @@ In round $i$, it scores a candidate $c=(p,A)$ by
 where $S_{i-1}$ is the set of explanations released in the first $i-1$ rounds, privately selects one candidate, and releases its two noisy histograms.
 The factor $\DivS$ is determined by what was already released, so it does not inflate the sensitivity.
 The split reduces the number of candidates from $|\views|\cdot|\Attrs|$ to $\tau\cdot|\Attrs|$, from $10{,}520$ to $150$ in the running example, and no score multiplies a view-level measure by a candidate-level one.
-Its price is that the view stage ranks by usefulness, into which no interestingness score enters, so a view of moderate usefulness that hosts a very interesting explanation may be dropped.
-We do not bound this loss analytically, and Section~\ref{subsec:quality} measures it.
+Its price is that the view stage ranks by usefulness, into which no interestingness score enters, so a view of moderate usefulness that hosts a very interesting explanation may be dropped. Section~\ref{subsec:quality} measures this loss.
+% We do not bound this loss analytically, and Section~\ref{subsec:quality} measures it.
 
 \subsection{Explanation Generation}
 \label{subsec:explanation-generation}
@@ -141,7 +141,7 @@ With $\bar N=N$, the view stage is calibrated to $4/\bar N\approx8\cdot10^{-5}$,
 In one run, Algorithm~\ref{alg:main} retains $15$ of the $1{,}052$ views, among them the view $\texttt{education}=\texttt{Masters}$, which has a coverage of $0.068$ and a representativeness of $0.80$, and hence a usefulness of $0.054$, well above the noise.
 
 The first round of Algorithm~\ref{alg:topk} selects the Master's view with the attribute \texttt{occupation}, the candidate of Figure~\ref{fig:candidates}(a), and releases its two histograms with Laplace noise of scale $2k/\epsilon_H=30$.
-At this scale the large bars of an explanation remain legible and the small ones are dominated by the noise (see Figure~\ref{fig:case-a2})
+At this scale the large bars of an explanation remain legible and the small ones are dominated by the noise (see Figure~\ref{fig:case-a2}).
 %, as the release shown in Figure~\ref{fig:case-a2}
 %in Section~\ref{sec:usecase-results} illustrates.
 \added{The explanation then joins $\mathcal{E}_{\mathrm{out}}$}, so in the second round every candidate on \texttt{occupation} counts at half of its score, which moves the second explanation to a different attribute.
@@ -216,11 +216,18 @@ The view stage is $\epsilon_P$-differentially private by the guarantee of the on
 Every round of the explanation stage applies the exponential mechanism at sensitivity $1/(1+\gamma)$ and the Laplace mechanism to a pair of histograms of $L_1$-sensitivity $2$, and adaptive composition (Theorem~\ref{thm:sequential-composition}) adds the budgets up to~$\epsilon$.
 
 \added{\paratitle{Scope of the guarantee.}
-Theorem~\ref{thm:framework-dp} protects the presence of every individual in $D$ in everything that \sys{} releases, namely the selected views, the selected attributes and the noisy histograms.
+Theorem~\ref{thm:framework-dp} protects the presence of every individual in $D$ in everything that \sys{} releases.
+It treats as public the schema, the attribute domains, the views $\views$, the explanation and reference attributes, the parameters and $\bar N$, all fixed before $D$ is read.
+% , namely the selected views, the selected attributes and the noisy histograms.
 It treats as public the schema and the attribute domains, the view predicates $\views$, the explanation and reference attributes, the parameters, and the bound $\bar N$, all of which are fixed before $D$ is read.
 It also requires the two queries to be fixed independently of $D$, or $Q_2$ to be produced under differential privacy.
 This holds when the analyst writes $Q_2$, when $Q_2$ is computed from statistics that were already released under differential privacy, which is post-processing, and when a differentially private refinement mechanism produces $Q_2$.
 In the first two cases the guarantee is $\epsilon$, and when an $\epsilon_{\mathrm{ref}}$-differentially private mechanism produces $Q_2$, sequential composition (Theorem~\ref{thm:sequential-composition}) gives $\epsilon_{\mathrm{ref}}+\epsilon$ for the refined query and its explanations together.}
+\added{\paratitle{Scope of the guarantee.}
+Theorem~\ref{thm:framework-dp} protects the presence of every individual in $D$ in everything that \sys{} releases.
+It treats as public the schema, the attribute domains, the views $\views$, the explanation and reference attributes, the parameters and $\bar N$, all fixed before $D$ is read.
+It also requires $Q_2$ to be fixed independently of $D$, as when the analyst writes it or computes it from previously released DP statistics (post-processing), or to be produced by an $\epsilon_{\mathrm{ref}}$-DP refinement mechanism, in which case sequential composition (Theorem~\ref{thm:sequential-composition}) gives $\epsilon_{\mathrm{ref}}+\epsilon$ in total.}
+
 
 \paratitle{Complexity.}
 \label{subsec:complexity-analysis}
