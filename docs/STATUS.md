@@ -315,3 +315,4 @@ point); dense sweeps; 22 runtime pairs; eps up to 20; E1 with 10 releases.
   ct-22 ..mbs13JMFmXhHiU3qLd, cq-1 ..mZfwjb4dJEjqqkFVfV, cq-2 ..mZZPaXLH4CtniSDP1s, cq-3 ..mZ8KiKVFpuUrcuYAc1,
   cq-4 ..maCBuoFimxg2WHpXTQ, cq-5 ..mcjTQKnroLr5dPacHD (prefix session_01U646). Three more for the IPUMS-CPS
   refinements once the search is approved.
+* 2026-11-30: Tax XT1-XT3 stay as they are (user: option a; no special mention in the paper, they serve the experiments only).
