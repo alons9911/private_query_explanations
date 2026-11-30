@@ -337,6 +337,8 @@ Individual views rarely coincide, because many views are near-duplicates, such a
 Increasing $\tau$ raises the ApproxRatio toward that of \SingleStage{} and lowers the coverage toward that of \NonPrivOpt{} (Figure~\added{\ref{fig:params-tau}}), so $\tau$ sets the trade-off between score and coverage that Section~\ref{subsec:two-stages} leaves open.
 \added{The equal budget split is as good as any split that we tried (\ifpaper see the full version~\cite{fullversion}\else \Cref{app:exp-details}\fi).}
 Decreasing $\lambda$ raises the number of distinct attributes per release from $2.5$ to $4.9$ at no cost in ApproxRatio\added{ (Figure~\ref{fig:params-lambda})}, so $\lambda$ controls diversity almost for free.
+\added{The smoothing of representativeness hardly matters.
+With $\gamma_R=\alpha N$ for $\alpha$ from $0.001$ to $0.03$, the ApproxRatio stays within $0.01$ of its value at the default $\alpha=0.01$ on average and within $0.03$ on every dataset, and only larger values lower it, by at most $0.06$ (\ifpaper see the full version~\cite{fullversion}\else Figure~\ref{fig:alpha} in \Cref{app:exp-details}\fi).}
 
 \paratitle{More budget and more smoothing help up to the level of the noise-free algorithm.}
 The ApproxRatio rises steeply with $\epsilon$ up to $\epsilon=1$ and then levels off (Figure~\added{\ref{fig:quality-eps}}).

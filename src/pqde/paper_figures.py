@@ -926,3 +926,65 @@ def fig_split() -> Path:
     ax.tick_params(axis="both", pad=1.5)
     fig.tight_layout(pad=0.2)
     return _save(fig, "split")
+
+
+# ----------------------------------------------------------------------------- appendix: the alpha sweep
+
+DS_COLORS = {"adult": P.BLUE, "acsincome": P.ORANGE, "tax": P.AQUA, "compas": "#eda100", "law": "#e87ba4",
+             "meps": "#008300"}
+DS_MARKERS = {"adult": "o", "acsincome": "s", "tax": "^", "compas": "D", "law": "v", "meps": "P"}
+
+
+def fig_alpha() -> list[Path]:
+    """Appendix: the smoothing of representativeness, gamma_R = alpha * N, for alpha in {0.001, ..., 1} (user,
+    2026-11-30), PEEQ at the defaults, 40 runs per pair and alpha, refinements and contrasts together; means over the
+    runs of a pair, then over the pairs of a dataset.  Three subfigures: (a) ApproxRatio against NonPrivOpt by
+    dataset, (b) Rep of the explained views scored with the run's own alpha and with the default, (c) their coverage
+    by dataset.  From results_alpha/rescored/e8_alpha.csv (scripts/rescore_bruteforce.py)."""
+    a = pd.read_csv(ROOT / "results_alpha" / "rescored" / "e8_alpha.csv")
+    per = a.groupby(["dataset", "pair", "alpha"])[["ratio_BF", "rep_alpha", "rep_default", "cov"]].mean().reset_index()
+    xs = [0.001, 0.003, 0.01, 0.03, 0.1, 1]
+
+    def frame(ax, ylabel, ylim):
+        ax.set_xscale("log")
+        ax.set_xticks(xs)
+        ax.set_xticklabels(["0.001", "0.003", "0.01", "0.03", "0.1", "1"], rotation=30, ha="right",
+                           rotation_mode="anchor")
+        ax.xaxis.set_minor_formatter(NullFormatter())
+        ax.xaxis.set_minor_locator(matplotlib.ticker.NullLocator())
+        ax.axvspan(0.01 / 1.25, 0.01 * 1.25, color=P.MUTED, alpha=0.18, linewidth=0, zorder=0)
+        ax.set_ylim(*ylim)
+        ax.set_xlabel(r"$\alpha$ ($\gamma_R=\alpha N$)", labelpad=1)
+        ax.set_ylabel(ylabel, labelpad=1)
+        ax.tick_params(axis="both", pad=1.5)
+
+    def by_dataset(ax, col):
+        for ds in DS_ORDER:
+            s = per[per.dataset == ds].groupby("alpha")[col].mean()
+            ax.plot(s.index, s.values, color=DS_COLORS[ds], marker=DS_MARKERS[ds], markersize=3.2, linewidth=1.1,
+                    label=DS_TITLE[ds])
+
+    out = []
+    fig, ax = plt.subplots(figsize=(2.25, 1.6))
+    frame(ax, "ApproxRatio", (0, 1))
+    by_dataset(ax, "ratio_BF")
+    ax.legend(loc="lower center", ncol=2, fontsize=5.4, handlelength=1.6, columnspacing=0.8, borderaxespad=0.2)
+    fig.tight_layout(pad=0.2)
+    out.append(_save(fig, "alpha_ratio"))
+
+    fig, ax = plt.subplots(figsize=(2.25, 1.6))
+    frame(ax, "representativeness", (0, 1))
+    for col, color, mk, lab in (("rep_default", P.AQUA, "o", r"scored with the default $\alpha$"),
+                                ("rep_alpha", P.BLUE, "D", r"scored with the run's $\alpha$")):
+        s = per.groupby("alpha")[col].mean()
+        ax.plot(s.index, s.values, color=color, marker=mk, markersize=3.2, linewidth=1.1, label=lab)
+    ax.legend(loc="lower left", fontsize=5.6, handlelength=1.6, borderaxespad=0.2)
+    fig.tight_layout(pad=0.2)
+    out.append(_save(fig, "alpha_rep"))
+
+    fig, ax = plt.subplots(figsize=(2.25, 1.6))
+    frame(ax, "coverage", (0, 0.5))
+    by_dataset(ax, "cov")
+    fig.tight_layout(pad=0.2)
+    out.append(_save(fig, "alpha_cov"))
+    return out
