@@ -1,22 +1,25 @@
 #!/bin/sh
 # Redraws the chapter's figures into paper/figures/exp with the settings the paper uses.
-# Running time: RT_BASE (default results_preview; the full run replaces it; Healthcare is out, 2026-11-29). The
-# runtime grid also draws TopTauExhaustive (EXH_TOPTAU) from the supplementary run
-# TOPTAU (default results_toptau): its rows are added to a derived copy, results_fig/e4 (not committed).
+# Since 2026-11-30 (user) every figure is drawn on all 70 pairs, the 36 refinements and the 34 contrasts, from
+# results_all (scripts/merge_all_results.py), which already holds the ExhPEEQ (EXH_TOPTAU) rows of the running time.
+# Running time: RT_BASE (default results_all). TOPTAU (default empty): a supplementary run whose EXH_TOPTAU rows are
+# added to a derived copy, results_fig/e4 (not committed); only for an RT_BASE without them (e.g. results_full,
+# TOPTAU=results_toptau, the refinements alone).
 # runtime_grid.pdf: Adult, ACSIncome and COMPAS (chapter); runtime_grid_all.pdf: all six datasets (appendix).
-# Quality and view stage: results/ (the accuracy runs).
-# Usage: scripts/draw_chapter_figures.sh [quality|view_stage|runtime_grid|attrs|candidates ...]
-#        (default: quality view_stage runtime_grid attrs)
+# Quality, view stage, tau, lambda and the budget split: ACC (default results_all; results gives the 36 refinements).
+# Usage: scripts/draw_chapter_figures.sh [quality|view_stage|runtime_grid|attrs|params|split|alpha|candidates ...]
+#        (default: quality view_stage runtime_grid attrs params split)
 cd "$(dirname "$0")/.."
-RT_BASE=${RT_BASE:-results_preview}
-TOPTAU=${TOPTAU:-results_toptau}
-figs=${*:-quality view_stage runtime_grid attrs}
+RT_BASE=${RT_BASE:-results_all}
+TOPTAU=${TOPTAU:-}
+export PQDE_ACC_RESULTS=${ACC:-results_all}
+figs=${*:-quality view_stage runtime_grid attrs params split}
 RT_ENV="PQDE_RT_SWEEPS=k,data_fraction,view_fraction,tau PQDE_RT_SCALE=linear PQDE_RT_EXH_K_ONLY=1 PQDE_RT_SPLIT_K=1 PQDE_K7_METHOD=EXH_ALL"
 METHODS=PRIV_EXPL,OPT_PRIV_EXPL,B1,OPT,SINGLE_STAGE,EXH_ALL,EXH_NAIVE
 for f in $figs; do
   case $f in
     runtime_grid)
-      if [ -f "$TOPTAU/e4/raw/runtime.csv" ]; then
+      if [ -n "$TOPTAU" ] && [ -f "$TOPTAU/e4/raw/runtime.csv" ]; then
         rm -rf results_fig && mkdir -p results_fig/e4/raw && cp "$RT_BASE/e4/metadata.json" results_fig/e4/
         python3 - "$RT_BASE" "$TOPTAU" <<'PY'
 import sys, pandas as pd
@@ -35,6 +38,6 @@ PY
       env PQDE_RESULTS="$RT_BASE" PQDE_RT_METHODS=$METHODS $RT_ENV \
           PYTHONPATH=src python3 -c "from pqde import paper_figures as F; print(F.fig_attrs())" ;;
     *)
-      PYTHONPATH=src python3 -c "from pqde import paper_figures as F; print(F.fig_$f())" ;;
+      env PQDE_RESULTS="$PQDE_ACC_RESULTS" PYTHONPATH=src python3 -c "from pqde import paper_figures as F; print(F.fig_$f())" ;;
   esac
 done

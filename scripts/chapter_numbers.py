@@ -5,19 +5,26 @@ quoted in the text.  Means over the runs of a pair, then over the pairs of a dat
 pairs equally.
 
 Usage: python scripts/chapter_numbers.py
+       CN_BASE=results_all python scripts/chapter_numbers.py   (all 70 pairs, refinements and contrasts; also prints
+       the summary rows of each kind)
 """
 
 from __future__ import annotations
 
 import json
+import os
 
 import numpy as np
 import pandas as pd
 import yaml
 
-R = "results/rescored/"
+BASE = os.environ.get("CN_BASE", "results")
+R = BASE + "/rescored/"
 cfg = yaml.safe_load(open("configs/experiments.yaml"))
 PAIRS = list(cfg["pairs"])
+if BASE != "results":  # every pair of the directory (user, 2026-11-30: the 36 refinements and the 34 contrasts)
+    PAIRS = [p for p in pd.read_csv(R + "bf.csv").pair if p not in ("C4", "R6")]
+KIND = pd.read_csv(R + "bf.csv").set_index("pair").get("kind")
 ORDER = ["adult", "acsincome", "tax", "compas", "law", "meps"]
 bf = pd.read_csv(R + "bf.csv")[["pair", "dataset"]]
 bf = bf[bf.pair.isin(PAIRS)]
@@ -48,7 +55,8 @@ comp_1 = comp[np.isclose(comp.epsilon, 1)]
 ch = ds(pd.read_csv(R + "chance.csv")).set_index("pair").chance_attr_at_k
 rn = pd.read_csv(R + "review_numbers.csv").set_index("pair")
 rn = rn[rn.index.isin(PAIRS)]
-vp = pd.read_csv("results/e8/view_profile.csv")
+vp = pd.concat([pd.read_csv(f) for f in (["results/e8/view_profile.csv"] if BASE == "results" else
+                ["results/e8/view_profile.csv", "results_contrast/e8/view_profile.csv"])], ignore_index=True)
 vp = vp[vp.pair.isin(PAIRS)]
 
 T = pd.DataFrame({
@@ -66,6 +74,16 @@ T = pd.DataFrame({
 print("== Table 2 (quality at the defaults)")
 print(T.round(2).to_string())
 print("mean of the dataset means (PrivExpl):", round(T.loc[ORDER, "PrivExpl"].mean(), 3))
+if KIND is not None and BASE != "results":  # the summary rows of each kind
+    cols = {"PrivExpl": per_pair(e2_1, "ratio_BF"), "B1": per_pair(b1_1, "ratio_BF"),
+            "Single": per_pair(comp_1[comp_1.method == "SingleStage"], "ratio_BF"),
+            "Random": per_pair(comp_1[comp_1.method == "Random"], "ratio_BF"), "attr": per_pair(e2_1, "attr_at_k_BF"),
+            "chance": ch[ch.index.isin(PAIRS)], "cov": rn.cov_PrivExpl,
+            "cov_Single": vp[vp.set == "SingleStage"].set_index("pair").coverage, "cov_BF": rn.cov_BF}
+    K = pd.DataFrame(cols)
+    K["cost"] = K.PrivExpl / K.B1
+    K["kind"] = KIND.reindex(K.index)
+    print("by kind:\n", K.groupby("kind").mean(numeric_only=True).round(3).to_string())
 print("pairs per dataset:", DS.value_counts().reindex(ORDER).to_dict(), "total", len(DS))
 
 
@@ -99,7 +117,7 @@ e6 = ds(pd.read_csv(R + "e6.csv"))
 print("gamma:", " & ".join(f"{v:.2f}" for v in row(e6, "value")))
 lam = ds(pd.read_csv(R + "e8_lambda.csv"))
 print("lambda ApproxRatio:", " & ".join(f"{v:.2f}" for v in row(lam, "lam")))
-raw_lam = pd.read_csv("results/e8/raw/lambda.csv")
+raw_lam = pd.read_csv(BASE + "/e8/raw/lambda.csv")
 raw_lam = raw_lam[raw_lam.pair.isin(PAIRS)]
 print("lambda distinct attrs:", " & ".join(f"{v:.1f}" for v in raw_lam.groupby("lam").apply(lambda x: x.groupby("pair").distinct_attrs.mean().mean())))
 
@@ -108,14 +126,14 @@ pp = pd.DataFrame({"priv": per_pair(e2_1, "ratio_BF"), "b1": per_pair(b1_1, "rat
 pp["ds"] = DS.reindex(pp.index)
 print("PrivExpl per pair (lowest 6):", pp.sort_values("priv").head(6).round(2).to_dict("index"))
 print("noise cost (B1 - PrivExpl) largest:", (pp.b1 - pp.priv).sort_values(ascending=False).head(6).round(2).to_dict())
-vs = pd.read_csv("results/e3/raw/view_stage.csv")
+vs = pd.read_csv(BASE + "/e3/raw/view_stage.csv")
 vs = vs[vs.pair.isin(PAIRS)]
 o = vs[np.isclose(vs.eps_P, 1 / 3, atol=1e-3)]
 print("view overlap at eps_P=1/3 by dataset:", o.groupby("dataset").overlap.mean().reindex(ORDER).round(2).to_dict())
 print("view overlap at eps_P=1/3 lowest pairs:", o.groupby("pair").overlap.mean().sort_values().head(5).round(2).to_dict())
 print("view overlap at eps_P=0.1 (all):", round(vs[np.isclose(vs.eps_P, 0.1)].groupby("pair").overlap.mean().mean(), 2))
 # precision@k against BF at eps = 1
-raw2 = pd.read_csv("results/e2/raw/trials.csv")
+raw2 = pd.read_csv(BASE + "/e2/raw/trials.csv", low_memory=False)
 raw2 = raw2[np.isclose(raw2.epsilon, 1) & raw2.pair.isin(PAIRS)]
 bfs = pd.read_csv(R + "bf.csv").set_index("pair").BF
 prec = raw2.assign(p=[len({tuple(x) for x in json.loads(s)} & {tuple(x) for x in json.loads(bfs[pid])}) / 5

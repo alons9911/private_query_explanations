@@ -1,0 +1,69 @@
+== Table 2 (quality at the defaults)
+           PrivExpl    B1  Single  Random  attr  chance  attr_Single   cov  cov_Single  cov_BF
+dataset                                                                                       
+adult          0.81  0.85    0.99    0.07  0.85    0.36         0.96  0.31        0.24    0.25
+acsincome      0.61  0.70    0.92    0.19  0.71    0.37         0.89  0.18        0.03    0.03
+tax            0.52  0.59    0.89    0.04  0.72    0.27         0.84  0.31        0.08    0.08
+compas         0.68  0.75    0.93    0.15  0.74    0.35         0.84  0.34        0.19    0.24
+law            0.73  0.82    0.89    0.14  0.79    0.44         0.86  0.27        0.15    0.15
+meps           0.66  0.85    0.83    0.18  0.73    0.41         0.87  0.19        0.08    0.10
+all            0.67  0.75    0.92    0.14  0.75    0.37         0.88  0.25        0.12    0.12
+mean of the dataset means (PrivExpl): 0.67
+by kind:
+             PrivExpl     B1  Single  Random   attr  chance    cov  cov_Single  cov_BF   cost
+kind                                                                                        
+contrast       0.710  0.784   0.916   0.208  0.746   0.378  0.322       0.164   0.146  0.898
+refinement     0.624  0.722   0.915   0.077  0.754   0.358  0.182       0.091   0.104  0.881
+pairs per dataset: {'adult': 12, 'acsincome': 25, 'tax': 7, 'compas': 9, 'law': 8, 'meps': 9} total 70
+
+== Table 3 rows (mean over the pairs)
+tau ApproxRatio: 0.55 & 0.62 & 0.67 & 0.74 & 0.77 & 0.80 & 0.84 & 0.86 & 0.88 & 0.89
+tau=all by dataset: {'adult': 0.981, 'acsincome': 0.89, 'tax': 0.862, 'compas': 0.913, 'law': 0.858, 'meps': 0.76}
+tau coverage:    0.33 & 0.28 & 0.25 & 0.19 & 0.17 & 0.15 & 0.14 & 0.13 & 0.13 & 0.13
+split: {'0.05/0.60/0.35': 0.605, '0.10/0.55/0.35': 0.64, '0.20/0.40/0.40': 0.663, '0.33/0.33/0.33': 0.672, '0.50/0.25/0.25': 0.665}
+eps rule: 0.51 & 0.57 & 0.64 & 0.67 & 0.68 & 0.69 & 0.69 & 0.69
+eps fixed gamma: 0.34 & 0.44 & 0.58 & 0.67 & 0.72 & 0.75 & 0.75 & 0.75
+gamma: 0.33 & 0.38 & 0.45 & 0.55 & 0.67 & 0.72 & 0.71 & 0.67
+lambda ApproxRatio: 0.66 & 0.66 & 0.67 & 0.68 & 0.68
+lambda distinct attrs: 4.8 & 4.6 & 4.1 & 3.2 & 2.1
+
+== text numbers
+PrivExpl per pair (lowest 6): {'A1': {'priv': 0.18, 'b1': 0.22, 'ds': 'adult'}, 'XS13': {'priv': 0.22, 'b1': 0.29, 'ds': 'acsincome'}, 'ACS_Q4C7': {'priv': 0.26, 'b1': 0.28, 'ds': 'acsincome'}, 'ACS_Q3C6': {'priv': 0.29, 'b1': 0.67, 'ds': 'acsincome'}, 'CO5': {'priv': 0.29, 'b1': 0.38, 'ds': 'compas'}, 'ACS_Q2C3': {'priv': 0.34, 'b1': 0.36, 'ds': 'acsincome'}}
+noise cost (B1 - PrivExpl) largest: {'ACS_Q3C5': 0.65, 'ACS_Q4C8': 0.5, 'ACS_Q3C6': 0.39, 'M5': 0.33, 'M2': 0.3, 'M4': 0.28}
+view overlap at eps_P=1/3 by dataset: {'adult': 0.94, 'acsincome': 0.96, 'tax': 0.96, 'compas': 0.85, 'law': 0.9, 'meps': 0.84}
+view overlap at eps_P=1/3 lowest pairs: {'M4': 0.49, 'M5': 0.65, 'A2': 0.68, 'CO5': 0.74, 'ACS_Q3C5': 0.74}
+view overlap at eps_P=0.1 (all): 0.72
+precision@k: mean 0.12 by dataset {'adult': 0.34, 'acsincome': 0.05, 'tax': 0.06, 'compas': 0.14, 'law': 0.09, 'meps': 0.08, 'all': 0.12}
+attr below chance: {'adult': False, 'acsincome': False, 'tax': False, 'compas': False, 'law': False, 'meps': False, 'all': False}
+eps by dataset:
+ epsilon    0.1   0.2   0.5   1.0   2.0   5.0   10.0  20.0
+dataset                                                  
+acsincome  0.53  0.55  0.59  0.61  0.63  0.64  0.64  0.65
+adult      0.62  0.71  0.78  0.81  0.81  0.81  0.81  0.81
+compas     0.46  0.59  0.67  0.68  0.69  0.69  0.69  0.69
+law        0.44  0.56  0.69  0.73  0.74  0.75  0.75  0.75
+meps       0.41  0.50  0.60  0.66  0.69  0.72  0.73  0.74
+tax        0.46  0.50  0.52  0.52  0.53  0.53  0.53  0.53
+SingleStage by eps:
+ epsilon    0.1   0.2   0.5   1.0   2.0   5.0   10.0  20.0
+dataset                                                  
+acsincome  0.76  0.83  0.89  0.92  0.93  0.92  0.91  0.89
+adult      0.88  0.95  0.98  0.99  0.98  0.95  0.91  0.86
+compas     0.64  0.79  0.91  0.93  0.93  0.89  0.86  0.81
+law        0.62  0.78  0.86  0.89  0.89  0.86  0.84  0.81
+meps       0.53  0.63  0.76  0.83  0.85  0.85  0.84  0.82
+tax        0.69  0.78  0.86  0.89  0.90  0.91  0.91  0.91
+gamma by dataset:
+ value      0.00   0.03   0.10   0.30   1.00   3.00   10.00  30.00
+dataset                                                          
+acsincome   0.29   0.35   0.43   0.52   0.61   0.66   0.67   0.66
+adult       0.39   0.47   0.58   0.71   0.81   0.83   0.80   0.76
+compas      0.36   0.39   0.44   0.55   0.69   0.74   0.72   0.68
+law         0.43   0.46   0.50   0.60   0.74   0.77   0.74   0.60
+meps        0.36   0.37   0.40   0.47   0.67   0.80   0.81   0.74
+tax         0.17   0.23   0.35   0.44   0.52   0.56   0.56   0.52
+median bin support: {'adult': 1116.0, 'acsincome': 21628.0, 'tax': 1876.0, 'compas': 676.0, 'law': 617.0, 'meps': 1659.0}
+best HD of exact top-tau (median): {'adult': 5.0, 'acsincome': 6.96, 'tax': 6.06, 'compas': 1.94, 'law': 2.41, 'meps': 1.37}
+E7 ApproxRatio first->last: {'adult': (np.float64(0.76), np.float64(0.75)), 'acsincome': (np.float64(0.6), np.float64(0.66)), 'tax': (np.float64(0.4), np.float64(0.75)), 'compas': (np.float64(0.61), np.float64(0.59)), 'law': (np.float64(0.69), np.float64(0.78)), 'meps': (np.float64(0.63), np.float64(0.72))}
+E7 attribute@k first->last: {'adult': (np.float64(0.91), np.float64(0.83)), 'acsincome': (np.float64(0.91), np.float64(0.86)), 'tax': (np.float64(0.87), np.float64(0.89)), 'compas': (np.float64(0.9), np.float64(0.77)), 'law': (np.float64(0.91), np.float64(0.82)), 'meps': (np.float64(0.88), np.float64(0.61))}
+E7 fixed gamma max |diff|: 0.144

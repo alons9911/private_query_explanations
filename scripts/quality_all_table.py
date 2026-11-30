@@ -26,7 +26,7 @@ SRC = {"OptPEEQ": "PEEQ", "TopKExhaustive": "ExhaustiveAll", "FullExhaustive": "
 MACRO = {"PEEQ": r"\sys{}", "OptPEEQ": r"\BatchPEEQ{}", "NonPrivate": r"\NonPrivPEEQ{}", "TopTauExhaustive": r"\ExhPEEQ{}",
          "SingleStage": r"\SingleStage{}", "Random": r"\RandomExpl{}", "OPT": r"\NonPrivOpt{}", "TopKExhaustive": r"\ExhTopK{}",
          "FullExhaustive": r"\ExhAll{}"}
-q = pd.read_csv("results/rescored/quality_all.csv")
+q = pd.read_csv(__import__("os").environ.get("QA_CSV", "results/rescored/quality_all.csv"))
 for m in M:
     s = SRC.get(m, m)
     q[f"vsnpp_{m}"] = q[f"ratio_{s}"] / q.ratio_NonPrivate  # per pair, as the chapter's column

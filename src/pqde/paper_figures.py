@@ -426,11 +426,20 @@ def fig_runtime_methods() -> Path:
 
 # ----------------------------------------------------------------------------- E7: |Attrs|
 
+def _common_range(df: pd.DataFrame, x: str = "value") -> pd.DataFrame:
+    """Keep the values of ``x`` (|Attrs|) that every pair of a dataset reaches.  The contrasts have one or two
+    explanation attributes fewer than the refinements of their dataset (the grouping attribute and its proxies are
+    excluded), so past their largest |Attrs| a mean over the pairs would average the refinements alone and jump
+    (user, 2026-11-30)."""
+    top = df.groupby(["dataset", "pair"])[x].max().groupby(level=0).min()
+    return df[df[x] <= df.dataset.map(top)]
+
+
 def fig_attrs() -> Path:
     """Top: end-to-end time against |Attrs| (median of the 10 runs, one per attribute order, mean over
     the runtime pairs). Bottom: accuracy against |Attrs| (40 runs per point, mean over all pairs)."""
-    rt = _drop(pd.read_csv(RES / "e7" / "raw" / "runtime.csv"))
-    acc = _rescored("e7")
+    rt = _common_range(_drop(pd.read_csv(RES / "e7" / "raw" / "runtime.csv")))
+    acc = _common_range(_rescored("e7"))
     limit = 1800.0
     per = rt.groupby(["dataset", "pair", "value", "method"], as_index=False).agg(
         total_s=("total_s", "median"), timeout=("timeout", "max"))
@@ -443,7 +452,7 @@ def fig_attrs() -> Path:
     k7_path = RES / "e7" / "raw" / "runtime_k7.csv"
     k7 = None
     if k7_path.exists():  # B2 at k = 7, where its search grows fastest with |Attrs|
-        r7 = _drop(pd.read_csv(k7_path))
+        r7 = _common_range(_drop(pd.read_csv(k7_path)))
         k7m = os.environ.get("PQDE_K7_METHOD", "B2")  # the exhaustive search drawn at k = 7
         r7 = r7[r7.method == k7m].groupby(["dataset", "pair", "value"], as_index=False).agg(
             total_s=("total_s", "median"), timeout=("timeout", "max"))
@@ -820,6 +829,20 @@ def fig_candidates(seed: int = 0, max_bins: int = 6) -> Path:
 
 # ----------------------------------------------------------------------------- parameters (replaces Table tab:params)
 
+def _acc_root() -> Path:
+    """The results directory of the accuracy runs (PQDE_ACC_RESULTS, default results)."""
+    return ROOT / os.environ.get("PQDE_ACC_RESULTS", "results")
+
+
+def _acc_pairs() -> list[str]:
+    """The pairs of the accuracy figures: those of configs/experiments.yaml for results/, every pair of the
+    directory otherwise (results_all: the 36 refinements and the 34 contrasts; user, 2026-11-30)."""
+    import yaml
+    if os.environ.get("PQDE_ACC_RESULTS", "results") == "results":
+        return list(yaml.safe_load((ROOT / "configs" / "experiments.yaml").read_text())["pairs"])
+    return [p for p in pd.read_csv(_acc_root() / "rescored" / "bf.csv").pair if p not in EXCLUDE]
+
+
 def _pair_means(df: pd.DataFrame, key: str, col: str, pairs: list[str]) -> pd.Series:
     """Mean over the pairs of the per-pair mean of ``col`` at each value of ``key``."""
     d = df[df.pair.isin(pairs)]
@@ -828,11 +851,10 @@ def _pair_means(df: pd.DataFrame, key: str, col: str, pairs: list[str]) -> pd.Se
 
 def fig_params() -> list[Path]:
     """The two parameters that Figure 5 does not cover (user, 2026-11-29: instead of the parameter table), mean over
-    the 36 pairs: (a) tau, ApproxRatio (left axis) and coverage (right axis), with tau = all at the right end;
+    the pairs of _acc_pairs() (the 36 refinements, or all 70 pairs with PQDE_ACC_RESULTS=results_all): (a) tau, ApproxRatio (left axis) and coverage (right axis), with tau = all at the right end;
     (b) lambda, the number of distinct explanation attributes per release (at most k = 5)."""
-    import yaml
-    pairs = list(yaml.safe_load((ROOT / "configs" / "experiments.yaml").read_text())["pairs"])
-    R = ROOT / "results" / "rescored"
+    pairs = _acc_pairs()
+    R = _acc_root() / "rescored"
     cols = [5, 10, 15, 30, 60, 120, 250, 500, 1000]
     x_all = 2000  # where tau = all is drawn
 
@@ -862,7 +884,7 @@ def fig_params() -> list[Path]:
     ax.set_ylabel("ApproxRatio", color=P.BLUE, labelpad=1)
     ax2.set_ylabel("coverage", color=P.ORANGE, labelpad=2)
     ax.set_ylim(0.4, 0.95)
-    ax2.set_ylim(0.08, 0.26)
+    ax2.set_ylim(0.08, max(0.26, round(max(cov) + 0.025, 2)))  # 0.35 on all 70 pairs (coverage 0.33 at tau = 5)
     ax.tick_params(axis="y", colors=P.BLUE, pad=1)
     ax2.tick_params(axis="y", colors=P.ORANGE, pad=1)
     ax.tick_params(axis="x", pad=1.5)
@@ -873,7 +895,7 @@ def fig_params() -> list[Path]:
     fig.tight_layout(pad=0.2)
     out.append(_save(fig, "params_tau"))
     # (b) lambda: ApproxRatio (left, as in (a)) and distinct attributes (right); same left scale as (a)
-    raw = pd.read_csv(ROOT / "results" / "e8" / "raw" / "lambda.csv")
+    raw = pd.read_csv(_acc_root() / "e8" / "raw" / "lambda.csv")
     da = _pair_means(raw, "lam", "distinct_attrs", pairs)
     lam = pd.read_csv(R / "e8_lambda.csv")
     arl = _pair_means(lam, "lam", "ratio_BF", pairs)
@@ -905,10 +927,9 @@ def fig_params() -> list[Path]:
 
 def fig_split() -> Path:
     """Appendix: ApproxRatio against the share of the budget that goes to the view stage (eps_P / eps, the splits
-    of Experiment E3), mean over the 36 pairs; the default (1/3) shaded (user, 2026-11-29: the split in the appendix)."""
-    import yaml
-    pairs = list(yaml.safe_load((ROOT / "configs" / "experiments.yaml").read_text())["pairs"])
-    e3 = pd.read_csv(ROOT / "results" / "rescored" / "e3.csv")
+    of Experiment E3), mean over the pairs of _acc_pairs(); the default (1/3) shaded (user, 2026-11-29: the split in the appendix)."""
+    pairs = _acc_pairs()
+    e3 = pd.read_csv(_acc_root() / "rescored" / "e3.csv")
     m = _pair_means(e3, "split", "ratio_BF", pairs)
     xs = [float(k.split("/")[0]) for k in m.index]
     order = np.argsort(xs)

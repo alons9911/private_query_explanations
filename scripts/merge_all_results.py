@@ -15,7 +15,8 @@ Sources (none is changed):
 Every CSV under raw/ and rescored/ is concatenated across the sources, with a column ``kind`` (refinement or
 contrast, from configs/pairs.yaml) after ``pair``; the refinement rows are restricted to the pairs of
 configs/experiments.yaml, and IPUMS-CPS (I1-I17) never enters.  The per-pair reports of E1 (case studies and the
-first release of every pair) are copied to <out>/e1/<pair>/.  <out>/README.md lists the files with their row and
+first release of every pair) are copied to <out>/e1/<pair>/, the metadata of E4 and E7 (time limit) from results_full,
+and the view-stage summary (E3, mean overlap per pair and eps_P) is written to <out>/e3/view_stage_summary.csv.  <out>/README.md lists the files with their row and
 pair counts.
 
 Usage: python scripts/merge_all_results.py [--out results_all]
@@ -51,7 +52,8 @@ def is_runtime(rel: str) -> bool:
 
 # (source directory, which files to take, filter on the pairs, filter on the rows)
 SOURCES = [
-    ("results", lambda rel: not is_runtime(rel), lambda p: p in REFINEMENTS),
+    # quality_all.csv is a summary, rebuilt on all pairs by QA_BASE=results_all scripts/quality_all_methods.py
+    ("results", lambda rel: not is_runtime(rel) and rel != "rescored/quality_all.csv", lambda p: p in REFINEMENTS),
     ("results_full", is_runtime, lambda p: p in REFINEMENTS),
     ("results_toptau", lambda rel: rel == "e4/raw/runtime.csv", lambda p: p in REFINEMENTS),
     ("results_contrast", lambda rel: True, lambda p: kind(p) == "contrast"),
@@ -92,6 +94,15 @@ for rel, dfs in sorted(parts.items()):
     n = df.groupby("kind").pair.nunique()
     lines.append(f"| {rel} | {len(df)} | {n.get('refinement', 0)} | {n.get('contrast', 0)} |")
     print(f"{rel}: {len(df)} rows, refinement pairs {n.get('refinement', 0)}, contrast pairs {n.get('contrast', 0)}")
+
+# metadata the figure code reads (the time limit of the runs), and the summary of the view stage (E3)
+for src, rel in (("results_full", "e4/metadata.json"), ("results_full", "e7/metadata_runtime.json"),
+                 ("results_full", "e7/metadata_runtime_k7.json")):
+    if (ROOT / src / rel).exists():
+        shutil.copy(ROOT / src / rel, OUT / rel)
+vs = pd.read_csv(OUT / "e3" / "raw" / "view_stage.csv")
+vs.groupby(["dataset", "pair", "eps_P"], as_index=False)[["overlap", "lowest_use_over_tau_th"]].mean().to_csv(
+    OUT / "e3" / "view_stage_summary.csv", index=False)
 
 # E1: one directory per pair (report.json and the drawn release), and the merged summary
 summ = []

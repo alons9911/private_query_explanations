@@ -1,0 +1,11 @@
+PEEQ vs NonPrivPEEQ at the defaults, |ratio - 1| per pair: max 0.009, median 0.001
+  pairs above 2%: {}
+EXH_ALL: first k with a timeout on some pair {'adult': 8.0, 'acsincome': 8.0, 'tax': 8.0, 'compas': 8.0, 'law': 8.0, 'meps': 8.0}; on every pair {'adult': 8.0, 'acsincome': 8.0, 'tax': 8.0, 'compas': 8.0, 'law': 10.0, 'meps': 8.0}
+EXH_TOPTAU: first k with a timeout on some pair {'adult': 6.0, 'acsincome': 6.0, 'tax': 6.0, 'compas': 6.0, 'law': 6.0, 'meps': 6.0}; on every pair {'adult': 6.0, 'acsincome': 6.0, 'tax': 6.0, 'compas': 6.0, 'law': 7.0, 'meps': 6.0}
+EXH_NAIVE: first k with a timeout on some pair {'adult': 3.0, 'acsincome': 3.0, 'tax': 3.0, 'compas': 3.0, 'law': 3.0, 'meps': 3.0}; on every pair {'adult': 3.0, 'acsincome': 3.0, 'tax': 3.0, 'compas': 4.0, 'law': 4.0, 'meps': 3.0}
+default gamma over the pairs: 135.0-150.3 {'min': {'contrast': 135.0, 'refinement': 143.6}, 'max': {'contrast': 147.2, 'refinement': 150.3}}
+ACSIncome refinements: share of explanations on POBP or ST 0.00 (2000 explanations)
+ACSIncome contrasts: share of explanations on POBP or ST 0.00 (3000 explanations)
+ACSIncome all: share of explanations on POBP or ST 0.00 (5000 explanations)
+E7 ApproxRatio over the common range, first -> last: {'adult': (np.float64(0.76), np.float64(0.83), 11), 'acsincome': (np.float64(0.6), np.float64(0.75), 10), 'tax': (np.float64(0.4), np.float64(0.76), 7), 'compas': (np.float64(0.61), np.float64(0.69), 12), 'law': (np.float64(0.69), np.float64(0.72), 7), 'meps': (np.float64(0.63), np.float64(0.69), 13)}
+E7 lowest point below the first (largest drop along the curve): {'adult': np.float64(0.001), 'acsincome': np.float64(0.0), 'tax': np.float64(0.0), 'compas': np.float64(0.033), 'law': np.float64(0.014), 'meps': np.float64(0.016)}

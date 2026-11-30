@@ -9,7 +9,12 @@ coverage is its expectation: the mean Cov over all candidates.  Writes results/r
 and paper/sections/quality_all_table.tex (appendix; copy in docs/table2_all_methods.tex).
 
 Usage: python scripts/quality_all_methods.py
+       QA_BASE=results_all python scripts/quality_all_methods.py   (every pair of results_all/rescored/bf.csv, the 36
+       refinements and the 34 contrasts; view profiles from QA_VIEW_PROFILES, comma-separated, default
+       results/e8/view_profile.csv,results_contrast/e8/view_profile.csv; writes results_all/rescored/quality_all.csv
+       and the appendix table to QA_TABLE_OUT, default paper/sections/quality_all_table.tex)
 """
+import os
 import sys
 from collections import Counter
 from pathlib import Path
@@ -27,10 +32,13 @@ from pqde.stats import build_cache  # noqa: E402
 from pqde.views import enumerate_views  # noqa: E402
 
 cfg = yaml.safe_load(open("configs/experiments.yaml"))
+BASE = os.environ.get("QA_BASE", "results")
 d, PAIRS = cfg["defaults"], list(cfg["pairs"])
+if BASE != "results":  # all pairs of that results directory (user, 2026-11-30: refinements and contrasts)
+    PAIRS = [p for p in pd.read_csv(Path(BASE) / "rescored" / "bf.csv").pair if p not in ("C4", "R6")]
 ORDER = ["adult", "acsincome", "tax", "compas", "law", "meps"]
 TITLE = {"adult": "Adult", "acsincome": "ACSIncome", "tax": "Tax", "compas": "COMPAS", "law": "Law Students", "meps": "MEPS"}
-R = Path("results/rescored")
+R = Path(BASE) / "rescored"
 
 
 def attr_at_k(sel, ref, k):
@@ -50,7 +58,7 @@ for pid in PAIRS:
     f_opt = objective(c, opt, lam, g)
     sets = {"NonPrivate": b1(c, prm).selections, "TopTauExhaustive": b2(c, prm, g),
             "ExhaustiveAll": b2(c, prm, g, pool="all"), "OPT": opt}
-    row = {"pair": pid, "dataset": p.dataset.name}
+    row = {"pair": pid, "dataset": p.dataset.name, "kind": p.kind if hasattr(p, "kind") else None}
     for m, sel in sets.items():
         row[f"ratio_{m}"] = objective(c, sel, lam, g) / f_opt
         row[f"attr_{m}"] = attr_at_k(sel, opt, k)
@@ -66,7 +74,9 @@ Q = pd.DataFrame(rows)
 e2 = pd.read_csv(R / "e2.csv"); e2 = e2[e2.pair.isin(PAIRS) & np.isclose(e2.epsilon, 1)]
 comp = pd.read_csv(R / "e8_competitors.csv"); comp = comp[comp.pair.isin(PAIRS) & np.isclose(comp.epsilon, 1)]
 rn = pd.read_csv(R / "review_numbers.csv").set_index("pair")
-vp = pd.read_csv("results/e8/view_profile.csv")
+VP = os.environ.get("QA_VIEW_PROFILES", "results/e8/view_profile.csv" if BASE == "results"
+                    else "results/e8/view_profile.csv,results_contrast/e8/view_profile.csv")
+vp = pd.concat([pd.read_csv(f) for f in VP.split(",")], ignore_index=True)
 ch = pd.read_csv(R / "chance.csv").set_index("pair").chance_attr_at_k
 Q = Q.set_index("pair")
 Q["ratio_PEEQ"] = e2.groupby("pair").ratio_BF.mean()
@@ -78,6 +88,8 @@ for m in ("SingleStage", "Random"):
     Q[f"attr_{m}"] = x.groupby("pair").attr_at_k_BF.mean()
 Q["cov_SingleStage"] = vp[vp.set == "SingleStage"].set_index("pair").coverage
 Q["chance"] = ch
+if "kind" in rn:  # results_all: the kind of each pair from review_numbers.csv
+    Q["kind"] = rn.kind.reindex(Q.index)
 Q.to_csv(R / "quality_all.csv")
 M = ["PEEQ", "OptPEEQ", "NonPrivate", "TopTauExhaustive", "SingleStage", "Random", "OPT", "TopKExhaustive", "FullExhaustive"]
 SRC = {"OptPEEQ": "PEEQ", "TopKExhaustive": "ExhaustiveAll", "FullExhaustive": "ExhaustiveAll"}
@@ -90,5 +102,6 @@ print("TopTauExhaustive vs NonPrivate, max |ratio diff|:", float((Q.ratio_TopTau
 # the appendix table (every metric, coloured relative to PEEQ, private methods first) is written by
 # scripts/quality_all_table.py from results/rescored/quality_all.csv (user, 2026-11-29)
 import subprocess  # noqa: E402
-subprocess.run([sys.executable, "scripts/quality_all_table.py", "relative", "paper/sections/quality_all_table.tex", "group"],
-               check=True)
+subprocess.run([sys.executable, "scripts/quality_all_table.py", "relative",
+                os.environ.get("QA_TABLE_OUT", "paper/sections/quality_all_table.tex"), "group"],
+               check=True, env={**os.environ, "QA_CSV": str(R / "quality_all.csv")})

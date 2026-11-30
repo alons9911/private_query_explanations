@@ -2,7 +2,7 @@
 \begin{table*}[t]
 \centering
 \scriptsize
-\caption{The 36 query pairs of the experiments, by dataset, with the aggregate that every query of a dataset computes and the selection predicates of the two queries of each pair. Bold: the case studies of Section~\ref{sec:usecase-results}. ACS codes are shown by name; \texttt{SCHL} 16 = high-school diploma, 19 = some college, 21 = bachelor's, 22 = master's, 23 = professional degree.}
+\caption{The 36 refinements of the experiments, by dataset, with the aggregate that every query of a dataset computes and the selection predicates of the two queries of each pair. Bold: the case studies of Section~\ref{sec:usecase-results}. ACS codes are shown by name; \texttt{SCHL} 16 = high-school diploma, 19 = some college, 21 = bachelor's, 22 = master's, 23 = professional degree.}
 \label{tab:pairs}
 \setlength{\tabcolsep}{3pt}
 \renewcommand{\arraystretch}{1.08}
@@ -57,6 +57,66 @@ M2 & \texttt{TOTEXP$\,\ge\,$5000 $\wedge$ HIBPDX = yes} & \texttt{TOTEXP$\,\ge\,
 M3 & \texttt{HIBPDX = yes $\wedge$ INSCOV = public only} & \texttt{HIBPDX = yes $\wedge$ INSCOV IN (private, public only)} & $\ge$44\% \texttt{SEX = M} \\
 M4 & \texttt{UTILIZATION$\,\ge\,$10 $\wedge$ RTHLTH IN (fair, poor)} & \texttt{UTILIZATION$\,\ge\,$4 $\wedge$ RTHLTH IN (fair, poor)} & $\ge$50\% \texttt{RACE IN (Black, Hispanic)} \\
 M5 & \texttt{TOTEXP$\,\ge\,$5000 $\wedge$ INSCOV = public only} & \texttt{TOTEXP$\,\ge\,$2019 $\wedge$ INSCOV = public only} & $\ge$35\% \texttt{AGE$\,<\,$45} \\
+\bottomrule
+\end{tabularx}
+\end{table*}
+
+\begin{table*}[t]
+\centering
+\scriptsize
+\caption{The 34 contrasts between groups of the experiments, by dataset, with the selection predicates of the two queries, whose outputs are disjoint. Every query of a dataset computes the aggregate of Table~\ref{tab:pairs}. The attribute of the two predicates is excluded from the views and the explanation attributes, together with the attributes that the schema derives from it or that determine it: \texttt{relationship} for \texttt{gender} and \texttt{maritalStatus} in Adult, \texttt{RELP} and \texttt{MAR} for each other in ACSIncome, and the exemptions in Tax. Bold: the case study of Section~\ref{sec:usecase-results}. \texttt{SCHL} codes as in Table~\ref{tab:pairs}, and 17 = GED.}
+\label{tab:pairs-contrasts}
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.08}
+\begin{tabularx}{\textwidth}{@{}l>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X@{}}
+\toprule
+ID & Selection predicate of $Q_1$ & Selection predicate of $Q_2$\\
+\midrule
+\multicolumn{3}{@{}p{\textwidth}@{}}{\emph{Adult: contrasts between groups in the style of DPXPlain~\cite{TaoGMR22} (ours).}}\\[1pt]
+AX1 & \texttt{gender = Male} & \texttt{gender = Female} \\
+AX2 & \texttt{race = White} & \texttt{race = Black} \\
+AX3 & \texttt{maritalStatus = Married-civ-spouse} & \texttt{maritalStatus = Never-married} \\
+AX4 & \texttt{education = Bachelors} & \texttt{education = HS-grad} \\
+AX5 & \texttt{workclass = Private} & \texttt{workclass = Self-emp-not-inc} \\
+\midrule
+\multicolumn{3}{@{}p{\textwidth}@{}}{\emph{ACSIncome: the group comparisons of DPXPlain~\cite{TaoGMR22} posed on ACSIncome; SX1 is the case study of Section~\ref{sec:usecase-results}.}}\\[1pt]
+\textbf{SX1} & \texttt{SEX = M} & \texttt{SEX = F} \\
+SX2 & \texttt{RAC1P = White} & \texttt{RAC1P = Black} \\
+SX3 & \texttt{MAR = married} & \texttt{MAR = never-married} \\
+SX4 & \texttt{SCHL = 21} & \texttt{SCHL IN (16, 17)} \\
+SX5 & \texttt{COW = private} & \texttt{COW = self-emp-not-inc} \\
+SX6 & \texttt{RELP = spouse} & \texttt{RELP = reference-person} \\
+SX7 & \texttt{RELP = spouse} & \texttt{RELP = unmarried-partner} \\
+SX8 & \texttt{RELP = reference-person} & \texttt{RELP IN (biological-child, adopted-child, stepchild)} \\
+SX9 & \texttt{RELP = reference-person} & \texttt{RELP = parent} \\
+SX10 & \texttt{MAR = divorced} & \texttt{MAR = never-married} \\
+SX11 & \texttt{RAC1P = Asian} & \texttt{RAC1P = White} \\
+SX12 & \texttt{COW = federal-gov} & \texttt{COW = state-gov} \\
+SX13 & \texttt{AGEP$\,>\,$40 $\wedge$ AGEP$\,\le\,$50} & \texttt{AGEP$\,>\,$30 $\wedge$ AGEP$\,\le\,$40} \\
+SX14 & \texttt{AGEP$\,>\,$60 $\wedge$ AGEP$\,\le\,$70} & \texttt{AGEP$\,>\,$20 $\wedge$ AGEP$\,\le\,$30} \\
+SX15 & \texttt{SCHL = 22} & \texttt{SCHL = 21} \\
+\midrule
+\multicolumn{3}{@{}p{\textwidth}@{}}{\emph{Tax: contrasts between groups in the style of DPXPlain (ours).}}\\[1pt]
+TX1 & \texttt{Gender = F} & \texttt{Gender = M} \\
+TX2 & \texttt{MaritalStatus = S} & \texttt{MaritalStatus = M} \\
+TX3 & \texttt{HasChild = Y} & \texttt{HasChild = N} \\
+\midrule
+\multicolumn{3}{@{}p{\textwidth}@{}}{\emph{COMPAS: contrasts between groups in the style of DPXPlain (ours); CX1 is the question of ProPublica~\cite{compas-propublica}.}}\\[1pt]
+CX1 & \texttt{race = African-American} & \texttt{race = Caucasian} \\
+CX2 & \texttt{sex = Male} & \texttt{sex = Female} \\
+CX3 & \texttt{age$\,<\,$25} & \texttt{age$\,>\,$45} \\
+CX4 & \texttt{c\_charge\_degree = felony} & \texttt{c\_charge\_degree = misdemeanor} \\
+\midrule
+\multicolumn{3}{@{}p{\textwidth}@{}}{\emph{Law Students: contrasts between groups in the style of DPXPlain (ours).}}\\[1pt]
+LX1 & \texttt{race = White} & \texttt{race = Black} \\
+LX2 & \texttt{sex = M} & \texttt{sex = F} \\
+LX3 & \texttt{region\_first = NE} & \texttt{region\_first = GL} \\
+\midrule
+\multicolumn{3}{@{}p{\textwidth}@{}}{\emph{MEPS: contrasts between groups in the style of DPXPlain (ours).}}\\[1pt]
+MX1 & \texttt{SEX = F} & \texttt{SEX = M} \\
+MX2 & \texttt{RACE = White} & \texttt{RACE = Black} \\
+MX3 & \texttt{RACE = White} & \texttt{RACE = Hispanic} \\
+MX4 & \texttt{INSCOV = private} & \texttt{INSCOV = public only} \\
 \bottomrule
 \end{tabularx}
 \end{table*}

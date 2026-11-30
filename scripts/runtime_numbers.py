@@ -20,6 +20,8 @@ import yaml
 
 BASE = Path(sys.argv[1] if len(sys.argv) > 1 else "results")
 OURS = list(yaml.safe_load(open("configs/experiments.yaml"))["pairs"])
+if BASE.name == "results_all":  # all 70 pairs, the 36 refinements and the 34 contrasts (user, 2026-11-30)
+    OURS = [p for p in pd.read_csv(BASE / "rescored" / "bf.csv").pair if p not in ("C4", "R6")]
 ERICA = ["EA1", "EA2", "EA4", "EC1", "EC2", "EC3", "EH1", "EH2", "EH3", "EH5"]
 ORDER = ["adult", "acsincome", "tax", "compas", "law", "meps", "adult_erica", "compas_erica", "healthcare_erica"]
 M = ["PRIV_EXPL", "OPT_PRIV_EXPL", "B1", "B2", "OPT", "SINGLE_STAGE", "EXH_ALL", "EXH_NAIVE"]
