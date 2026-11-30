@@ -352,3 +352,8 @@ point); dense sweeps; 22 runtime pairs; eps up to 20; E1 with 10 releases.
   figures were uploaded to figures/ instead of figures/exp/); SX1 re-applied on top of v18. Open: four references to
   the removed CQA material are broken in v18 (model.tex:23, related.tex:34, appendix proof of prop:cqa-sensitivity,
   appendix "Consistent Query Answering: Details").
+- 2026-11-30: colon sweep (user: a colon only where really needed) applied without change markup, 27 places
+  (docs/reviews/colon_sweep_2026-11-30.md). Synced with Overleaf zip v19 / PDF v37: every .tex file is identical to
+  the repository, the PDF text is identical to our build, and figures/exp matches. Leftovers in Overleaf only, unused:
+  figures/cases.pdf and figures/cases_top2_{a1,co1,s1,sx1}.pdf (copies at the wrong level),
+  figures/exp/cases_top2_a2.pdf, "attrs (1).pdf", quality.pdf.
