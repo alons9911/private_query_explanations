@@ -19,10 +19,12 @@ def color(t: float) -> str:
 
 
 def value_pos(x: float) -> float:
-    return x
+    """The position of a cell is its value as printed (two decimals), so that equal printed values get equal colours."""
+    return round(x, 2)
 
 
 def relative_pos(x: float, ref: float) -> float:
+    x, ref = round(x, 2), round(ref, 2)  # as printed, for the same reason
     if ref <= 0:
         return 0.5
     r = max(x / ref, 1e-9)

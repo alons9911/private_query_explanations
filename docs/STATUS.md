@@ -289,3 +289,8 @@ point); dense sweeps; 22 runtime pairs; eps up to 20; E1 with 10 releases.
 * 2026-11-30: quality tables (Table 3 tab:quality and Table 6 tab:quality-all) coloured by value on [0,1] (the advisor's
   choice) instead of relative to PEEQ, and green replaces blue (red - grey - green, src/pqde/table_colors.py); PEEQ stays
   in bold; captions and colour bars updated. Coverage (0.01-0.45) is red throughout on this scale.
+* 2026-11-30: table cells are coloured by the value as printed (two decimals), so equal printed values get identical
+  colours (before, the unrounded value was used and 14 printed values of Table 3 had two slightly different shades).
+  Verified: Table 3 77/77 and Table 6 217/217 coloured cells match the colour of their printed value. Open: the user
+  finds 0.45/0.49 too neutral (by design of a scale with grey at 0.5); options A (linear) and B (steeper near 0.5) in
+  docs/table3_scale_options.png.
