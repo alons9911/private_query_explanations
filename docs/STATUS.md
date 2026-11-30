@@ -474,3 +474,4 @@ point); dense sweeps; 22 runtime pairs; eps up to 20; E1 with 10 releases.
 - 2026-11-30: old text of the appendix 'Query pairs' paragraph removed from the comments (user); the Healthcare comment kept.
 - 2026-11-30: synced with Overleaf v24 / PDF v41 (user uploaded figures, tables and appendix; small edits in appendix and introduction). Introduction merged three-way (base v23) with my results bullet; docs/overleaf_update = abstract, introduction, experiments, conclusion, tested on v24 (28 pages). v24 has two consecutive contrast bullets in the introduction (asked the user).
 - 2026-11-30: docs/overleaf_update = experiments.tex and conclusion.tex only (user: abstract and introduction at the end); tested on v24.
+- 2026-11-30: experiments.tex without the commented copies of the replaced sentences (user: messy, cannot compare versions); 21 comment lines removed, the comments of v24 unchanged.
