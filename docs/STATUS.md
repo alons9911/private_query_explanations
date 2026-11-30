@@ -435,3 +435,4 @@ point); dense sweeps; 22 runtime pairs; eps up to 20; E1 with 10 releases.
 - 2026-11-30 16:35 UTC: contrast results after the proxy reruns: PEEQ 0.71 of NonPrivOpt (was 0.73), cost of privacy 0.90,
   coverage 0.32 vs 0.15; TX2/TX3 fall from 0.98/0.97 to 0.50/0.45 (Tax contrasts 0.47), SX6 rises 0.42 -> 0.66; alpha
   flat at 0.71 for the contrasts. docs/reviews/contrast_alpha_analysis_2026-11-30.md section 6.
+- 2026-11-30 16:45 UTC: cst-4 DONE (16 rebalanced jobs + 3 old; d74b781). Fast because its long jobs resumed the runs recorded before the restarts (each timed-out run is a complete 1800 s run). Its directory also holds partial outputs of jobs that the rebalance moved elsewhere (e4-XS13-k-v10, e4-XS15-k-v10, e7t7-XS13-v10; no done marker): the runtime merge must take only job directories with a done marker.
