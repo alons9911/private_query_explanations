@@ -407,3 +407,8 @@ point); dense sweeps; 22 runtime pairs; eps up to 20; E1 with 10 releases.
   scripts/rescore_bruteforce.py in the background. cst-3 session found disconnected (no push since 14:03; its
   in-session wakeup could not fire), woken by a message at 15:12 UTC. ct: 12 shards still running, nearly done.
 - 2026-11-30 15:12 UTC: cst-3 replied: its container had restarted (uptime 0 at 15:11), 3/77 jobs done, relaunched at 15:12 without cleaning, partial results pushed (5da4b8d); its checkpoints now use server-side send_later ticks every 30 min. The jobs it was running restarted from scratch, so cst-3 finishes about an hour later than the other cst shards.
+- 2026-11-30 15:45 UTC: contrast quality and alpha sweep analysed (docs/reviews/contrast_alpha_analysis_2026-11-30.md).
+  Contrasts at the defaults: PEEQ 0.73 of NonPrivOpt (refinements 0.62), cost of privacy 0.91, coverage 0.33 vs 0.18.
+  Alpha: flat for 0.001-0.03, the default 0.01 is safe. OPEN (user): proxies of the grouping attribute explain
+  TX2, TX3 (Tax exemptions derived from MaritalStatus / HasChild), AX3, SX3, SX6, SX7 (marital status and
+  relationship); options (a) exclude declared proxies and rerun those pairs, (b) drop them, (c) keep and say so.
