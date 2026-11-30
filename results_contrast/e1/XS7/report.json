@@ -1,0 +1,1326 @@
+{
+  "pair": {
+    "pair": "XS7",
+    "dataset": "acsincome",
+    "synthetic_data": false,
+    "N": 1664500,
+    "kind": "contrast",
+    "Q1": "RELP = 1",
+    "Q2": "RELP = 13",
+    "|Q1|": 407745,
+    "|Q2|": 58600,
+    "|Q1 & Q2|": 0,
+    "aggregate": "PINCP",
+    "AVG_Q1": 64978.421645881615,
+    "AVG_Q2": 41393.29139931741,
+    "excluded_group_attrs": [
+      "RELP"
+    ],
+    "disjoint_outputs": true
+  },
+  "parameters": {
+    "k": 5,
+    "lambda": 0.5,
+    "epsilon": 1.0,
+    "eps_P": 0.333333333,
+    "eps_S": 0.333333333,
+    "eps_H": 0.333333334,
+    "tau": 15,
+    "gamma": 147.15824350031113,
+    "gamma_R": 16645.0,
+    "|P|": 715,
+    "|Attrs|": 9,
+    "Delta_Use": 1.2015620306398317e-06,
+    "laplace_scale_per_bin": 29.999999940000002,
+    "sigma_of_released_difference": 59.999999880000004
+  },
+  "view_stage": {
+    "exact_top_tau": [
+      {
+        "rank": 1,
+        "view": "RAC1P='White'",
+        "use": 0.2252806770117336,
+        "coverage": 0.22960528687293483,
+        "representativeness": 0.9811650248994724
+      },
+      {
+        "rank": 2,
+        "view": "MAR='married'",
+        "use": 0.22383105065637834,
+        "coverage": 0.2449654550916191,
+        "representativeness": 0.9137249600057432
+      },
+      {
+        "rank": 3,
+        "view": "MAR='married' AND RAC1P='White'",
+        "use": 0.18199798557853442,
+        "coverage": 0.2019333133072995,
+        "representativeness": 0.9012776673533418
+      },
+      {
+        "rank": 4,
+        "view": "COW='private'",
+        "use": 0.17078967458430774,
+        "coverage": 0.17846500450585762,
+        "representativeness": 0.9569925210670759
+      },
+      {
+        "rank": 5,
+        "view": "WKHP='40-49'",
+        "use": 0.14477596104081075,
+        "coverage": 0.15226914989486331,
+        "representativeness": 0.9507898424649619
+      },
+      {
+        "rank": 6,
+        "view": "COW='private' AND RAC1P='White'",
+        "use": 0.1387614463107233,
+        "coverage": 0.1441507960348453,
+        "representativeness": 0.9626131116000272
+      },
+      {
+        "rank": 7,
+        "view": "SEX='F'",
+        "use": 0.13779737496544806,
+        "coverage": 0.14722919795734454,
+        "representativeness": 0.9359378226414771
+      },
+      {
+        "rank": 8,
+        "view": "COW='private' AND MAR='married'",
+        "use": 0.13746739127942909,
+        "coverage": 0.15192730549714628,
+        "representativeness": 0.9048234669179411
+      },
+      {
+        "rank": 9,
+        "view": "SEX='M'",
+        "use": 0.1256140430902913,
+        "coverage": 0.13294202463202162,
+        "representativeness": 0.9448783666262501
+      },
+      {
+        "rank": 10,
+        "view": "MAR='married' AND WKHP='40-49'",
+        "use": 0.11844047925501673,
+        "coverage": 0.13197416641634124,
+        "representativeness": 0.8974519973959938
+      },
+      {
+        "rank": 11,
+        "view": "RAC1P='White' AND WKHP='40-49'",
+        "use": 0.11469713291276844,
+        "coverage": 0.12213397416641635,
+        "representativeness": 0.939109152024197
+      },
+      {
+        "rank": 12,
+        "view": "MAR='married' AND SEX='F'",
+        "use": 0.1143470990899947,
+        "coverage": 0.13039651547011114,
+        "representativeness": 0.8769183645571019
+      },
+      {
+        "rank": 13,
+        "view": "SEX='F' AND RAC1P='White'",
+        "use": 0.10987865974590548,
+        "coverage": 0.11895824571943527,
+        "representativeness": 0.923674177282808
+      },
+      {
+        "rank": 14,
+        "view": "SEX='M' AND RAC1P='White'",
+        "use": 0.10310571079920222,
+        "coverage": 0.11064704115349955,
+        "representativeness": 0.931843361777426
+      },
+      {
+        "rank": 15,
+        "view": "MAR='married' AND SEX='M'",
+        "use": 0.09920167244655013,
+        "coverage": 0.11456893962150796,
+        "representativeness": 0.8658688190208846
+      }
+    ],
+    "retained": [
+      {
+        "noisy_rank": 1,
+        "view": "RAC1P='White'",
+        "exact_rank": 1,
+        "use": 0.2252806770117336,
+        "coverage": 0.22960528687293483,
+        "representativeness": 0.9811650248994724
+      },
+      {
+        "noisy_rank": 2,
+        "view": "MAR='married'",
+        "exact_rank": 2,
+        "use": 0.22383105065637834,
+        "coverage": 0.2449654550916191,
+        "representativeness": 0.9137249600057432
+      },
+      {
+        "noisy_rank": 3,
+        "view": "MAR='married' AND RAC1P='White'",
+        "exact_rank": 3,
+        "use": 0.18199798557853442,
+        "coverage": 0.2019333133072995,
+        "representativeness": 0.9012776673533418
+      },
+      {
+        "noisy_rank": 4,
+        "view": "COW='private'",
+        "exact_rank": 4,
+        "use": 0.17078967458430774,
+        "coverage": 0.17846500450585762,
+        "representativeness": 0.9569925210670759
+      },
+      {
+        "noisy_rank": 5,
+        "view": "WKHP='40-49'",
+        "exact_rank": 5,
+        "use": 0.14477596104081075,
+        "coverage": 0.15226914989486331,
+        "representativeness": 0.9507898424649619
+      },
+      {
+        "noisy_rank": 6,
+        "view": "COW='private' AND RAC1P='White'",
+        "exact_rank": 6,
+        "use": 0.1387614463107233,
+        "coverage": 0.1441507960348453,
+        "representativeness": 0.9626131116000272
+      },
+      {
+        "noisy_rank": 7,
+        "view": "SEX='F'",
+        "exact_rank": 7,
+        "use": 0.13779737496544806,
+        "coverage": 0.14722919795734454,
+        "representativeness": 0.9359378226414771
+      },
+      {
+        "noisy_rank": 8,
+        "view": "COW='private' AND MAR='married'",
+        "exact_rank": 8,
+        "use": 0.13746739127942909,
+        "coverage": 0.15192730549714628,
+        "representativeness": 0.9048234669179411
+      },
+      {
+        "noisy_rank": 9,
+        "view": "SEX='M'",
+        "exact_rank": 9,
+        "use": 0.1256140430902913,
+        "coverage": 0.13294202463202162,
+        "representativeness": 0.9448783666262501
+      },
+      {
+        "noisy_rank": 10,
+        "view": "MAR='married' AND WKHP='40-49'",
+        "exact_rank": 10,
+        "use": 0.11844047925501673,
+        "coverage": 0.13197416641634124,
+        "representativeness": 0.8974519973959938
+      },
+      {
+        "noisy_rank": 11,
+        "view": "RAC1P='White' AND WKHP='40-49'",
+        "exact_rank": 11,
+        "use": 0.11469713291276844,
+        "coverage": 0.12213397416641635,
+        "representativeness": 0.939109152024197
+      },
+      {
+        "noisy_rank": 12,
+        "view": "MAR='married' AND SEX='F'",
+        "exact_rank": 12,
+        "use": 0.1143470990899947,
+        "coverage": 0.13039651547011114,
+        "representativeness": 0.8769183645571019
+      },
+      {
+        "noisy_rank": 13,
+        "view": "SEX='F' AND RAC1P='White'",
+        "exact_rank": 13,
+        "use": 0.10987865974590548,
+        "coverage": 0.11895824571943527,
+        "representativeness": 0.923674177282808
+      },
+      {
+        "noisy_rank": 14,
+        "view": "SEX='M' AND RAC1P='White'",
+        "exact_rank": 14,
+        "use": 0.10310571079920222,
+        "coverage": 0.11064704115349955,
+        "representativeness": 0.931843361777426
+      },
+      {
+        "noisy_rank": 15,
+        "view": "MAR='married' AND SEX='M'",
+        "exact_rank": 15,
+        "use": 0.09920167244655013,
+        "coverage": 0.11456893962150796,
+        "representativeness": 0.8658688190208846
+      }
+    ],
+    "overlap_with_exact_top_tau": 1.0,
+    "retained_atom_counts": {
+      "RAC1P='White'": 6,
+      "MAR='married'": 6,
+      "COW='private'": 3,
+      "WKHP='40-49'": 3,
+      "SEX='F'": 3,
+      "SEX='M'": 3
+    },
+    "query_attribute_views": []
+  },
+  "explanations": [
+    {
+      "round": 1,
+      "view": "MAR='married' AND SEX='F'",
+      "attr": "OCCP_bucket",
+      "bins": [
+        "OASO",
+        "MBSA",
+        "SRO",
+        "TMMO",
+        "ETLO",
+        "HPTO",
+        "PO",
+        "FPASO",
+        "CEO",
+        "BGCMO",
+        "BOS",
+        "CMO",
+        "IMRW",
+        "HSO",
+        "PCSO",
+        "FS",
+        "ASESMO",
+        "PSO",
+        "AEO",
+        "CSSO",
+        "LO",
+        "LPSSO",
+        "FFFO",
+        "MSO",
+        "EW"
+      ],
+      "noisy_h1": [
+        39624.259,
+        20704.786,
+        19331.491,
+        5699.017,
+        27750.169,
+        25193.312,
+        7147.449,
+        7980.062,
+        607.536,
+        6242.537,
+        8168.421,
+        3932.54,
+        464.806,
+        9643.366,
+        9683.854,
+        6078.877,
+        5233.192,
+        1457.283,
+        1410.385,
+        5178.101,
+        2530.888,
+        2045.099,
+        838.343,
+        62.733,
+        14.818
+      ],
+      "noisy_h2": [
+        12.636,
+        -5.144,
+        1.905,
+        -46.541,
+        -7.937,
+        13.593,
+        -17.408,
+        -11.193,
+        -0.046,
+        5.683,
+        1.245,
+        7.84,
+        -7.646,
+        -18.342,
+        0.277,
+        -27.276,
+        -23.149,
+        7.332,
+        -3.798,
+        15.519,
+        35.324,
+        -11.151,
+        8.576,
+        20.811,
+        -3.311
+      ],
+      "exact_n": [
+        77241,
+        42304,
+        36158,
+        10601,
+        50594,
+        47418,
+        12559,
+        14652,
+        1330,
+        11106,
+        16547,
+        7801,
+        900,
+        18293,
+        16215,
+        13061,
+        9597,
+        2941,
+        2806,
+        10226,
+        5652,
+        4118,
+        1560,
+        309,
+        30
+      ],
+      "exact_h1": [
+        39628,
+        20691,
+        19369,
+        5703,
+        27755,
+        25163,
+        7130,
+        7973,
+        607,
+        6235,
+        8165,
+        3923,
+        436,
+        9652,
+        9632,
+        6078,
+        5233,
+        1450,
+        1447,
+        5182,
+        2548,
+        2078,
+        828,
+        126,
+        13
+      ],
+      "exact_h2": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "hd_gamma": 11.933092195772792,
+      "utility": 11.933092195772792,
+      "n_candidates": 111,
+      "bins_clearing_2sigma": [
+        "OASO",
+        "MBSA",
+        "SRO",
+        "TMMO",
+        "ETLO",
+        "HPTO",
+        "PO",
+        "FPASO",
+        "CEO",
+        "BGCMO",
+        "BOS",
+        "CMO",
+        "IMRW",
+        "HSO",
+        "PCSO",
+        "FS",
+        "ASESMO",
+        "PSO",
+        "AEO",
+        "CSSO",
+        "LO",
+        "LPSSO",
+        "FFFO"
+      ],
+      "exact_share_q1": [
+        0.1826,
+        0.0953,
+        0.0892,
+        0.0263,
+        0.1279,
+        0.1159,
+        0.0329,
+        0.0367,
+        0.0028,
+        0.0287,
+        0.0376,
+        0.0181,
+        0.002,
+        0.0445,
+        0.0444,
+        0.028,
+        0.0241,
+        0.0067,
+        0.0067,
+        0.0239,
+        0.0117,
+        0.0096,
+        0.0038,
+        0.0006,
+        0.0001
+      ],
+      "exact_share_q2": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "noisy_total_q1": 217023.324,
+      "noisy_total_q2": -52.201,
+      "exact_total_q1": 217045,
+      "exact_total_q2": 0,
+      "exact_abs_diff_total": 217045,
+      "share_of_releases_with_this_explanation": 1.0,
+      "share_of_releases_explaining_this_attr": 1.0
+    },
+    {
+      "round": 2,
+      "view": "MAR='married'",
+      "attr": "OCCP_bucket",
+      "bins": [
+        "OASO",
+        "MBSA",
+        "SRO",
+        "TMMO",
+        "ETLO",
+        "HPTO",
+        "PO",
+        "FPASO",
+        "CEO",
+        "BGCMO",
+        "BOS",
+        "CMO",
+        "IMRW",
+        "HSO",
+        "PCSO",
+        "FS",
+        "ASESMO",
+        "PSO",
+        "AEO",
+        "CSSO",
+        "LO",
+        "LPSSO",
+        "FFFO",
+        "MSO",
+        "EW"
+      ],
+      "noisy_h1": [
+        48116.097,
+        48463.059,
+        37260.741,
+        25767.116,
+        34292.87,
+        31570.621,
+        22041.512,
+        11403.755,
+        19818.496,
+        13798.351,
+        14276.676,
+        11123.448,
+        12816.586,
+        10777.493,
+        11383.402,
+        9682.675,
+        9124.08,
+        7525.315,
+        7536.863,
+        7374.289,
+        5154.478,
+        4000.514,
+        2809.36,
+        847.625,
+        653.299
+      ],
+      "noisy_h2": [
+        -9.046,
+        -23.817,
+        8.366,
+        7.652,
+        -38.034,
+        -43.55,
+        6.968,
+        0.094,
+        34.55,
+        6.39,
+        43.284,
+        -8.698,
+        -24.342,
+        -10.624,
+        4.8,
+        -0.793,
+        -18.399,
+        20.874,
+        46.497,
+        -2.608,
+        -14.11,
+        16.671,
+        -4.202,
+        0.933,
+        22.718
+      ],
+      "exact_n": [
+        100483,
+        117690,
+        82077,
+        59505,
+        68793,
+        64240,
+        48883,
+        23869,
+        43842,
+        29351,
+        33760,
+        31232,
+        29359,
+        21139,
+        20708,
+        24458,
+        18958,
+        19091,
+        20731,
+        17293,
+        12678,
+        9621,
+        6700,
+        2804,
+        1439
+      ],
+      "exact_h1": [
+        48159,
+        48441,
+        37274,
+        25765,
+        34336,
+        31556,
+        22047,
+        11401,
+        19823,
+        13797,
+        14297,
+        11141,
+        12783,
+        10757,
+        11387,
+        9683,
+        9131,
+        7517,
+        7548,
+        7401,
+        5147,
+        3998,
+        2828,
+        877,
+        651
+      ],
+      "exact_h2": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "hd_gamma": 10.84639847105319,
+      "utility": 5.423199235526595,
+      "n_candidates": 110,
+      "bins_clearing_2sigma": [
+        "OASO",
+        "MBSA",
+        "SRO",
+        "TMMO",
+        "ETLO",
+        "HPTO",
+        "PO",
+        "FPASO",
+        "CEO",
+        "BGCMO",
+        "BOS",
+        "CMO",
+        "IMRW",
+        "HSO",
+        "PCSO",
+        "FS",
+        "ASESMO",
+        "PSO",
+        "AEO",
+        "CSSO",
+        "LO",
+        "LPSSO",
+        "FFFO",
+        "MSO",
+        "EW"
+      ],
+      "exact_share_q1": [
+        0.1181,
+        0.1188,
+        0.0914,
+        0.0632,
+        0.0842,
+        0.0774,
+        0.0541,
+        0.028,
+        0.0486,
+        0.0338,
+        0.0351,
+        0.0273,
+        0.0314,
+        0.0264,
+        0.0279,
+        0.0237,
+        0.0224,
+        0.0184,
+        0.0185,
+        0.0182,
+        0.0126,
+        0.0098,
+        0.0069,
+        0.0022,
+        0.0016
+      ],
+      "exact_share_q2": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "noisy_total_q1": 407618.721,
+      "noisy_total_q2": 21.573999999999995,
+      "exact_total_q1": 407745,
+      "exact_total_q2": 0,
+      "exact_abs_diff_total": 407745,
+      "share_of_releases_with_this_explanation": 0.3,
+      "share_of_releases_explaining_this_attr": 1.0
+    },
+    {
+      "round": 3,
+      "view": "MAR='married' AND SEX='F'",
+      "attr": "COW",
+      "bins": [
+        "private",
+        "non-profit",
+        "local-gov",
+        "self-emp-not-inc",
+        "state-gov",
+        "self-emp-inc",
+        "federal-gov",
+        "unpaid-family"
+      ],
+      "noisy_h1": [
+        127917.729,
+        25883.883,
+        22297.145,
+        14755.399,
+        13163.955,
+        7500.742,
+        4711.349,
+        822.397
+      ],
+      "noisy_h2": [
+        13.134,
+        4.841,
+        -26.191,
+        13.824,
+        6.678,
+        47.709,
+        26.116,
+        13.478
+      ],
+      "exact_n": [
+        239128,
+        51631,
+        42324,
+        27271,
+        27246,
+        14779,
+        10002,
+        1638
+      ],
+      "exact_h1": [
+        127908,
+        25872,
+        22286,
+        14764,
+        13173,
+        7492,
+        4714,
+        836
+      ],
+      "exact_h2": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "hd_gamma": 4.013044396522053,
+      "utility": 4.013044396522053,
+      "n_candidates": 109,
+      "bins_clearing_2sigma": [
+        "private",
+        "non-profit",
+        "local-gov",
+        "self-emp-not-inc",
+        "state-gov",
+        "self-emp-inc",
+        "federal-gov",
+        "unpaid-family"
+      ],
+      "exact_share_q1": [
+        0.5893,
+        0.1192,
+        0.1027,
+        0.068,
+        0.0607,
+        0.0345,
+        0.0217,
+        0.0039
+      ],
+      "exact_share_q2": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "noisy_total_q1": 217052.59900000002,
+      "noisy_total_q2": 99.589,
+      "exact_total_q1": 217045,
+      "exact_total_q2": 0,
+      "exact_abs_diff_total": 217045,
+      "share_of_releases_with_this_explanation": 1.0,
+      "share_of_releases_explaining_this_attr": 1.0
+    },
+    {
+      "round": 4,
+      "view": "MAR='married' AND SEX='F'",
+      "attr": "WKHP",
+      "bins": [
+        "<20",
+        "20-29",
+        "30-39",
+        "40-49",
+        "50-59",
+        "60+"
+      ],
+      "noisy_h1": [
+        21723.971,
+        24979.566,
+        34962.322,
+        109609.519,
+        18021.348,
+        7821.51
+      ],
+      "noisy_h2": [
+        19.132,
+        5.842,
+        10.605,
+        6.959,
+        -24.923,
+        7.462
+      ],
+      "exact_n": [
+        38457,
+        45075,
+        68127,
+        213426,
+        34061,
+        14873
+      ],
+      "exact_h1": [
+        21717,
+        24979,
+        34954,
+        109599,
+        17984,
+        7812
+      ],
+      "exact_h2": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "hd_gamma": 3.185875249259457,
+      "utility": 3.185875249259457,
+      "n_candidates": 108,
+      "bins_clearing_2sigma": [
+        "<20",
+        "20-29",
+        "30-39",
+        "40-49",
+        "50-59",
+        "60+"
+      ],
+      "exact_share_q1": [
+        0.1001,
+        0.1151,
+        0.161,
+        0.505,
+        0.0829,
+        0.036
+      ],
+      "exact_share_q2": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "noisy_total_q1": 217118.236,
+      "noisy_total_q2": 25.076999999999998,
+      "exact_total_q1": 217045,
+      "exact_total_q2": 0,
+      "exact_abs_diff_total": 217045,
+      "share_of_releases_with_this_explanation": 0.5,
+      "share_of_releases_explaining_this_attr": 0.6
+    },
+    {
+      "round": 5,
+      "view": "MAR='married' AND SEX='F'",
+      "attr": "AGEP",
+      "bins": [
+        "<20",
+        "20-29",
+        "30-39",
+        "40-49",
+        "50-59",
+        "60-69",
+        "70+"
+      ],
+      "noisy_h1": [
+        130.214,
+        16470.158,
+        43955.018,
+        51420.677,
+        60341.928,
+        37592.373,
+        7118.156
+      ],
+      "noisy_h2": [
+        0.151,
+        59.199,
+        14.127,
+        -5.39,
+        1.357,
+        3.933,
+        -7.899
+      ],
+      "exact_n": [
+        632,
+        35894,
+        90255,
+        100267,
+        110917,
+        64336,
+        11718
+      ],
+      "exact_h1": [
+        155,
+        16493,
+        43928,
+        51424,
+        60353,
+        37585,
+        7107
+      ],
+      "exact_h2": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "hd_gamma": 3.379837590825665,
+      "utility": 3.379837590825665,
+      "n_candidates": 107,
+      "bins_clearing_2sigma": [
+        "<20",
+        "20-29",
+        "30-39",
+        "40-49",
+        "50-59",
+        "60-69",
+        "70+"
+      ],
+      "exact_share_q1": [
+        0.0007,
+        0.076,
+        0.2024,
+        0.2369,
+        0.2781,
+        0.1732,
+        0.0327
+      ],
+      "exact_share_q2": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "noisy_total_q1": 217028.52399999998,
+      "noisy_total_q2": 65.47800000000001,
+      "exact_total_q1": 217045,
+      "exact_total_q2": 0,
+      "exact_abs_diff_total": 217045,
+      "share_of_releases_with_this_explanation": 0.8,
+      "share_of_releases_explaining_this_attr": 0.8
+    }
+  ],
+  "releases": {
+    "n": 10,
+    "selections": [
+      [
+        [
+          "MAR='married' AND SEX='F'",
+          "OCCP_bucket"
+        ],
+        [
+          "MAR='married'",
+          "OCCP_bucket"
+        ],
+        [
+          "MAR='married' AND SEX='F'",
+          "COW"
+        ],
+        [
+          "MAR='married' AND SEX='F'",
+          "WKHP"
+        ],
+        [
+          "MAR='married' AND SEX='F'",
+          "AGEP"
+        ]
+      ],
+      [
+        [
+          "MAR='married' AND SEX='F'",
+          "OCCP_bucket"
+        ],
+        [
+          "MAR='married' AND RAC1P='White'",
+          "OCCP_bucket"
+        ],
+        [
+          "MAR='married' AND SEX='F'",
+          "COW"
+        ],
+        [
+          "MAR='married' AND SEX='F'",
+          "AGEP"
+        ],
+        [
+          "MAR='married' AND WKHP='40-49'",
+          "SCHL"
+        ]
+      ],
+      [
+        [
+          "MAR='married' AND SEX='F'",
+          "OCCP_bucket"
+        ],
+        [
+          "MAR='married'",
+          "OCCP_bucket"
+        ],
+        [
+          "MAR='married' AND SEX='F'",
+          "COW"
+        ],
+        [
+          "MAR='married' AND SEX='F'",
+          "AGEP"
+        ],
+        [
+          "MAR='married' AND SEX='F'",
+          "WKHP"
+        ]
+      ],
+      [
+        [
+          "MAR='married' AND SEX='F'",
+          "OCCP_bucket"
+        ],
+        [
+          "COW='private' AND MAR='married'",
+          "OCCP_bucket"
+        ],
+        [
+          "MAR='married' AND SEX='F'",
+          "COW"
+        ],
+        [
+          "MAR='married'",
+          "WKHP"
+        ],
+        [
+          "MAR='married' AND SEX='F'",
+          "AGEP"
+        ]
+      ],
+      [
+        [
+          "MAR='married' AND SEX='F'",
+          "OCCP_bucket"
+        ],
+        [
+          "COW='private' AND MAR='married'",
+          "OCCP_bucket"
+        ],
+        [
+          "MAR='married' AND SEX='F'",
+          "COW"
+        ],
+        [
+          "MAR='married' AND SEX='F'",
+          "AGEP"
+        ],
+        [
+          "MAR='married' AND SEX='F'",
+          "WKHP"
+        ]
+      ],
+      [
+        [
+          "MAR='married' AND SEX='F'",
+          "OCCP_bucket"
+        ],
+        [
+          "COW='private' AND MAR='married'",
+          "OCCP_bucket"
+        ],
+        [
+          "MAR='married' AND SEX='F'",
+          "COW"
+        ],
+        [
+          "MAR='married' AND SEX='F'",
+          "WKHP"
+        ],
+        [
+          "MAR='married' AND SEX='F'",
+          "RAC1P"
+        ]
+      ],
+      [
+        [
+          "MAR='married' AND SEX='F'",
+          "OCCP_bucket"
+        ],
+        [
+          "MAR='married' AND WKHP='40-49'",
+          "OCCP_bucket"
+        ],
+        [
+          "MAR='married' AND SEX='F'",
+          "COW"
+        ],
+        [
+          "MAR='married' AND WKHP='40-49'",
+          "SCHL"
+        ],
+        [
+          "MAR='married' AND SEX='F'",
+          "AGEP"
+        ]
+      ],
+      [
+        [
+          "MAR='married' AND SEX='F'",
+          "OCCP_bucket"
+        ],
+        [
+          "MAR='married' AND RAC1P='White'",
+          "OCCP_bucket"
+        ],
+        [
+          "MAR='married' AND SEX='F'",
+          "COW"
+        ],
+        [
+          "MAR='married' AND SEX='F'",
+          "RAC1P"
+        ],
+        [
+          "MAR='married' AND SEX='F'",
+          "WKHP"
+        ]
+      ],
+      [
+        [
+          "MAR='married' AND SEX='F'",
+          "OCCP_bucket"
+        ],
+        [
+          "MAR='married' AND RAC1P='White'",
+          "OCCP_bucket"
+        ],
+        [
+          "MAR='married' AND SEX='F'",
+          "COW"
+        ],
+        [
+          "MAR='married' AND WKHP='40-49'",
+          "OCCP_bucket"
+        ],
+        [
+          "MAR='married' AND SEX='F'",
+          "AGEP"
+        ]
+      ],
+      [
+        [
+          "MAR='married' AND SEX='F'",
+          "OCCP_bucket"
+        ],
+        [
+          "MAR='married'",
+          "OCCP_bucket"
+        ],
+        [
+          "MAR='married' AND SEX='F'",
+          "COW"
+        ],
+        [
+          "MAR='married' AND SEX='F'",
+          "AGEP"
+        ],
+        [
+          "MAR='married' AND WKHP='40-49'",
+          "OCCP_bucket"
+        ]
+      ]
+    ],
+    "retained_overlap_with_exact_top_tau": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ]
+  },
+  "timings": {
+    "view_stage_ms": 0.283376999959728,
+    "explanation_stage_ms": 752.1871159997318,
+    "mechanism_ms": 752.4704929996915,
+    "cache_build_s": 20.977773653999975
+  },
+  "note": "exact_* fields are NOT differentially private; they are reported only to check the text."
+}

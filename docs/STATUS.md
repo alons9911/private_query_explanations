@@ -400,3 +400,9 @@ point); dense sweeps; 22 runtime pairs; eps up to 20; E1 with 10 releases.
   paragraph "Methods for running time." is commented out (it repeated Section 5.1), and its timing protocol (what is
   timed, sequential methods on one machine with four jobs, the 30-minute rule and ExhAll's early check) stays as a
   short "Timing protocol." paragraph, which the setup's "(Appendix C gives the timing protocol)" points to.
+- 2026-11-30 15:10 UTC: local alpha-1 (70/70) and csq-1 (60/60) done; cq-1..5 fetched into results_shards/.
+  Contrast quality merged without IPUMS (I1-I17) by scripts/merge_contrast_quality.py into results_contrast/
+  (34 pairs: AX1-5, SX1-15, TX1-3, CX1-4, LX1-3, MX1-4); alpha sweep merged into results_alpha/
+  (scripts/merge_shards.py --shard alpha-1 --out results_alpha e8). Both rescoring with RESCORE_BASE=<dir>
+  scripts/rescore_bruteforce.py in the background. cst-3 session found disconnected (no push since 14:03; its
+  in-session wakeup could not fire), woken by a message at 15:12 UTC. ct: 12 shards still running, nearly done.

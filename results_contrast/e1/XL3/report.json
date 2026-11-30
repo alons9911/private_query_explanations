@@ -1,0 +1,903 @@
+{
+  "pair": {
+    "pair": "XL3",
+    "dataset": "law",
+    "synthetic_data": false,
+    "N": 21791,
+    "kind": "contrast",
+    "Q1": "region_first = 'NE'",
+    "Q2": "region_first = 'GL'",
+    "|Q1|": 4302,
+    "|Q2|": 3822,
+    "|Q1 & Q2|": 0,
+    "aggregate": "first_pf",
+    "AVG_Q1": 0.8993491399349139,
+    "AVG_Q2": 0.9277864992150706,
+    "excluded_group_attrs": [
+      "region_first"
+    ],
+    "disjoint_outputs": true
+  },
+  "parameters": {
+    "k": 5,
+    "lambda": 0.5,
+    "epsilon": 1.0,
+    "eps_P": 0.333333333,
+    "eps_S": 0.333333333,
+    "eps_H": 0.333333334,
+    "tau": 15,
+    "gamma": 139.6188106443445,
+    "gamma_R": 217.91,
+    "|P|": 340,
+    "|Attrs|": 7,
+    "Delta_Use": 9.17810105089257e-05,
+    "laplace_scale_per_bin": 29.999999940000002,
+    "sigma_of_released_difference": 59.999999880000004
+  },
+  "view_stage": {
+    "exact_top_tau": [
+      {
+        "rank": 1,
+        "view": "first_pf='1'",
+        "use": 0.3311375951055304,
+        "coverage": 0.34027809646184204,
+        "representativeness": 0.973138143620312
+      },
+      {
+        "rank": 2,
+        "view": "race='White'",
+        "use": 0.30922599631010217,
+        "coverage": 0.32040750768665965,
+        "representativeness": 0.9651022179308846
+      },
+      {
+        "rank": 3,
+        "view": "race='White' AND first_pf='1'",
+        "use": 0.28468525238897885,
+        "coverage": 0.3000321233536781,
+        "representativeness": 0.9488492405641233
+      },
+      {
+        "rank": 4,
+        "view": "sex='M'",
+        "use": 0.20791848775034308,
+        "coverage": 0.21228947730714515,
+        "representativeness": 0.9794102392061664
+      },
+      {
+        "rank": 5,
+        "view": "sex='M' AND first_pf='1'",
+        "use": 0.187411543552344,
+        "coverage": 0.19508053783672158,
+        "representativeness": 0.9606880605855393
+      },
+      {
+        "rank": 6,
+        "view": "race='White' AND sex='M'",
+        "use": 0.18109776980624162,
+        "coverage": 0.1881510715432977,
+        "representativeness": 0.9625125614262955
+      },
+      {
+        "rank": 7,
+        "view": "UGPA='3.0-3.4'",
+        "use": 0.15654928310243324,
+        "coverage": 0.16148868799045477,
+        "representativeness": 0.969413307213732
+      },
+      {
+        "rank": 8,
+        "view": "sex='F'",
+        "use": 0.15584326700670603,
+        "coverage": 0.16052498738011106,
+        "representativeness": 0.9708349432084423
+      },
+      {
+        "rank": 9,
+        "view": "UGPA='3.0-3.4' AND first_pf='1'",
+        "use": 0.14210407614621548,
+        "coverage": 0.14854756550869624,
+        "representativeness": 0.9566233930497935
+      },
+      {
+        "rank": 10,
+        "view": "sex='F' AND first_pf='1'",
+        "use": 0.14025016490275705,
+        "coverage": 0.14519755862512046,
+        "representativeness": 0.965926467571422
+      },
+      {
+        "rank": 11,
+        "view": "race='White' AND UGPA='3.0-3.4'",
+        "use": 0.13559690863928592,
+        "coverage": 0.14221467578358038,
+        "representativeness": 0.9534663556497835
+      },
+      {
+        "rank": 12,
+        "view": "race='White' AND sex='F'",
+        "use": 0.12610967276581764,
+        "coverage": 0.13225643614336194,
+        "representativeness": 0.9535238998056669
+      },
+      {
+        "rank": 13,
+        "view": "LSAT='35-39'",
+        "use": 0.12389588497800598,
+        "coverage": 0.13170575008030838,
+        "representativeness": 0.9407021705769089
+      },
+      {
+        "rank": 14,
+        "view": "LSAT='35-39' AND first_pf='1'",
+        "use": 0.11475241148805665,
+        "coverage": 0.12367491166077739,
+        "representativeness": 0.9278552128891437
+      },
+      {
+        "rank": 15,
+        "view": "race='White' AND LSAT='35-39'",
+        "use": 0.1125322483279916,
+        "coverage": 0.12092148134550962,
+        "representativeness": 0.9306224756414667
+      }
+    ],
+    "retained": [
+      {
+        "noisy_rank": 1,
+        "view": "first_pf='1'",
+        "exact_rank": 1,
+        "use": 0.3311375951055304,
+        "coverage": 0.34027809646184204,
+        "representativeness": 0.973138143620312
+      },
+      {
+        "noisy_rank": 2,
+        "view": "race='White'",
+        "exact_rank": 2,
+        "use": 0.30922599631010217,
+        "coverage": 0.32040750768665965,
+        "representativeness": 0.9651022179308846
+      },
+      {
+        "noisy_rank": 3,
+        "view": "race='White' AND first_pf='1'",
+        "exact_rank": 3,
+        "use": 0.28468525238897885,
+        "coverage": 0.3000321233536781,
+        "representativeness": 0.9488492405641233
+      },
+      {
+        "noisy_rank": 4,
+        "view": "sex='M'",
+        "exact_rank": 4,
+        "use": 0.20791848775034308,
+        "coverage": 0.21228947730714515,
+        "representativeness": 0.9794102392061664
+      },
+      {
+        "noisy_rank": 5,
+        "view": "race='White' AND sex='M'",
+        "exact_rank": 6,
+        "use": 0.18109776980624162,
+        "coverage": 0.1881510715432977,
+        "representativeness": 0.9625125614262955
+      },
+      {
+        "noisy_rank": 6,
+        "view": "sex='M' AND first_pf='1'",
+        "exact_rank": 5,
+        "use": 0.187411543552344,
+        "coverage": 0.19508053783672158,
+        "representativeness": 0.9606880605855393
+      },
+      {
+        "noisy_rank": 7,
+        "view": "UGPA='3.0-3.4'",
+        "exact_rank": 7,
+        "use": 0.15654928310243324,
+        "coverage": 0.16148868799045477,
+        "representativeness": 0.969413307213732
+      },
+      {
+        "noisy_rank": 8,
+        "view": "sex='F'",
+        "exact_rank": 8,
+        "use": 0.15584326700670603,
+        "coverage": 0.16052498738011106,
+        "representativeness": 0.9708349432084423
+      },
+      {
+        "noisy_rank": 9,
+        "view": "sex='F' AND first_pf='1'",
+        "exact_rank": 10,
+        "use": 0.14025016490275705,
+        "coverage": 0.14519755862512046,
+        "representativeness": 0.965926467571422
+      },
+      {
+        "noisy_rank": 10,
+        "view": "UGPA='3.0-3.4' AND first_pf='1'",
+        "exact_rank": 9,
+        "use": 0.14210407614621548,
+        "coverage": 0.14854756550869624,
+        "representativeness": 0.9566233930497935
+      },
+      {
+        "noisy_rank": 11,
+        "view": "race='White' AND UGPA='3.0-3.4'",
+        "exact_rank": 11,
+        "use": 0.13559690863928592,
+        "coverage": 0.14221467578358038,
+        "representativeness": 0.9534663556497835
+      },
+      {
+        "noisy_rank": 12,
+        "view": "LSAT='35-39' AND first_pf='1'",
+        "exact_rank": 14,
+        "use": 0.11475241148805665,
+        "coverage": 0.12367491166077739,
+        "representativeness": 0.9278552128891437
+      },
+      {
+        "noisy_rank": 13,
+        "view": "LSAT='35-39'",
+        "exact_rank": 13,
+        "use": 0.12389588497800598,
+        "coverage": 0.13170575008030838,
+        "representativeness": 0.9407021705769089
+      },
+      {
+        "noisy_rank": 14,
+        "view": "race='White' AND sex='F'",
+        "exact_rank": 12,
+        "use": 0.12610967276581764,
+        "coverage": 0.13225643614336194,
+        "representativeness": 0.9535238998056669
+      },
+      {
+        "noisy_rank": 15,
+        "view": "race='White' AND LSAT='35-39'",
+        "exact_rank": 15,
+        "use": 0.1125322483279916,
+        "coverage": 0.12092148134550962,
+        "representativeness": 0.9306224756414667
+      }
+    ],
+    "overlap_with_exact_top_tau": 1.0,
+    "retained_atom_counts": {
+      "first_pf='1'": 6,
+      "race='White'": 6,
+      "sex='M'": 3,
+      "UGPA='3.0-3.4'": 3,
+      "sex='F'": 3,
+      "LSAT='35-39'": 3
+    },
+    "query_attribute_views": []
+  },
+  "explanations": [
+    {
+      "round": 1,
+      "view": "UGPA='3.0-3.4' AND first_pf='1'",
+      "attr": "race",
+      "bins": [
+        "White",
+        "Black",
+        "Asian",
+        "Hispanic",
+        "Mexican",
+        "Other",
+        "Puertorican",
+        "Amerindian"
+      ],
+      "noisy_h1": [
+        1475.039,
+        58.829,
+        91.861,
+        18.739,
+        8.965,
+        21.793,
+        -44.939,
+        -21.712
+      ],
+      "noisy_h2": [
+        1412.897,
+        6.789,
+        27.61,
+        14.743,
+        12.01,
+        2.945,
+        -8.209,
+        -10.148
+      ],
+      "exact_n": [
+        7328,
+        267,
+        283,
+        153,
+        141,
+        110,
+        40,
+        28
+      ],
+      "exact_h1": [
+        1498,
+        70,
+        61,
+        26,
+        4,
+        21,
+        15,
+        3
+      ],
+      "exact_h2": [
+        1410,
+        45,
+        41,
+        12,
+        12,
+        15,
+        3,
+        1
+      ],
+      "hd_gamma": 0.29971969748724236,
+      "utility": 0.29971969748724236,
+      "n_candidates": 81,
+      "bins_clearing_2sigma": [],
+      "exact_share_q1": [
+        0.8822,
+        0.0412,
+        0.0359,
+        0.0153,
+        0.0024,
+        0.0124,
+        0.0088,
+        0.0018
+      ],
+      "exact_share_q2": [
+        0.9162,
+        0.0292,
+        0.0266,
+        0.0078,
+        0.0078,
+        0.0097,
+        0.0019,
+        0.0006
+      ],
+      "noisy_total_q1": 1608.5749999999998,
+      "noisy_total_q2": 1458.637,
+      "exact_total_q1": 1698,
+      "exact_total_q2": 1539,
+      "exact_abs_diff_total": 175,
+      "share_of_releases_with_this_explanation": 0.1,
+      "share_of_releases_explaining_this_attr": 0.6
+    },
+    {
+      "round": 2,
+      "view": "sex='F' AND first_pf='1'",
+      "attr": "LSAT",
+      "bins": [
+        "<25",
+        "25-29",
+        "30-34",
+        "35-39",
+        "40-44",
+        "45+"
+      ],
+      "noisy_h1": [
+        51.81,
+        111.451,
+        364.507,
+        574.484,
+        422.409,
+        108.574
+      ],
+      "noisy_h2": [
+        18.212,
+        84.218,
+        366.02,
+        595.682,
+        347.957,
+        66.577
+      ],
+      "exact_n": [
+        103,
+        551,
+        1910,
+        3118,
+        2112,
+        563
+      ],
+      "exact_h1": [
+        40,
+        108,
+        370,
+        602,
+        414,
+        130
+      ],
+      "exact_h2": [
+        15,
+        97,
+        367,
+        588,
+        351,
+        82
+      ],
+      "hd_gamma": 0.22102706532288596,
+      "utility": 0.22102706532288596,
+      "n_candidates": 80,
+      "bins_clearing_2sigma": [],
+      "exact_share_q1": [
+        0.024,
+        0.0649,
+        0.2224,
+        0.3618,
+        0.2488,
+        0.0781
+      ],
+      "exact_share_q2": [
+        0.01,
+        0.0647,
+        0.2447,
+        0.392,
+        0.234,
+        0.0547
+      ],
+      "noisy_total_q1": 1633.2350000000001,
+      "noisy_total_q2": 1478.666,
+      "exact_total_q1": 1664,
+      "exact_total_q2": 1500,
+      "exact_abs_diff_total": 164,
+      "share_of_releases_with_this_explanation": 0.2,
+      "share_of_releases_explaining_this_attr": 0.6
+    },
+    {
+      "round": 3,
+      "view": "first_pf='1'",
+      "attr": "sex",
+      "bins": [
+        "M",
+        "F"
+      ],
+      "noisy_h1": [
+        2192.627,
+        1670.885
+      ],
+      "noisy_h2": [
+        2045.931,
+        1502.109
+      ],
+      "exact_n": [
+        11003,
+        8357
+      ],
+      "exact_h1": [
+        2205,
+        1664
+      ],
+      "exact_h2": [
+        2046,
+        1500
+      ],
+      "hd_gamma": 0.03357133162743265,
+      "utility": 0.03357133162743265,
+      "n_candidates": 79,
+      "bins_clearing_2sigma": [
+        "M",
+        "F"
+      ],
+      "exact_share_q1": [
+        0.5699,
+        0.4301
+      ],
+      "exact_share_q2": [
+        0.577,
+        0.423
+      ],
+      "noisy_total_q1": 3863.5119999999997,
+      "noisy_total_q2": 3548.04,
+      "exact_total_q1": 3869,
+      "exact_total_q2": 3546,
+      "exact_abs_diff_total": 323,
+      "share_of_releases_with_this_explanation": 0.1,
+      "share_of_releases_explaining_this_attr": 0.4
+    },
+    {
+      "round": 4,
+      "view": "LSAT='35-39'",
+      "attr": "ZFYA",
+      "bins": [
+        "<-1",
+        "-1 to -0.5",
+        "-0.5 to 0",
+        "0 to 0.5",
+        "0.5 to 1",
+        "1+"
+      ],
+      "noisy_h1": [
+        168.108,
+        211.941,
+        326.915,
+        293.495,
+        217.193,
+        233.062
+      ],
+      "noisy_h2": [
+        147.173,
+        193.055,
+        253.383,
+        306.002,
+        265.384,
+        220.547
+      ],
+      "exact_n": [
+        764,
+        1113,
+        1599,
+        1588,
+        1307,
+        1335
+      ],
+      "exact_h1": [
+        155,
+        191,
+        325,
+        307,
+        222,
+        238
+      ],
+      "exact_h2": [
+        137,
+        196,
+        276,
+        301,
+        272,
+        250
+      ],
+      "hd_gamma": 0.0982688724057307,
+      "utility": 0.0982688724057307,
+      "n_candidates": 78,
+      "bins_clearing_2sigma": [],
+      "exact_share_q1": [
+        0.1078,
+        0.1328,
+        0.226,
+        0.2135,
+        0.1544,
+        0.1655
+      ],
+      "exact_share_q2": [
+        0.0957,
+        0.1369,
+        0.1927,
+        0.2102,
+        0.1899,
+        0.1746
+      ],
+      "noisy_total_q1": 1450.714,
+      "noisy_total_q2": 1385.544,
+      "exact_total_q1": 1438,
+      "exact_total_q2": 1432,
+      "exact_abs_diff_total": 140,
+      "share_of_releases_with_this_explanation": 0.1,
+      "share_of_releases_explaining_this_attr": 0.4
+    },
+    {
+      "round": 5,
+      "view": "race='White' AND sex='M'",
+      "attr": "sander_index",
+      "bins": [
+        "<0.6",
+        "0.6-0.69",
+        "0.7-0.79",
+        "0.8-0.89",
+        "0.9+"
+      ],
+      "noisy_h1": [
+        51.337,
+        328.471,
+        982.941,
+        644.408,
+        158.255
+      ],
+      "noisy_h2": [
+        15.919,
+        272.124,
+        964.297,
+        613.017,
+        94.91
+      ],
+      "exact_n": [
+        174,
+        1582,
+        4749,
+        3387,
+        689
+      ],
+      "exact_h1": [
+        51,
+        323,
+        921,
+        641,
+        183
+      ],
+      "exact_h2": [
+        25,
+        285,
+        944,
+        613,
+        114
+      ],
+      "hd_gamma": 0.2008909618270776,
+      "utility": 0.2008909618270776,
+      "n_candidates": 77,
+      "bins_clearing_2sigma": [],
+      "exact_share_q1": [
+        0.0241,
+        0.1524,
+        0.4346,
+        0.3025,
+        0.0864
+      ],
+      "exact_share_q2": [
+        0.0126,
+        0.1439,
+        0.4765,
+        0.3094,
+        0.0575
+      ],
+      "noisy_total_q1": 2165.4120000000003,
+      "noisy_total_q2": 1960.2670000000003,
+      "exact_total_q1": 2119,
+      "exact_total_q2": 1981,
+      "exact_abs_diff_total": 184,
+      "share_of_releases_with_this_explanation": 0.2,
+      "share_of_releases_explaining_this_attr": 0.8
+    }
+  ],
+  "releases": {
+    "n": 10,
+    "selections": [
+      [
+        [
+          "UGPA='3.0-3.4' AND first_pf='1'",
+          "race"
+        ],
+        [
+          "sex='F' AND first_pf='1'",
+          "LSAT"
+        ],
+        [
+          "first_pf='1'",
+          "sex"
+        ],
+        [
+          "LSAT='35-39'",
+          "ZFYA"
+        ],
+        [
+          "race='White' AND sex='M'",
+          "sander_index"
+        ]
+      ],
+      [
+        [
+          "UGPA='3.5+'",
+          "race"
+        ],
+        [
+          "sex='F' AND first_pf='1'",
+          "LSAT"
+        ],
+        [
+          "race='White'",
+          "LSAT"
+        ],
+        [
+          "race='White' AND sex='F'",
+          "LSAT"
+        ],
+        [
+          "sex='F'",
+          "UGPA"
+        ]
+      ],
+      [
+        [
+          "first_pf='1'",
+          "race"
+        ],
+        [
+          "race='White' AND sex='M'",
+          "sander_index"
+        ],
+        [
+          "UGPA='3.0-3.4'",
+          "LSAT"
+        ],
+        [
+          "sex='F'",
+          "race"
+        ],
+        [
+          "race='White' AND LSAT='35-39'",
+          "UGPA"
+        ]
+      ],
+      [
+        [
+          "first_pf='1'",
+          "UGPA"
+        ],
+        [
+          "race='White' AND UGPA='3.0-3.4'",
+          "first_pf"
+        ],
+        [
+          "sex='M'",
+          "LSAT"
+        ],
+        [
+          "race='White' AND sex='M'",
+          "LSAT"
+        ],
+        [
+          "first_pf='1'",
+          "ZFYA"
+        ]
+      ],
+      [
+        [
+          "UGPA='3.0-3.4'",
+          "race"
+        ],
+        [
+          "race='White' AND sex='F'",
+          "sander_index"
+        ],
+        [
+          "sex='F'",
+          "first_pf"
+        ],
+        [
+          "race='White'",
+          "first_pf"
+        ],
+        [
+          "race='White' AND first_pf='1'",
+          "sander_index"
+        ]
+      ],
+      [
+        [
+          "sex='F'",
+          "LSAT"
+        ],
+        [
+          "race='White' AND sex='F'",
+          "UGPA"
+        ],
+        [
+          "sex='M'",
+          "LSAT"
+        ],
+        [
+          "race='White' AND LSAT='35-39'",
+          "sander_index"
+        ],
+        [
+          "UGPA='3.0-3.4' AND first_pf='1'",
+          "LSAT"
+        ]
+      ],
+      [
+        [
+          "race='White' AND first_pf='1'",
+          "sander_index"
+        ],
+        [
+          "race='White' AND LSAT='35-39'",
+          "sex"
+        ],
+        [
+          "race='White' AND UGPA='3.0-3.4'",
+          "sex"
+        ],
+        [
+          "sex='M'",
+          "ZFYA"
+        ],
+        [
+          "sex='M' AND first_pf='1'",
+          "race"
+        ]
+      ],
+      [
+        [
+          "UGPA='3.0-3.4'",
+          "first_pf"
+        ],
+        [
+          "race='White' AND LSAT='35-39'",
+          "sex"
+        ],
+        [
+          "sex='M' AND first_pf='1'",
+          "UGPA"
+        ],
+        [
+          "sex='F' AND first_pf='1'",
+          "sander_index"
+        ],
+        [
+          "UGPA='3.0-3.4'",
+          "sander_index"
+        ]
+      ],
+      [
+        [
+          "sex='M' AND first_pf='1'",
+          "UGPA"
+        ],
+        [
+          "race='White' AND first_pf='1'",
+          "sander_index"
+        ],
+        [
+          "first_pf='1'",
+          "race"
+        ],
+        [
+          "UGPA='3.0-3.4' AND first_pf='1'",
+          "ZFYA"
+        ],
+        [
+          "race='White' AND ZFYA='1+'",
+          "sex"
+        ]
+      ],
+      [
+        [
+          "UGPA='3.5+'",
+          "sander_index"
+        ],
+        [
+          "race='White' AND sex='M'",
+          "LSAT"
+        ],
+        [
+          "LSAT='35-39'",
+          "UGPA"
+        ],
+        [
+          "sex='F'",
+          "LSAT"
+        ],
+        [
+          "race='White'",
+          "UGPA"
+        ]
+      ]
+    ],
+    "retained_overlap_with_exact_top_tau": [
+      1.0,
+      0.9333333333333333,
+      1.0,
+      0.9333333333333333,
+      0.9333333333333333,
+      0.9333333333333333,
+      1.0,
+      0.9333333333333333,
+      0.9333333333333333,
+      0.9333333333333333
+    ]
+  },
+  "timings": {
+    "view_stage_ms": 0.147705000017595,
+    "explanation_stage_ms": 5.40160099996001,
+    "mechanism_ms": 5.549305999977605,
+    "cache_build_s": 0.1197282559999735
+  },
+  "note": "exact_* fields are NOT differentially private; they are reported only to check the text."
+}

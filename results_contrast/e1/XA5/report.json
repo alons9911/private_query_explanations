@@ -1,0 +1,1210 @@
+{
+  "pair": {
+    "pair": "XA5",
+    "dataset": "adult",
+    "synthetic_data": false,
+    "N": 48842,
+    "kind": "contrast",
+    "Q1": "workclass = 'Private'",
+    "Q2": "workclass = 'Self-emp-not-inc'",
+    "|Q1|": 33906,
+    "|Q2|": 3862,
+    "|Q1 & Q2|": 0,
+    "aggregate": "income",
+    "AVG_Q1": 0.21786704418097091,
+    "AVG_Q2": 0.27887105126877265,
+    "excluded_group_attrs": [
+      "workclass"
+    ],
+    "disjoint_outputs": true
+  },
+  "parameters": {
+    "k": 5,
+    "lambda": 0.5,
+    "epsilon": 1.0,
+    "eps_P": 0.333333333,
+    "eps_S": 0.333333333,
+    "eps_H": 0.333333334,
+    "tau": 15,
+    "gamma": 147.15824350031113,
+    "gamma_R": 488.42,
+    "|P|": 739,
+    "|Attrs|": 9,
+    "Delta_Use": 4.0948364112853693e-05,
+    "laplace_scale_per_bin": 29.999999940000002,
+    "sigma_of_released_difference": 59.999999880000004
+  },
+  "view_stage": {
+    "exact_top_tau": [
+      {
+        "rank": 1,
+        "view": "race='White'",
+        "use": 0.6556937646057739,
+        "coverage": 0.6674583350395151,
+        "representativeness": 0.9823740751802212
+      },
+      {
+        "rank": 2,
+        "view": "gender='Male'",
+        "use": 0.48167380703750456,
+        "coverage": 0.5229106097211417,
+        "representativeness": 0.9211398623071965
+      },
+      {
+        "rank": 3,
+        "view": "hoursPerWeek='40-49'",
+        "use": 0.4235959527109071,
+        "coverage": 0.4401334916670079,
+        "representativeness": 0.9624260837468542
+      },
+      {
+        "rank": 4,
+        "view": "race='White' AND gender='Male'",
+        "use": 0.41894921904224736,
+        "coverage": 0.4629622046599238,
+        "representativeness": 0.9049317953503204
+      },
+      {
+        "rank": 5,
+        "view": "race='White' AND hoursPerWeek='40-49'",
+        "use": 0.3561547920738569,
+        "coverage": 0.3739404610785799,
+        "representativeness": 0.9524371635168265
+      },
+      {
+        "rank": 6,
+        "view": "gender='Male' AND hoursPerWeek='40-49'",
+        "use": 0.27896397591400984,
+        "coverage": 0.3085049752262397,
+        "representativeness": 0.9042446583217459
+      },
+      {
+        "rank": 7,
+        "view": "education='HS-grad'",
+        "use": 0.25084777198249464,
+        "coverage": 0.26536587363334835,
+        "representativeness": 0.9452902460588692
+      },
+      {
+        "rank": 8,
+        "view": "education='HS-grad' AND race='White'",
+        "use": 0.2140366919592805,
+        "coverage": 0.22709962736988656,
+        "representativeness": 0.9424792741322735
+      },
+      {
+        "rank": 9,
+        "view": "gender='Female'",
+        "use": 0.2109158046578429,
+        "coverage": 0.2503582981859875,
+        "representativeness": 0.8424558170672524
+      },
+      {
+        "rank": 10,
+        "view": "race='White' AND gender='Female'",
+        "use": 0.16969796224348915,
+        "coverage": 0.20449613037959133,
+        "representativeness": 0.8298345886960851
+      },
+      {
+        "rank": 11,
+        "view": "education='HS-grad' AND gender='Male'",
+        "use": 0.1623145961181948,
+        "coverage": 0.18158552065844968,
+        "representativeness": 0.8938741124822269
+      },
+      {
+        "rank": 12,
+        "view": "education='Some-college'",
+        "use": 0.1571792960930576,
+        "coverage": 0.16909626960402932,
+        "representativeness": 0.9295255091145562
+      },
+      {
+        "rank": 13,
+        "view": "education='HS-grad' AND hoursPerWeek='40-49'",
+        "use": 0.1530490831770875,
+        "coverage": 0.16491953646451823,
+        "representativeness": 0.9280227586015282
+      },
+      {
+        "rank": 14,
+        "view": "education='Some-college' AND race='White'",
+        "use": 0.1358298026055185,
+        "coverage": 0.1461447115187748,
+        "representativeness": 0.9294198961696183
+      },
+      {
+        "rank": 15,
+        "view": "gender='Female' AND hoursPerWeek='40-49'",
+        "use": 0.11117521920693865,
+        "coverage": 0.1316285164407682,
+        "representativeness": 0.8446134790022238
+      }
+    ],
+    "retained": [
+      {
+        "noisy_rank": 1,
+        "view": "race='White'",
+        "exact_rank": 1,
+        "use": 0.6556937646057739,
+        "coverage": 0.6674583350395151,
+        "representativeness": 0.9823740751802212
+      },
+      {
+        "noisy_rank": 2,
+        "view": "gender='Male'",
+        "exact_rank": 2,
+        "use": 0.48167380703750456,
+        "coverage": 0.5229106097211417,
+        "representativeness": 0.9211398623071965
+      },
+      {
+        "noisy_rank": 3,
+        "view": "hoursPerWeek='40-49'",
+        "exact_rank": 3,
+        "use": 0.4235959527109071,
+        "coverage": 0.4401334916670079,
+        "representativeness": 0.9624260837468542
+      },
+      {
+        "noisy_rank": 4,
+        "view": "race='White' AND gender='Male'",
+        "exact_rank": 4,
+        "use": 0.41894921904224736,
+        "coverage": 0.4629622046599238,
+        "representativeness": 0.9049317953503204
+      },
+      {
+        "noisy_rank": 5,
+        "view": "race='White' AND hoursPerWeek='40-49'",
+        "exact_rank": 5,
+        "use": 0.3561547920738569,
+        "coverage": 0.3739404610785799,
+        "representativeness": 0.9524371635168265
+      },
+      {
+        "noisy_rank": 6,
+        "view": "gender='Male' AND hoursPerWeek='40-49'",
+        "exact_rank": 6,
+        "use": 0.27896397591400984,
+        "coverage": 0.3085049752262397,
+        "representativeness": 0.9042446583217459
+      },
+      {
+        "noisy_rank": 7,
+        "view": "education='HS-grad'",
+        "exact_rank": 7,
+        "use": 0.25084777198249464,
+        "coverage": 0.26536587363334835,
+        "representativeness": 0.9452902460588692
+      },
+      {
+        "noisy_rank": 8,
+        "view": "education='HS-grad' AND race='White'",
+        "exact_rank": 8,
+        "use": 0.2140366919592805,
+        "coverage": 0.22709962736988656,
+        "representativeness": 0.9424792741322735
+      },
+      {
+        "noisy_rank": 9,
+        "view": "gender='Female'",
+        "exact_rank": 9,
+        "use": 0.2109158046578429,
+        "coverage": 0.2503582981859875,
+        "representativeness": 0.8424558170672524
+      },
+      {
+        "noisy_rank": 10,
+        "view": "race='White' AND gender='Female'",
+        "exact_rank": 10,
+        "use": 0.16969796224348915,
+        "coverage": 0.20449613037959133,
+        "representativeness": 0.8298345886960851
+      },
+      {
+        "noisy_rank": 11,
+        "view": "education='HS-grad' AND gender='Male'",
+        "exact_rank": 11,
+        "use": 0.1623145961181948,
+        "coverage": 0.18158552065844968,
+        "representativeness": 0.8938741124822269
+      },
+      {
+        "noisy_rank": 12,
+        "view": "education='Some-college'",
+        "exact_rank": 12,
+        "use": 0.1571792960930576,
+        "coverage": 0.16909626960402932,
+        "representativeness": 0.9295255091145562
+      },
+      {
+        "noisy_rank": 13,
+        "view": "education='HS-grad' AND hoursPerWeek='40-49'",
+        "exact_rank": 13,
+        "use": 0.1530490831770875,
+        "coverage": 0.16491953646451823,
+        "representativeness": 0.9280227586015282
+      },
+      {
+        "noisy_rank": 14,
+        "view": "education='Some-college' AND race='White'",
+        "exact_rank": 14,
+        "use": 0.1358298026055185,
+        "coverage": 0.1461447115187748,
+        "representativeness": 0.9294198961696183
+      },
+      {
+        "noisy_rank": 15,
+        "view": "education='Bachelors'",
+        "exact_rank": 16,
+        "use": 0.10795835572007378,
+        "coverage": 0.12100241595348266,
+        "representativeness": 0.8922000017055574
+      }
+    ],
+    "overlap_with_exact_top_tau": 0.9333333333333333,
+    "retained_atom_counts": {
+      "race='White'": 6,
+      "gender='Male'": 4,
+      "hoursPerWeek='40-49'": 4,
+      "education='HS-grad'": 4,
+      "gender='Female'": 2,
+      "education='Some-college'": 2,
+      "education='Bachelors'": 1
+    },
+    "query_attribute_views": []
+  },
+  "explanations": [
+    {
+      "round": 1,
+      "view": "race='White' AND hoursPerWeek='40-49'",
+      "attr": "occupation",
+      "bins": [
+        "Prof-specialty",
+        "Craft-repair",
+        "Exec-managerial",
+        "Adm-clerical",
+        "Sales",
+        "Other-service",
+        "Machine-op-inspct",
+        "NA",
+        "Transport-moving",
+        "Handlers-cleaners",
+        "Farming-fishing",
+        "Tech-support",
+        "Protective-serv",
+        "Priv-house-serv",
+        "Armed-Forces"
+      ],
+      "noisy_h1": [
+        1635.753,
+        3161.787,
+        1989.709,
+        2227.028,
+        1822.114,
+        1238.576,
+        1856.749,
+        -9.99,
+        884.547,
+        967.876,
+        296.624,
+        657.512,
+        157.324,
+        88.819,
+        5.728
+      ],
+      "noisy_h2": [
+        164.779,
+        318.841,
+        104.997,
+        33.936,
+        211.443,
+        92.426,
+        27.09,
+        18.399,
+        44.291,
+        7.674,
+        135.929,
+        14.306,
+        -0.286,
+        3.913,
+        -18.221
+      ],
+      "exact_n": [
+        2771,
+        3860,
+        2868,
+        2883,
+        2198,
+        1552,
+        1938,
+        913,
+        1086,
+        1060,
+        511,
+        811,
+        517,
+        69,
+        10
+      ],
+      "exact_h1": [
+        1653,
+        3158,
+        2018,
+        2232,
+        1830,
+        1236,
+        1861,
+        0,
+        879,
+        985,
+        304,
+        660,
+        145,
+        69,
+        0
+      ],
+      "exact_h2": [
+        158,
+        341,
+        160,
+        24,
+        200,
+        96,
+        35,
+        0,
+        59,
+        11,
+        137,
+        12,
+        1,
+        0,
+        0
+      ],
+      "hd_gamma": 7.739753453188269,
+      "utility": 7.739753453188269,
+      "n_candidates": 112,
+      "bins_clearing_2sigma": [
+        "Prof-specialty",
+        "Craft-repair",
+        "Exec-managerial",
+        "Adm-clerical",
+        "Sales",
+        "Other-service",
+        "Machine-op-inspct",
+        "Transport-moving",
+        "Handlers-cleaners",
+        "Farming-fishing",
+        "Tech-support",
+        "Protective-serv"
+      ],
+      "exact_share_q1": [
+        0.0971,
+        0.1854,
+        0.1185,
+        0.1311,
+        0.1075,
+        0.0726,
+        0.1093,
+        0.0,
+        0.0516,
+        0.0578,
+        0.0179,
+        0.0388,
+        0.0085,
+        0.0041,
+        0.0
+      ],
+      "exact_share_q2": [
+        0.128,
+        0.2763,
+        0.1297,
+        0.0194,
+        0.1621,
+        0.0778,
+        0.0284,
+        0.0,
+        0.0478,
+        0.0089,
+        0.111,
+        0.0097,
+        0.0008,
+        0.0,
+        0.0
+      ],
+      "noisy_total_q1": 16980.156,
+      "noisy_total_q2": 1159.517,
+      "exact_total_q1": 17030,
+      "exact_total_q2": 1234,
+      "exact_abs_diff_total": 15796,
+      "share_of_releases_with_this_explanation": 0.5,
+      "share_of_releases_explaining_this_attr": 1.0
+    },
+    {
+      "round": 2,
+      "view": "hoursPerWeek='40-49'",
+      "attr": "education",
+      "bins": [
+        "HS-grad",
+        "Some-college",
+        "Bachelors",
+        "Masters",
+        "Assoc-voc",
+        "11th",
+        "Assoc-acdm",
+        "10th",
+        "7th-8th",
+        "Prof-school",
+        "9th",
+        "12th",
+        "Doctorate",
+        "5th-6th",
+        "1st-4th",
+        "Preschool"
+      ],
+      "noisy_h1": [
+        7599.297,
+        4132.24,
+        3118.656,
+        720.147,
+        1009.213,
+        657.642,
+        647.909,
+        584.678,
+        377.675,
+        104.667,
+        316.853,
+        267.953,
+        91.529,
+        255.021,
+        97.39,
+        29.495
+      ],
+      "noisy_h2": [
+        441.617,
+        267.609,
+        204.503,
+        90.396,
+        109.183,
+        58.376,
+        50.014,
+        78.918,
+        71.937,
+        28.469,
+        34.845,
+        -18.892,
+        22.11,
+        16.351,
+        13.826,
+        -20.565
+      ],
+      "exact_n": [
+        9731,
+        5775,
+        4480,
+        1329,
+        1314,
+        839,
+        906,
+        736,
+        528,
+        282,
+        460,
+        340,
+        238,
+        331,
+        142,
+        43
+      ],
+      "exact_h1": [
+        7591,
+        4134,
+        3109,
+        714,
+        1016,
+        680,
+        642,
+        575,
+        383,
+        133,
+        348,
+        272,
+        104,
+        286,
+        124,
+        32
+      ],
+      "exact_h2": [
+        464,
+        255,
+        214,
+        69,
+        62,
+        41,
+        37,
+        36,
+        49,
+        49,
+        29,
+        11,
+        23,
+        7,
+        5,
+        3
+      ],
+      "hd_gamma": 8.034160865154925,
+      "utility": 8.034160865154925,
+      "n_candidates": 111,
+      "bins_clearing_2sigma": [
+        "HS-grad",
+        "Some-college",
+        "Bachelors",
+        "Masters",
+        "Assoc-voc",
+        "11th",
+        "Assoc-acdm",
+        "10th",
+        "7th-8th",
+        "9th",
+        "12th",
+        "5th-6th"
+      ],
+      "exact_share_q1": [
+        0.3769,
+        0.2052,
+        0.1543,
+        0.0354,
+        0.0504,
+        0.0338,
+        0.0319,
+        0.0285,
+        0.019,
+        0.0066,
+        0.0173,
+        0.0135,
+        0.0052,
+        0.0142,
+        0.0062,
+        0.0016
+      ],
+      "exact_share_q2": [
+        0.3427,
+        0.1883,
+        0.1581,
+        0.051,
+        0.0458,
+        0.0303,
+        0.0273,
+        0.0266,
+        0.0362,
+        0.0362,
+        0.0214,
+        0.0081,
+        0.017,
+        0.0052,
+        0.0037,
+        0.0022
+      ],
+      "noisy_total_q1": 20010.365,
+      "noisy_total_q2": 1448.697,
+      "exact_total_q1": 20143,
+      "exact_total_q2": 1354,
+      "exact_abs_diff_total": 18789,
+      "share_of_releases_with_this_explanation": 0.8,
+      "share_of_releases_explaining_this_attr": 1.0
+    },
+    {
+      "round": 3,
+      "view": "race='White' AND hoursPerWeek='40-49'",
+      "attr": "relationship",
+      "bins": [
+        "Husband",
+        "Not-in-family",
+        "Own-child",
+        "Unmarried",
+        "Wife",
+        "Other-relative"
+      ],
+      "noisy_h1": [
+        7392.041,
+        4671.153,
+        2103.39,
+        1662.088,
+        701.756,
+        484.481
+      ],
+      "noisy_h2": [
+        757.658,
+        239.088,
+        80.577,
+        68.068,
+        58.756,
+        -21.086
+      ],
+      "exact_n": [
+        10429,
+        6057,
+        2792,
+        2173,
+        981,
+        615
+      ],
+      "exact_h1": [
+        7392,
+        4675,
+        2123,
+        1652,
+        688,
+        500
+      ],
+      "exact_h2": [
+        758,
+        241,
+        90,
+        80,
+        46,
+        19
+      ],
+      "hd_gamma": 3.911348138621973,
+      "utility": 3.911348138621973,
+      "n_candidates": 110,
+      "bins_clearing_2sigma": [
+        "Husband",
+        "Not-in-family",
+        "Own-child",
+        "Unmarried",
+        "Wife",
+        "Other-relative"
+      ],
+      "exact_share_q1": [
+        0.4341,
+        0.2745,
+        0.1247,
+        0.097,
+        0.0404,
+        0.0294
+      ],
+      "exact_share_q2": [
+        0.6143,
+        0.1953,
+        0.0729,
+        0.0648,
+        0.0373,
+        0.0154
+      ],
+      "noisy_total_q1": 17014.909,
+      "noisy_total_q2": 1183.061,
+      "exact_total_q1": 17030,
+      "exact_total_q2": 1234,
+      "exact_abs_diff_total": 15796,
+      "share_of_releases_with_this_explanation": 0.4,
+      "share_of_releases_explaining_this_attr": 1.0
+    },
+    {
+      "round": 4,
+      "view": "education='HS-grad' AND hoursPerWeek='40-49'",
+      "attr": "age",
+      "bins": [
+        "<20",
+        "20-29",
+        "30-39",
+        "40-49",
+        "50-59",
+        "60-69",
+        "70+"
+      ],
+      "noisy_h1": [
+        186.442,
+        2086.691,
+        2290.736,
+        1603.005,
+        1088.577,
+        300.949,
+        30.065
+      ],
+      "noisy_h2": [
+        -23.118,
+        68.159,
+        137.963,
+        106.944,
+        74.231,
+        38.573,
+        -1.966
+      ],
+      "exact_n": [
+        233,
+        2458,
+        2839,
+        2110,
+        1509,
+        510,
+        72
+      ],
+      "exact_h1": [
+        184,
+        2098,
+        2284,
+        1607,
+        1091,
+        298,
+        29
+      ],
+      "exact_h2": [
+        7,
+        74,
+        132,
+        111,
+        81,
+        46,
+        13
+      ],
+      "hd_gamma": 3.692275442677188,
+      "utility": 3.692275442677188,
+      "n_candidates": 109,
+      "bins_clearing_2sigma": [
+        "<20",
+        "20-29",
+        "30-39",
+        "40-49",
+        "50-59",
+        "60-69"
+      ],
+      "exact_share_q1": [
+        0.0242,
+        0.2764,
+        0.3009,
+        0.2117,
+        0.1437,
+        0.0393,
+        0.0038
+      ],
+      "exact_share_q2": [
+        0.0151,
+        0.1595,
+        0.2845,
+        0.2392,
+        0.1746,
+        0.0991,
+        0.028
+      ],
+      "noisy_total_q1": 7586.464999999999,
+      "noisy_total_q2": 400.786,
+      "exact_total_q1": 7591,
+      "exact_total_q2": 464,
+      "exact_abs_diff_total": 7127,
+      "share_of_releases_with_this_explanation": 0.1,
+      "share_of_releases_explaining_this_attr": 0.8
+    },
+    {
+      "round": 5,
+      "view": "gender='Male' AND hoursPerWeek='40-49'",
+      "attr": "occupation",
+      "bins": [
+        "Prof-specialty",
+        "Craft-repair",
+        "Exec-managerial",
+        "Adm-clerical",
+        "Sales",
+        "Other-service",
+        "Machine-op-inspct",
+        "NA",
+        "Transport-moving",
+        "Handlers-cleaners",
+        "Farming-fishing",
+        "Tech-support",
+        "Protective-serv",
+        "Priv-house-serv",
+        "Armed-Forces"
+      ],
+      "noisy_h1": [
+        1296.721,
+        3432.004,
+        1417.703,
+        845.294,
+        1358.027,
+        846.576,
+        1782.479,
+        38.148,
+        1011.399,
+        1090.285,
+        309.559,
+        493.803,
+        177.907,
+        -1.762,
+        2.244
+      ],
+      "noisy_h2": [
+        147.746,
+        374.639,
+        150.718,
+        -1.184,
+        187.311,
+        39.527,
+        24.389,
+        2.93,
+        50.562,
+        10.496,
+        167.083,
+        23.447,
+        -8.339,
+        -18.538,
+        -6.328
+      ],
+      "exact_n": [
+        2045,
+        4110,
+        2203,
+        1254,
+        1681,
+        1102,
+        1808,
+        676,
+        1263,
+        1171,
+        532,
+        621,
+        570,
+        4,
+        11
+      ],
+      "exact_h1": [
+        1248,
+        3356,
+        1437,
+        866,
+        1345,
+        858,
+        1732,
+        0,
+        1020,
+        1075,
+        319,
+        495,
+        162,
+        4,
+        0
+      ],
+      "exact_h2": [
+        140,
+        358,
+        154,
+        13,
+        187,
+        41,
+        31,
+        0,
+        68,
+        10,
+        138,
+        10,
+        1,
+        0,
+        0
+      ],
+      "hd_gamma": 7.153730698525567,
+      "utility": 3.5768653492627833,
+      "n_candidates": 108,
+      "bins_clearing_2sigma": [
+        "Prof-specialty",
+        "Craft-repair",
+        "Exec-managerial",
+        "Adm-clerical",
+        "Sales",
+        "Other-service",
+        "Machine-op-inspct",
+        "Transport-moving",
+        "Handlers-cleaners",
+        "Farming-fishing",
+        "Tech-support",
+        "Protective-serv"
+      ],
+      "exact_share_q1": [
+        0.0897,
+        0.2411,
+        0.1033,
+        0.0622,
+        0.0966,
+        0.0617,
+        0.1245,
+        0.0,
+        0.0733,
+        0.0772,
+        0.0229,
+        0.0356,
+        0.0116,
+        0.0003,
+        0.0
+      ],
+      "exact_share_q2": [
+        0.1216,
+        0.311,
+        0.1338,
+        0.0113,
+        0.1625,
+        0.0356,
+        0.0269,
+        0.0,
+        0.0591,
+        0.0087,
+        0.1199,
+        0.0087,
+        0.0009,
+        0.0,
+        0.0
+      ],
+      "noisy_total_q1": 14100.386999999997,
+      "noisy_total_q2": 1144.459,
+      "exact_total_q1": 13917,
+      "exact_total_q2": 1151,
+      "exact_abs_diff_total": 12766,
+      "share_of_releases_with_this_explanation": 0.1,
+      "share_of_releases_explaining_this_attr": 1.0
+    }
+  ],
+  "releases": {
+    "n": 10,
+    "selections": [
+      [
+        [
+          "race='White' AND hoursPerWeek='40-49'",
+          "occupation"
+        ],
+        [
+          "hoursPerWeek='40-49'",
+          "education"
+        ],
+        [
+          "race='White' AND hoursPerWeek='40-49'",
+          "relationship"
+        ],
+        [
+          "education='HS-grad' AND hoursPerWeek='40-49'",
+          "age"
+        ],
+        [
+          "gender='Male' AND hoursPerWeek='40-49'",
+          "occupation"
+        ]
+      ],
+      [
+        [
+          "hoursPerWeek='40-49'",
+          "occupation"
+        ],
+        [
+          "race='White'",
+          "education"
+        ],
+        [
+          "race='White' AND gender='Female'",
+          "age"
+        ],
+        [
+          "education='HS-grad' AND hoursPerWeek='40-49'",
+          "maritalStatus"
+        ],
+        [
+          "education='HS-grad' AND hoursPerWeek='40-49'",
+          "relationship"
+        ]
+      ],
+      [
+        [
+          "hoursPerWeek='40-49'",
+          "occupation"
+        ],
+        [
+          "hoursPerWeek='40-49'",
+          "education"
+        ],
+        [
+          "race='White' AND hoursPerWeek='40-49'",
+          "occupation"
+        ],
+        [
+          "gender='Female'",
+          "hoursPerWeek"
+        ],
+        [
+          "education='HS-grad' AND hoursPerWeek='40-49'",
+          "relationship"
+        ]
+      ],
+      [
+        [
+          "hoursPerWeek='40-49'",
+          "education"
+        ],
+        [
+          "hoursPerWeek='40-49'",
+          "occupation"
+        ],
+        [
+          "gender='Male'",
+          "education"
+        ],
+        [
+          "education='HS-grad'",
+          "occupation"
+        ],
+        [
+          "race='White'",
+          "relationship"
+        ]
+      ],
+      [
+        [
+          "hoursPerWeek='40-49'",
+          "education"
+        ],
+        [
+          "race='White'",
+          "occupation"
+        ],
+        [
+          "gender='Female'",
+          "age"
+        ],
+        [
+          "education='Some-college'",
+          "maritalStatus"
+        ],
+        [
+          "race='White' AND hoursPerWeek='40-49'",
+          "relationship"
+        ]
+      ],
+      [
+        [
+          "gender='Male' AND hoursPerWeek='40-49'",
+          "education"
+        ],
+        [
+          "race='White' AND hoursPerWeek='40-49'",
+          "occupation"
+        ],
+        [
+          "race='White' AND gender='Female'",
+          "age"
+        ],
+        [
+          "race='White' AND gender='Male'",
+          "education"
+        ],
+        [
+          "hoursPerWeek='40-49'",
+          "relationship"
+        ]
+      ],
+      [
+        [
+          "hoursPerWeek='40-49'",
+          "education"
+        ],
+        [
+          "race='White'",
+          "occupation"
+        ],
+        [
+          "race='White' AND hoursPerWeek='40-49'",
+          "age"
+        ],
+        [
+          "race='White' AND hoursPerWeek='40-49'",
+          "relationship"
+        ],
+        [
+          "gender='Male'",
+          "occupation"
+        ]
+      ],
+      [
+        [
+          "hoursPerWeek='40-49'",
+          "education"
+        ],
+        [
+          "hoursPerWeek='40-49'",
+          "occupation"
+        ],
+        [
+          "race='White' AND hoursPerWeek='40-49'",
+          "occupation"
+        ],
+        [
+          "education='HS-grad' AND hoursPerWeek='40-49'",
+          "relationship"
+        ],
+        [
+          "gender='Male' AND hoursPerWeek='40-49'",
+          "age"
+        ]
+      ],
+      [
+        [
+          "hoursPerWeek='40-49'",
+          "education"
+        ],
+        [
+          "race='White' AND hoursPerWeek='40-49'",
+          "occupation"
+        ],
+        [
+          "race='White' AND hoursPerWeek='40-49'",
+          "relationship"
+        ],
+        [
+          "gender='Female'",
+          "age"
+        ],
+        [
+          "race='White' AND hoursPerWeek='40-49'",
+          "education"
+        ]
+      ],
+      [
+        [
+          "hoursPerWeek='40-49'",
+          "occupation"
+        ],
+        [
+          "hoursPerWeek='40-49'",
+          "education"
+        ],
+        [
+          "race='White' AND gender='Female'",
+          "maritalStatus"
+        ],
+        [
+          "education='HS-grad' AND race='White'",
+          "relationship"
+        ],
+        [
+          "race='White' AND hoursPerWeek='40-49'",
+          "age"
+        ]
+      ]
+    ],
+    "retained_overlap_with_exact_top_tau": [
+      0.9333333333333333,
+      1.0,
+      0.9333333333333333,
+      1.0,
+      1.0,
+      1.0,
+      0.9333333333333333,
+      0.9333333333333333,
+      1.0,
+      0.9333333333333333
+    ]
+  },
+  "timings": {
+    "view_stage_ms": 0.14883800000120573,
+    "explanation_stage_ms": 9.43558299999836,
+    "mechanism_ms": 9.584420999999566,
+    "cache_build_s": 0.2774632069999825
+  },
+  "note": "exact_* fields are NOT differentially private; they are reported only to check the text."
+}

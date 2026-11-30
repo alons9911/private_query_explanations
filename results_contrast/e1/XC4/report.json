@@ -1,0 +1,951 @@
+{
+  "pair": {
+    "pair": "XC4",
+    "dataset": "compas",
+    "synthetic_data": false,
+    "N": 11757,
+    "kind": "contrast",
+    "Q1": "c_charge_degree = 'felony'",
+    "Q2": "c_charge_degree = 'misdemeanor'",
+    "|Q1|": 7232,
+    "|Q2|": 3771,
+    "|Q1 & Q2|": 0,
+    "aggregate": "decile_score",
+    "AVG_Q1": 4.825328719723183,
+    "AVG_Q2": 3.6203875763206796,
+    "excluded_group_attrs": [
+      "c_charge_degree"
+    ],
+    "disjoint_outputs": true
+  },
+  "parameters": {
+    "k": 5,
+    "lambda": 0.5,
+    "epsilon": 1.0,
+    "eps_P": 0.333333333,
+    "eps_S": 0.333333333,
+    "eps_H": 0.333333334,
+    "tau": 15,
+    "gamma": 147.15824350031113,
+    "gamma_R": 117.57000000000001,
+    "|P|": 323,
+    "|Attrs|": 9,
+    "Delta_Use": 0.00017011142298205324,
+    "laplace_scale_per_bin": 29.999999940000002,
+    "sigma_of_released_difference": 59.999999880000004
+  },
+  "view_stage": {
+    "exact_top_tau": [
+      {
+        "rank": 1,
+        "view": "sex='Male'",
+        "use": 0.7323828853382514,
+        "coverage": 0.7436420855660457,
+        "representativeness": 0.9848593826972232
+      },
+      {
+        "rank": 2,
+        "view": "is_recid='no'",
+        "use": 0.5959930267283298,
+        "coverage": 0.622948030960279,
+        "representativeness": 0.9567299310820554
+      },
+      {
+        "rank": 3,
+        "view": "sex='Male' AND is_recid='no'",
+        "use": 0.45809629924328044,
+        "coverage": 0.47928893425193503,
+        "representativeness": 0.9557831748364237
+      },
+      {
+        "rank": 4,
+        "view": "race='African-American'",
+        "use": 0.4405453579332139,
+        "coverage": 0.4667006889512631,
+        "representativeness": 0.9439569479170395
+      },
+      {
+        "rank": 5,
+        "view": "sex='Male' AND race='African-American'",
+        "use": 0.3491547872998727,
+        "coverage": 0.37790252615463127,
+        "representativeness": 0.9239281643674553
+      },
+      {
+        "rank": 6,
+        "view": "age='25-34'",
+        "use": 0.33607177502843766,
+        "coverage": 0.348303138555754,
+        "representativeness": 0.9648829936530748
+      },
+      {
+        "rank": 7,
+        "view": "race='Caucasian'",
+        "use": 0.3084994488948877,
+        "coverage": 0.32372203793484733,
+        "representativeness": 0.9529763585541762
+      },
+      {
+        "rank": 8,
+        "view": "decile_score='1-2'",
+        "use": 0.29191582213572365,
+        "coverage": 0.3261886535680871,
+        "representativeness": 0.8949294187352551
+      },
+      {
+        "rank": 9,
+        "view": "is_recid='yes'",
+        "use": 0.2801543395404469,
+        "coverage": 0.3128349068639959,
+        "representativeness": 0.8955341408311676
+      },
+      {
+        "rank": 10,
+        "view": "race='African-American' AND is_recid='no'",
+        "use": 0.27056196415870376,
+        "coverage": 0.2824700178616994,
+        "representativeness": 0.957843123340524
+      },
+      {
+        "rank": 11,
+        "view": "priors_count='0'",
+        "use": 0.26774917332446446,
+        "coverage": 0.2926767032406226,
+        "representativeness": 0.9148291283858554
+      },
+      {
+        "rank": 12,
+        "view": "sex='Male' AND age='25-34'",
+        "use": 0.2623147543367979,
+        "coverage": 0.2763460066343455,
+        "representativeness": 0.9492257823138606
+      },
+      {
+        "rank": 13,
+        "view": "decile_score='1-2' AND is_recid='no'",
+        "use": 0.23731263593966334,
+        "coverage": 0.2671599897933146,
+        "representativeness": 0.8882791024331811
+      },
+      {
+        "rank": 14,
+        "view": "sex='Male' AND race='Caucasian'",
+        "use": 0.23434218441166432,
+        "coverage": 0.24572595049757592,
+        "representativeness": 0.953672918701259
+      },
+      {
+        "rank": 15,
+        "view": "sex='Male' AND is_recid='yes'",
+        "use": 0.23268327020825344,
+        "coverage": 0.2642680956026197,
+        "representativeness": 0.8804818821494804
+      }
+    ],
+    "retained": [
+      {
+        "noisy_rank": 1,
+        "view": "sex='Male'",
+        "exact_rank": 1,
+        "use": 0.7323828853382514,
+        "coverage": 0.7436420855660457,
+        "representativeness": 0.9848593826972232
+      },
+      {
+        "noisy_rank": 2,
+        "view": "is_recid='no'",
+        "exact_rank": 2,
+        "use": 0.5959930267283298,
+        "coverage": 0.622948030960279,
+        "representativeness": 0.9567299310820554
+      },
+      {
+        "noisy_rank": 3,
+        "view": "sex='Male' AND is_recid='no'",
+        "exact_rank": 3,
+        "use": 0.45809629924328044,
+        "coverage": 0.47928893425193503,
+        "representativeness": 0.9557831748364237
+      },
+      {
+        "noisy_rank": 4,
+        "view": "race='African-American'",
+        "exact_rank": 4,
+        "use": 0.4405453579332139,
+        "coverage": 0.4667006889512631,
+        "representativeness": 0.9439569479170395
+      },
+      {
+        "noisy_rank": 5,
+        "view": "age='25-34'",
+        "exact_rank": 6,
+        "use": 0.33607177502843766,
+        "coverage": 0.348303138555754,
+        "representativeness": 0.9648829936530748
+      },
+      {
+        "noisy_rank": 6,
+        "view": "sex='Male' AND race='African-American'",
+        "exact_rank": 5,
+        "use": 0.3491547872998727,
+        "coverage": 0.37790252615463127,
+        "representativeness": 0.9239281643674553
+      },
+      {
+        "noisy_rank": 7,
+        "view": "race='Caucasian'",
+        "exact_rank": 7,
+        "use": 0.3084994488948877,
+        "coverage": 0.32372203793484733,
+        "representativeness": 0.9529763585541762
+      },
+      {
+        "noisy_rank": 8,
+        "view": "decile_score='1-2'",
+        "exact_rank": 8,
+        "use": 0.29191582213572365,
+        "coverage": 0.3261886535680871,
+        "representativeness": 0.8949294187352551
+      },
+      {
+        "noisy_rank": 9,
+        "view": "is_recid='yes'",
+        "exact_rank": 9,
+        "use": 0.2801543395404469,
+        "coverage": 0.3128349068639959,
+        "representativeness": 0.8955341408311676
+      },
+      {
+        "noisy_rank": 10,
+        "view": "sex='Male' AND decile_score='1-2'",
+        "exact_rank": 16,
+        "use": 0.22973528599218163,
+        "coverage": 0.25754869439482864,
+        "representativeness": 0.8920071854062348
+      },
+      {
+        "noisy_rank": 11,
+        "view": "priors_count='0'",
+        "exact_rank": 11,
+        "use": 0.26774917332446446,
+        "coverage": 0.2926767032406226,
+        "representativeness": 0.9148291283858554
+      },
+      {
+        "noisy_rank": 12,
+        "view": "sex='Male' AND age='25-34'",
+        "exact_rank": 12,
+        "use": 0.2623147543367979,
+        "coverage": 0.2763460066343455,
+        "representativeness": 0.9492257823138606
+      },
+      {
+        "noisy_rank": 13,
+        "view": "sex='Male' AND race='Caucasian'",
+        "exact_rank": 14,
+        "use": 0.23434218441166432,
+        "coverage": 0.24572595049757592,
+        "representativeness": 0.953672918701259
+      },
+      {
+        "noisy_rank": 14,
+        "view": "race='African-American' AND is_recid='no'",
+        "exact_rank": 10,
+        "use": 0.27056196415870376,
+        "coverage": 0.2824700178616994,
+        "representativeness": 0.957843123340524
+      },
+      {
+        "noisy_rank": 15,
+        "view": "sex='Male' AND is_recid='yes'",
+        "exact_rank": 15,
+        "use": 0.23268327020825344,
+        "coverage": 0.2642680956026197,
+        "representativeness": 0.8804818821494804
+      }
+    ],
+    "overlap_with_exact_top_tau": 0.9333333333333333,
+    "retained_atom_counts": {
+      "sex='Male'": 7,
+      "is_recid='no'": 3,
+      "race='African-American'": 3,
+      "age='25-34'": 2,
+      "race='Caucasian'": 2,
+      "decile_score='1-2'": 2,
+      "is_recid='yes'": 2,
+      "priors_count='0'": 1
+    },
+    "query_attribute_views": []
+  },
+  "explanations": [
+    {
+      "round": 1,
+      "view": "sex='Male' AND decile_score='1-2'",
+      "attr": "priors_count",
+      "bins": [
+        "0",
+        "1",
+        "2-3",
+        "4-6",
+        "7-10",
+        "11+"
+      ],
+      "noisy_h1": [
+        625.102,
+        440.505,
+        346.19,
+        147.627,
+        68.813,
+        28.076
+      ],
+      "noisy_h2": [
+        724.305,
+        318.932,
+        229.794,
+        92.667,
+        25.952,
+        25.691
+      ],
+      "exact_n": [
+        1583,
+        761,
+        586,
+        230,
+        79,
+        31
+      ],
+      "exact_h1": [
+        616,
+        441,
+        354,
+        145,
+        63,
+        24
+      ],
+      "exact_h2": [
+        728,
+        318,
+        231,
+        85,
+        16,
+        7
+      ],
+      "hd_gamma": 0.8302645383989825,
+      "utility": 0.8302645383989825,
+      "n_candidates": 113,
+      "bins_clearing_2sigma": [
+        "1"
+      ],
+      "exact_share_q1": [
+        0.3749,
+        0.2684,
+        0.2155,
+        0.0883,
+        0.0383,
+        0.0146
+      ],
+      "exact_share_q2": [
+        0.5256,
+        0.2296,
+        0.1668,
+        0.0614,
+        0.0116,
+        0.0051
+      ],
+      "noisy_total_q1": 1656.313,
+      "noisy_total_q2": 1417.3410000000001,
+      "exact_total_q1": 1643,
+      "exact_total_q2": 1385,
+      "exact_abs_diff_total": 482,
+      "share_of_releases_with_this_explanation": 0.1,
+      "share_of_releases_explaining_this_attr": 1.0
+    },
+    {
+      "round": 2,
+      "view": "race='African-American'",
+      "attr": "age",
+      "bins": [
+        "<25",
+        "25-34",
+        "35-44",
+        "45-54",
+        "55-64",
+        "65+"
+      ],
+      "noisy_h1": [
+        1051.724,
+        1531.522,
+        643.547,
+        433.638,
+        170.637,
+        47.689
+      ],
+      "noisy_h2": [
+        322.398,
+        664.555,
+        281.86,
+        216.48,
+        116.842,
+        33.262
+      ],
+      "exact_n": [
+        1449,
+        2357,
+        1041,
+        607,
+        305,
+        54
+      ],
+      "exact_h1": [
+        1054,
+        1556,
+        644,
+        381,
+        203,
+        33
+      ],
+      "exact_h2": [
+        311,
+        692,
+        335,
+        177,
+        83,
+        18
+      ],
+      "hd_gamma": 1.6810474118862864,
+      "utility": 1.6810474118862864,
+      "n_candidates": 112,
+      "bins_clearing_2sigma": [
+        "<25",
+        "25-34",
+        "35-44",
+        "45-54"
+      ],
+      "exact_share_q1": [
+        0.2723,
+        0.402,
+        0.1664,
+        0.0984,
+        0.0524,
+        0.0085
+      ],
+      "exact_share_q2": [
+        0.1925,
+        0.4282,
+        0.2073,
+        0.1095,
+        0.0514,
+        0.0111
+      ],
+      "noisy_total_q1": 3878.757,
+      "noisy_total_q2": 1635.3970000000002,
+      "exact_total_q1": 3871,
+      "exact_total_q2": 1616,
+      "exact_abs_diff_total": 2255,
+      "share_of_releases_with_this_explanation": 0.3,
+      "share_of_releases_explaining_this_attr": 1.0
+    },
+    {
+      "round": 3,
+      "view": "race='African-American'",
+      "attr": "decile_score",
+      "bins": [
+        "1-2",
+        "3-4",
+        "5-6",
+        "7-8",
+        "9-10",
+        "NA"
+      ],
+      "noisy_h1": [
+        740.827,
+        760.746,
+        726.125,
+        838.031,
+        801.3,
+        25.801
+      ],
+      "noisy_h2": [
+        502.544,
+        323.241,
+        290.726,
+        231.454,
+        201.046,
+        -4.286
+      ],
+      "exact_n": [
+        1317,
+        1162,
+        1110,
+        1161,
+        1057,
+        6
+      ],
+      "exact_h1": [
+        730,
+        765,
+        743,
+        836,
+        795,
+        2
+      ],
+      "exact_h2": [
+        503,
+        314,
+        320,
+        277,
+        201,
+        1
+      ],
+      "hd_gamma": 1.7631453863841011,
+      "utility": 1.7631453863841011,
+      "n_candidates": 111,
+      "bins_clearing_2sigma": [
+        "1-2",
+        "3-4",
+        "5-6",
+        "7-8",
+        "9-10"
+      ],
+      "exact_share_q1": [
+        0.1886,
+        0.1976,
+        0.1919,
+        0.216,
+        0.2054,
+        0.0005
+      ],
+      "exact_share_q2": [
+        0.3113,
+        0.1943,
+        0.198,
+        0.1714,
+        0.1244,
+        0.0006
+      ],
+      "noisy_total_q1": 3892.8299999999995,
+      "noisy_total_q2": 1544.725,
+      "exact_total_q1": 3871,
+      "exact_total_q2": 1616,
+      "exact_abs_diff_total": 2255,
+      "share_of_releases_with_this_explanation": 0.2,
+      "share_of_releases_explaining_this_attr": 1.0
+    },
+    {
+      "round": 4,
+      "view": "sex='Male' AND is_recid='no'",
+      "attr": "priors_count",
+      "bins": [
+        "0",
+        "1",
+        "2-3",
+        "4-6",
+        "7-10",
+        "11+"
+      ],
+      "noisy_h1": [
+        1125.116,
+        815.619,
+        723.837,
+        452.617,
+        284.517,
+        280.263
+      ],
+      "noisy_h2": [
+        863.448,
+        380.91,
+        334.288,
+        207.212,
+        89.171,
+        84.72
+      ],
+      "exact_n": [
+        1976,
+        1224,
+        1086,
+        634,
+        377,
+        348
+      ],
+      "exact_h1": [
+        1096,
+        812,
+        727,
+        459,
+        295,
+        278
+      ],
+      "exact_h2": [
+        876,
+        409,
+        357,
+        175,
+        81,
+        70
+      ],
+      "hd_gamma": 1.889477998417976,
+      "utility": 0.944738999208988,
+      "n_candidates": 110,
+      "bins_clearing_2sigma": [
+        "0",
+        "1",
+        "2-3",
+        "4-6",
+        "7-10",
+        "11+"
+      ],
+      "exact_share_q1": [
+        0.2989,
+        0.2214,
+        0.1983,
+        0.1252,
+        0.0804,
+        0.0758
+      ],
+      "exact_share_q2": [
+        0.4451,
+        0.2078,
+        0.1814,
+        0.0889,
+        0.0412,
+        0.0356
+      ],
+      "noisy_total_q1": 3681.969,
+      "noisy_total_q2": 1959.749,
+      "exact_total_q1": 3667,
+      "exact_total_q2": 1968,
+      "exact_abs_diff_total": 1699,
+      "share_of_releases_with_this_explanation": 0.1,
+      "share_of_releases_explaining_this_attr": 1.0
+    },
+    {
+      "round": 5,
+      "view": "sex='Male' AND race='African-American'",
+      "attr": "age",
+      "bins": [
+        "<25",
+        "25-34",
+        "35-44",
+        "45-54",
+        "55-64",
+        "65+"
+      ],
+      "noisy_h1": [
+        867.784,
+        1282.927,
+        522.93,
+        309.961,
+        173.941,
+        37.528
+      ],
+      "noisy_h2": [
+        210.019,
+        490.606,
+        226.902,
+        154.65,
+        64.846,
+        -9.537
+      ],
+      "exact_n": [
+        1166,
+        1894,
+        820,
+        498,
+        273,
+        46
+      ],
+      "exact_h1": [
+        869,
+        1278,
+        511,
+        309,
+        187,
+        25
+      ],
+      "exact_h2": [
+        224,
+        542,
+        260,
+        149,
+        71,
+        18
+      ],
+      "hd_gamma": 1.671612363499266,
+      "utility": 0.835806181749633,
+      "n_candidates": 109,
+      "bins_clearing_2sigma": [
+        "<25",
+        "25-34",
+        "35-44",
+        "45-54"
+      ],
+      "exact_share_q1": [
+        0.2734,
+        0.402,
+        0.1607,
+        0.0972,
+        0.0588,
+        0.0079
+      ],
+      "exact_share_q2": [
+        0.1772,
+        0.4288,
+        0.2057,
+        0.1179,
+        0.0562,
+        0.0142
+      ],
+      "noisy_total_q1": 3195.0709999999995,
+      "noisy_total_q2": 1137.486,
+      "exact_total_q1": 3179,
+      "exact_total_q2": 1264,
+      "exact_abs_diff_total": 1915,
+      "share_of_releases_with_this_explanation": 0.4,
+      "share_of_releases_explaining_this_attr": 1.0
+    }
+  ],
+  "releases": {
+    "n": 10,
+    "selections": [
+      [
+        [
+          "sex='Male' AND decile_score='1-2'",
+          "priors_count"
+        ],
+        [
+          "race='African-American'",
+          "age"
+        ],
+        [
+          "race='African-American'",
+          "decile_score"
+        ],
+        [
+          "sex='Male' AND is_recid='no'",
+          "priors_count"
+        ],
+        [
+          "sex='Male' AND race='African-American'",
+          "age"
+        ]
+      ],
+      [
+        [
+          "is_recid='yes'",
+          "priors_count"
+        ],
+        [
+          "sex='Male' AND race='African-American'",
+          "age"
+        ],
+        [
+          "race='African-American' AND is_recid='no'",
+          "decile_score"
+        ],
+        [
+          "sex='Male' AND is_recid='no'",
+          "race"
+        ],
+        [
+          "race='African-American'",
+          "is_violent_recid"
+        ]
+      ],
+      [
+        [
+          "is_recid='no'",
+          "priors_count"
+        ],
+        [
+          "race='African-American'",
+          "decile_score"
+        ],
+        [
+          "sex='Male' AND is_recid='yes'",
+          "age"
+        ],
+        [
+          "age='25-34'",
+          "decile_score"
+        ],
+        [
+          "race='African-American'",
+          "priors_count"
+        ]
+      ],
+      [
+        [
+          "sex='Male' AND race='African-American'",
+          "priors_count"
+        ],
+        [
+          "sex='Male' AND race='African-American'",
+          "age"
+        ],
+        [
+          "sex='Male' AND age='25-34'",
+          "priors_count"
+        ],
+        [
+          "sex='Male' AND is_recid='no'",
+          "decile_score"
+        ],
+        [
+          "is_recid='no'",
+          "decile_score"
+        ]
+      ],
+      [
+        [
+          "race='African-American' AND is_recid='no'",
+          "decile_score"
+        ],
+        [
+          "sex='Male'",
+          "priors_count"
+        ],
+        [
+          "priors_count='0'",
+          "decile_score"
+        ],
+        [
+          "is_recid='no'",
+          "priors_count"
+        ],
+        [
+          "race='African-American'",
+          "age"
+        ]
+      ],
+      [
+        [
+          "race='African-American'",
+          "priors_count"
+        ],
+        [
+          "sex='Male'",
+          "decile_score"
+        ],
+        [
+          "sex='Male' AND race='African-American'",
+          "age"
+        ],
+        [
+          "sex='Male'",
+          "priors_count"
+        ],
+        [
+          "is_recid='yes'",
+          "decile_score"
+        ]
+      ],
+      [
+        [
+          "age='25-34'",
+          "priors_count"
+        ],
+        [
+          "sex='Male' AND is_recid='no'",
+          "decile_score"
+        ],
+        [
+          "race='African-American'",
+          "age"
+        ],
+        [
+          "sex='Male'",
+          "juv_misd_count"
+        ],
+        [
+          "race='African-American' AND is_recid='no'",
+          "juv_fel_count"
+        ]
+      ],
+      [
+        [
+          "is_recid='yes'",
+          "priors_count"
+        ],
+        [
+          "race='African-American' AND is_recid='no'",
+          "decile_score"
+        ],
+        [
+          "sex='Male'",
+          "priors_count"
+        ],
+        [
+          "sex='Male'",
+          "juv_misd_count"
+        ],
+        [
+          "sex='Male' AND is_recid='no'",
+          "age"
+        ]
+      ],
+      [
+        [
+          "race='African-American'",
+          "priors_count"
+        ],
+        [
+          "sex='Male' AND is_recid='yes'",
+          "priors_count"
+        ],
+        [
+          "is_recid='yes'",
+          "age"
+        ],
+        [
+          "age='25-34'",
+          "decile_score"
+        ],
+        [
+          "is_recid='yes'",
+          "race"
+        ]
+      ],
+      [
+        [
+          "race='African-American'",
+          "priors_count"
+        ],
+        [
+          "is_recid='yes'",
+          "decile_score"
+        ],
+        [
+          "sex='Male' AND is_recid='no'",
+          "age"
+        ],
+        [
+          "is_recid='yes'",
+          "race"
+        ],
+        [
+          "is_recid='yes'",
+          "sex"
+        ]
+      ]
+    ],
+    "retained_overlap_with_exact_top_tau": [
+      0.9333333333333333,
+      0.9333333333333333,
+      1.0,
+      0.9333333333333333,
+      0.9333333333333333,
+      0.9333333333333333,
+      0.9333333333333333,
+      0.9333333333333333,
+      0.9333333333333333,
+      0.8666666666666667
+    ]
+  },
+  "timings": {
+    "view_stage_ms": 0.16177600002720283,
+    "explanation_stage_ms": 3.4707529999877806,
+    "mechanism_ms": 3.6325290000149835,
+    "cache_build_s": 0.08170293300003095
+  },
+  "note": "exact_* fields are NOT differentially private; they are reported only to check the text."
+}
