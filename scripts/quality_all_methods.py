@@ -36,6 +36,8 @@ BASE = os.environ.get("QA_BASE", "results")
 d, PAIRS = cfg["defaults"], list(cfg["pairs"])
 if BASE != "results":  # all pairs of that results directory (user, 2026-11-30: refinements and contrasts)
     PAIRS = [p for p in pd.read_csv(Path(BASE) / "rescored" / "bf.csv").pair if p not in ("C4", "R6")]
+if os.environ.get("QA_PAIRS"):  # a subset, for a quick check (write it elsewhere with QA_OUT)
+    PAIRS = os.environ["QA_PAIRS"].split(",")
 ORDER = ["adult", "acsincome", "tax", "compas", "law", "meps"]
 TITLE = {"adult": "Adult", "acsincome": "ACSIncome", "tax": "Tax", "compas": "COMPAS", "law": "Law Students", "meps": "MEPS"}
 R = Path(BASE) / "rescored"
@@ -46,6 +48,12 @@ def attr_at_k(sel, ref, k):
     return sum((a & b).values()) / k
 
 
+import json  # noqa: E402
+_tr = pd.read_csv(Path(BASE) / "e2" / "raw" / "trials.csv", usecols=["pair", "epsilon", "selections"], low_memory=False)
+E2_SEL = _tr[np.isclose(_tr.epsilon, 1)]
+_cp = pd.read_csv(Path(BASE) / "e8" / "raw" / "competitors.csv", usecols=["pair", "method", "epsilon", "selections"],
+                  low_memory=False)
+SS_SEL = _cp[(_cp.method == "SingleStage") & np.isclose(_cp.epsilon, 1)]
 rows = []
 for pid in PAIRS:
     p = resolve_pair(pid)
@@ -54,6 +62,7 @@ for pid in PAIRS:
     g, k, lam = prm.gamma, prm.k, prm.lam
     c = build_cache(p.dataset, p.q1, p.q2, **ORIGINAL_ROUTE)
     cov = c.cov
+    rep = c.rep  # Rep_{gamma_R} with the default gamma_R = N/100 (user, 2026-11-30: representativeness in Table 7)
     opt = opt_all(c, prm, g)
     f_opt = objective(c, opt, lam, g)
     sets = {"NonPrivate": b1(c, prm).selections, "TopTauExhaustive": b2(c, prm, g),
@@ -63,9 +72,18 @@ for pid in PAIRS:
         row[f"ratio_{m}"] = objective(c, sel, lam, g) / f_opt
         row[f"attr_{m}"] = attr_at_k(sel, opt, k)
         row[f"cov_{m}"] = float(np.mean([cov[v] for v, _ in sel]))
+        row[f"rep_{m}"] = float(np.mean([rep[v] for v, _ in sel]))
         row[f"same_as_OPT_{m}"] = sorted(sel) == sorted(opt)
     valid = np.stack([c.valid[a] for a in c.explain_attrs], axis=1)   # views x attrs candidates
     row["cov_Random"] = float((cov[:, None] * valid).sum() / valid.sum())
+    row["rep_Random"] = float((rep[:, None] * valid).sum() / valid.sum())
+    # the stored runs at eps = 1: Rep of the views that PEEQ (E2) and SingleStage (E8) explained, mean over runs
+    lab = {c.view_label(v): v for v in range(c.n_views)}
+    for m, df in (("PEEQ", E2_SEL), ("SingleStage", SS_SEL)):
+        sels = df[df.pair == pid].selections
+        vals = [np.mean([rep[lab[v]] for v, _ in json.loads(x)]) for x in sels]
+        row[f"rep_{m}"] = float(np.mean(vals)) if vals else float("nan")
+        row[f"n_runs_rep_{m}"] = len(vals)
     rows.append(row)
     print(pid, {kk: round(v, 3) for kk, v in row.items() if kk.startswith("ratio")}, flush=True)
 Q = pd.DataFrame(rows)
@@ -90,7 +108,8 @@ Q["cov_SingleStage"] = vp[vp.set == "SingleStage"].set_index("pair").coverage
 Q["chance"] = ch
 if "kind" in rn:  # results_all: the kind of each pair from review_numbers.csv
     Q["kind"] = rn.kind.reindex(Q.index)
-Q.to_csv(R / "quality_all.csv")
+OUT_CSV = Path(os.environ.get("QA_OUT", R / "quality_all.csv"))
+Q.to_csv(OUT_CSV)
 M = ["PEEQ", "OptPEEQ", "NonPrivate", "TopTauExhaustive", "SingleStage", "Random", "OPT", "TopKExhaustive", "FullExhaustive"]
 SRC = {"OptPEEQ": "PEEQ", "TopKExhaustive": "ExhaustiveAll", "FullExhaustive": "ExhaustiveAll"}
 by = Q.groupby("dataset").mean(numeric_only=True).reindex(ORDER)
@@ -104,4 +123,4 @@ print("TopTauExhaustive vs NonPrivate, max |ratio diff|:", float((Q.ratio_TopTau
 import subprocess  # noqa: E402
 subprocess.run([sys.executable, "scripts/quality_all_table.py", "value",  # the paper's colouring (by value, 0-1)
                 os.environ.get("QA_TABLE_OUT", "paper/sections/quality_all_table.tex"), "group"],
-               check=True, env={**os.environ, "QA_CSV": str(R / "quality_all.csv")})
+               check=True, env={**os.environ, "QA_CSV": str(OUT_CSV)})
