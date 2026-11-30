@@ -939,8 +939,8 @@ def fig_alpha() -> list[Path]:
     """Appendix: the smoothing of representativeness, gamma_R = alpha * N, for alpha in {0.001, ..., 1} (user,
     2026-11-30), PEEQ at the defaults, 40 runs per pair and alpha, refinements and contrasts together; means over the
     runs of a pair, then over the pairs of a dataset.  Three subfigures: (a) ApproxRatio against NonPrivOpt by
-    dataset, (b) Rep of the explained views scored with the run's own alpha and with the default, (c) their coverage
-    by dataset.  From results_alpha/rescored/e8_alpha.csv (scripts/rescore_bruteforce.py)."""
+    dataset, (b) the coverage of the explained views by dataset, (c) their Rep with the run's gamma_R = alpha N and
+    with the default gamma_R = N/100.  From results_alpha/rescored/e8_alpha.csv (scripts/rescore_bruteforce.py)."""
     a = pd.read_csv(ROOT / "results_alpha" / "rescored" / "e8_alpha.csv")
     per = a.groupby(["dataset", "pair", "alpha"])[["ratio_BF", "rep_alpha", "rep_default", "cov"]].mean().reset_index()
     xs = [0.001, 0.003, 0.01, 0.03, 0.1, 1]
@@ -974,8 +974,8 @@ def fig_alpha() -> list[Path]:
 
     fig, ax = plt.subplots(figsize=(2.25, 1.6))
     frame(ax, "representativeness", (0, 1))
-    for col, color, mk, lab in (("rep_default", P.AQUA, "o", r"scored with the default $\alpha$"),
-                                ("rep_alpha", P.BLUE, "D", r"scored with the run's $\alpha$")):
+    for col, color, mk, lab in (("rep_default", P.AQUA, "o", r"$\mathit{Rep}_{\gamma_R}$ with $\gamma_R=N/100$ (default)"),
+                                ("rep_alpha", P.BLUE, "D", r"$\mathit{Rep}_{\gamma_R}$ with $\gamma_R=\alpha N$")):
         s = per.groupby("alpha")[col].mean()
         ax.plot(s.index, s.values, color=color, marker=mk, markersize=3.2, linewidth=1.1, label=lab)
     ax.legend(loc="lower left", fontsize=5.6, handlelength=1.6, borderaxespad=0.2)

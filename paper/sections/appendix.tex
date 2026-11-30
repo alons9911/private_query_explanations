@@ -720,9 +720,9 @@ The equal split is as good as any split that we tried, and only view-stage share
 We rerun \sys{} at the defaults with $\gamma_R=\alpha N$ for $\alpha\in\{0.001,0.003,0.01,0.03,0.1,1\}$, with $40$ runs per pair and value, on the $36$ refinements and the $34$ contrasts between groups (Figure~\ref{fig:alpha}).
 For $\alpha$ from $0.001$ to $0.03$, the ApproxRatio of every dataset stays within $0.03$ of its value at the default $\alpha=0.01$ (Figure~\ref{fig:alpha-ratio}).
 Larger values lower it on ACSIncome, from $0.62$ to $0.57$ at $\alpha=0.1$, and on Tax at $\alpha=1$, from $0.52$ to $0.47$.
-The views that \sys{} explains stay as representative and as large.
-Their representativeness scored at the default smoothing stays at $0.91$ and their coverage at $0.25$ (Figures~\ref{fig:alpha-rep} and~\ref{fig:alpha-cov}).
-Scored with the run's own $\alpha$, the representativeness falls to $0.62$ at $\alpha=1$, because a larger $\gamma_R$ moves every score towards the neutral value $\tfrac12$ (Proposition~\ref{prop:rep-range}).}
+The views that \sys{} explains stay as large and as representative.
+Their coverage stays at $0.25$, and their representativeness at the default smoothing, $\Rep_{N/100}$, at $0.91$ (Figures~\ref{fig:alpha-cov} and~\ref{fig:alpha-rep}).
+With the smoothing of the run, $\Rep_{\alpha N}$ falls to $0.62$ at $\alpha=1$, because a larger $\gamma_R$ moves every score towards the neutral value $\tfrac12$ (Proposition~\ref{prop:rep-range}).}
 
 \begin{figure*}[t]
 \centering
@@ -732,16 +732,16 @@ Scored with the run's own $\alpha$, the representativeness falls to $0.62$ at $\
 \label{fig:alpha-ratio}
 \end{subfigure}\hfill
 \begin{subfigure}{0.32\textwidth}
-\includegraphics[width=\linewidth]{figures/exp/alpha_rep.pdf}
-\caption{Representativeness of the explained views}
-\label{fig:alpha-rep}
-\end{subfigure}\hfill
-\begin{subfigure}{0.32\textwidth}
 \includegraphics[width=\linewidth]{figures/exp/alpha_cov.pdf}
 \caption{Coverage of the explained views}
 \label{fig:alpha-cov}
+\end{subfigure}\hfill
+\begin{subfigure}{0.32\textwidth}
+\includegraphics[width=\linewidth]{figures/exp/alpha_rep.pdf}
+\caption{Representativeness of the explained views}
+\label{fig:alpha-rep}
 \end{subfigure}
-\caption{The effect of the smoothing of representativeness, $\gamma_R=\alpha N$, on \sys{} at the defaults, as the mean over the pairs of each dataset, refinements and contrasts together, with the default $\alpha=0.01$ shaded. In (b), the same explained views are scored with the run's own $\alpha$ and with the default one, over all pairs. The colours of (c) are those of (a).}
+\caption{The effect of the smoothing of representativeness, $\gamma_R=\alpha N$, on \sys{} at the defaults, as the mean over the pairs of each dataset, refinements and contrasts together, with the default $\alpha=0.01$ shaded. The colours of (b) are those of (a). (c)~shows, over all pairs, the representativeness of the same explained views with the smoothing of the run, $\Rep_{\alpha N}$, and with the default smoothing, $\Rep_{N/100}$.}
 \label{fig:alpha}
 \end{figure*}
 
