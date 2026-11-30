@@ -4,7 +4,9 @@ PEEQ also drawn separately for the refinements and for the contrasts of each dat
 The pooled series are those of pqde.paper_figures.fig_quality (first row), read from results_all/rescored.
 Writes docs/reviews/preview_eps_by_kind/quality_eps_by_kind.{pdf,png} (variant A: the kind curves in every dataset
 panel) and quality_eps_all_panel.{pdf,png} (variant B: the dataset panels as in the paper, plus a seventh panel with
-PEEQ over all pairs and over each kind), and prints the curves of each kind.
+PEEQ over all pairs and over each kind), quality_eps_by_size.{pdf,png} (variant C: as B, but the seventh panel splits
+the pairs by the size of their outputs, |Q1(D)| + |Q2(D)| below or above 30,000 tuples; see
+docs/reviews/eps_kind_analysis_2026-11-30.md), and prints the curves of each kind.
 
 Usage: python scripts/preview_eps_by_kind.py
 """
@@ -99,6 +101,56 @@ fig.tight_layout(w_pad=0.3, rect=(0, 0, 1, 0.78))
 fig.legend(h + hk[1:], lab + lk[1:], loc="upper center", ncol=4, bbox_to_anchor=(0.5, 1.0), handlelength=2.2,
            columnspacing=1.2)
 print(F._save(fig, "quality_eps_all_panel"))
+
+# variant C: as B, with the seventh panel split by output size instead of kind
+SIZE = 30_000
+rn = pd.read_csv(F.ROOT / "results_all" / "rescored" / "review_numbers.csv").set_index("pair")
+big = (rn.q1 + rn.q2) >= SIZE
+src["small"] = src["e2"][src["e2"].pair.map(~big)]
+src["big"] = src["e2"][src["e2"].pair.map(big)]
+n_small, n_big = src["small"].pair.nunique(), src["big"].pair.nunique()
+SIZE_SERIES = [("small", "value", "ratio_BF", F.NAME["sys"] + f", outputs < 30k tuples ({n_small} pairs)", P.INK2, "v",
+                (0, (3, 1.5))),
+               ("big", "value", "ratio_BF", F.NAME["sys"] + f", outputs $\\geq$ 30k tuples ({n_big} pairs)", P.MUTED, "^",
+                (0, (3, 1.5)))]
+fig, axes = plt.subplots(1, len(dss) + 1, figsize=(7.05, 1.45), squeeze=False, sharex="row")
+panels = [(ds, F.BF_SERIES_EPS) for ds in dss] + [("all", F.BF_SERIES_EPS[:1] + SIZE_SERIES)]
+for j, (ds, ser) in enumerate(panels):
+    ax = axes[0, j]
+    for name, x, col, lab, c, mk, ls in ser:
+        sub = src[name] if ds == "all" else src[name][src[name].dataset == ds]
+        if ds == "all":
+            cv = sub.groupby(["pair", x], as_index=False)[col].mean().groupby(x, as_index=False)[col].mean()
+        else:
+            cv = F._curve(sub, x, col)
+        cv = cv.sort_values(x)
+        ax.plot(cv[x], cv[col], color=c, marker=mk, linestyle=ls, label=lab, markerfacecolor=F.SURF if ls != "-" else c)
+        F._logx(ax, cv[x])
+    ax.set_xticks([0.1, 1, 10])
+    ax.set_xticklabels(["0.1", "1", "10"])
+    ax.set_ylim(0, 1.05)
+    ax.set_yticks([0, 0.25, 0.5, 0.75, 1.0])
+    ax.axhline(1.0, color=P.MUTED, linewidth=0.5, zorder=0)
+    ax.axvspan(0.85, 1.18, color=P.MUTED, alpha=0.18, linewidth=0, zorder=0)
+    if j:
+        ax.set_yticklabels([])
+    n = src["e2"].pair.nunique() if ds == "all" else src["e2"][src["e2"].dataset == ds].pair.nunique()
+    ax.set_title(f"All pairs ({n})" if ds == "all" else f"{F.DS_TITLE[ds]} ({n})")
+    ax.set_xlabel(r"privacy budget $\epsilon$", labelpad=1)
+    ax.tick_params(axis="x", pad=1.5)
+axes[0, 0].set_ylabel("score", labelpad=1)
+h, lab = axes[0, 0].get_legend_handles_labels()
+hk, lk = axes[0, -1].get_legend_handles_labels()
+fig.tight_layout(w_pad=0.3, rect=(0, 0, 1, 0.78))
+fig.legend(h + hk[1:], lab + lk[1:], loc="upper center", ncol=4, bbox_to_anchor=(0.5, 1.0), handlelength=2.2,
+           columnspacing=1.0)
+print(F._save(fig, "quality_eps_by_size"))
+sz = src["e2"].assign(big=src["e2"].pair.map(big)).groupby(["big", "pair", "value"]).ratio_BF.mean().reset_index()
+print("\nApproxRatio of PEEQ by output size (False: < 30k tuples)")
+print(sz.groupby(["value", "big"]).ratio_BF.mean().unstack().round(2).to_string())
+kk = src["e2"].drop_duplicates("pair").assign(big=lambda d: d.pair.map(big))
+print("\npairs by kind and output size"); print(pd.crosstab(kk.kind, kk.big).to_string())
+print("\ndatasets of the small pairs"); print(kk[~kk.big].dataset.value_counts().to_string())
 
 # the numbers behind the kind curves
 pp = src["e2"].groupby(["kind", "dataset", "pair", "value"]).ratio_BF.mean().reset_index()
