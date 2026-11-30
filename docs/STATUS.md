@@ -414,3 +414,12 @@ point); dense sweeps; 22 runtime pairs; eps up to 20; E1 with 10 releases.
   relationship); options (a) exclude declared proxies and rerun those pairs, (b) drop them, (c) keep and say so.
 - 2026-11-30 15:47 UTC: cst-3 restarted again (~15:43); cst-4 stalled at 3 jobs since 14:37. Diagnosis: both went idle with server-side ticks only, and an idle session's container appears to be reclaimed, killing the nohup runner; the healthy shards keep a harness-tracked background wait running and relaunch it on each notification (e.g. ct-8). Both told to adopt that pattern and to relaunch.
 - 2026-11-30 15:45 UTC: cst-3 and cst-4 confirmed: tracked background wait/checkpoint loop running (relaunched on each notification), server-side ticks as fallback, runners alive (cst-3 relaunched 15:44, cst-4 up since ~15:10). cst-4's container had restarted at ~14:36 and ~15:10 while idle; both at 3/77 jobs.
+- 2026-11-30 15:57 UTC: REBALANCE (user): the 144 unfinished jobs of cst-3 and cst-4 (89 slot-hours by the measured
+  durations of the finished contrast jobs; e4 k-sweep jobs take 1.5 h at k = 3, 3 h at k = 6, 4.8 h at k = 8) split
+  over cst-3, cst-4 and six new shards cst-9..cst-14, about 4.7 h each (bounded by the longest single job); cst-3 and
+  cst-4 told to stop, fetch their new lists and relaunch. New sessions: cst-9 session_01U646mbMxJnGDfwD9Lz8rjF,
+  cst-10 ..mauYaC22M4TEVeTHeC, cst-11 ..mcv3sreX91KaYU5MET, cst-12 ..maNKcQfJwqqCWhtEHE, cst-13 ..mYjF8qCMDqPkenyRL8,
+  cst-14 ..mYVJ155rnoomW6i6FQ (their prompt requires a harness-tracked background wait at all times). Cloud
+  machines now: 36. Expected end of cst about 21:00 UTC; ct-8, ct-9 about 18:00-19:00 UTC.
+- 2026-11-30: DECIDED (user): option (a) for proxies of the grouping attribute: exclude, besides A_gb, the attributes
+  that the schema declares as determined by it or determining it; rerun the quality of the affected contrast pairs.
