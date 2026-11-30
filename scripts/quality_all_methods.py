@@ -99,9 +99,9 @@ print("\nsame set as OPT (pairs):", {m: int(Q[f"same_as_OPT_{m}"].sum()) for m i
 print("TopTauExhaustive vs NonPrivate, max |ratio diff|:", float((Q.ratio_TopTauExhaustive - Q.ratio_NonPrivate).abs().max()),
       " attr diff:", float((Q.attr_TopTauExhaustive - Q.attr_NonPrivate).abs().max()))
 
-# the appendix table (every metric, coloured relative to PEEQ, private methods first) is written by
+# the appendix table (every metric, coloured by value as the paper, private methods first) is written by
 # scripts/quality_all_table.py from results/rescored/quality_all.csv (user, 2026-11-29)
 import subprocess  # noqa: E402
-subprocess.run([sys.executable, "scripts/quality_all_table.py", "relative",
+subprocess.run([sys.executable, "scripts/quality_all_table.py", "value",  # the paper's colouring (by value, 0-1)
                 os.environ.get("QA_TABLE_OUT", "paper/sections/quality_all_table.tex"), "group"],
                check=True, env={**os.environ, "QA_CSV": str(R / "quality_all.csv")})
