@@ -52,7 +52,7 @@ Numeric attributes are bucketed into equal-width bins, and views are conjunction
 
 \paratitle{Query pairs.}
 % In every pair, $Q_2$ changes the predicates of $Q_1$ so that its output meets a representation constraint that $Q_1$ violates.
-In every pair, \added{both queries perform an aggregation on an attribute of the dataset, such as the average income in Adult and ACSIncome.}
+In every pair, \added{both queries aggregate an attribute of the dataset, such as the average income in Adult and ACSIncome.}
 \added{In the $36$ refinements,} $Q_2$ changes the \added{selection} predicate of $Q_1$. 10 come from Erica's experiments~\cite{LMSJ23}, and the other $26$ are minimal refinements calculated by its algorithm.
 \added{In the $34$ contrasts, $Q_1$ and $Q_2$ select two groups, such as men and women, as in DPXPlain~\cite{TaoGMR22}, whose questions the $15$ contrasts on ACSIncome pose.
 \sys{} calibrates them by Proposition~\ref{prop:contrast-sensitivity} and excludes the attribute of the groups and the attributes derived from it} \ifpaper \cite{fullversion}\else (Tables~\ref{tab:pairs} and~\ref{tab:pairs-contrasts} list all pairs and \Cref{app:exp-details} describes their construction)\fi.
