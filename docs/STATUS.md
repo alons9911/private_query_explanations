@@ -388,3 +388,4 @@ point); dense sweeps; 22 runtime pairs; eps up to 20; E1 with 10 releases.
   proof of prop:cqa-sensitivity (old A.9) commented out; model.tex and related.tex sentences on it commented out; the
   contributions bullet now names only the contrast extension; the conclusion's future work drops "consistent query
   answers". No undefined references remain; full version 27 -> 26 pages, conference version 15.
+- 2026-11-30: synced with Overleaf zip v21 (after the CQA removal): every .tex file and every used figure identical; the same unused leftovers in Overleaf.
