@@ -396,3 +396,7 @@ point); dense sweeps; 22 runtime pairs; eps up to 20; E1 with 10 releases.
   (the CQA blocks are comments). Fixed: appendix B.3 "Other questions" wrote the queries as selections
   (Q1 = sigma...), now the pair of queries whose outputs are sigma...(D).
 - 2026-11-30: bibliography audit (user): no key defined twice and no paper under two keys (titles, DOIs, first author + year compared over all 85 entries, 72 cited). Look-alikes are different papers: LMSJ23 (PVLDB 17(2) research paper) vs ERICA (PVLDB 16(12) demo), CSSM24 (PACMMOD 2024) vs CampbellSM24 (Rodeo demo, PVLDB 17(12)). No change.
+- 2026-11-30: runtime methods (user): the Baselines paragraph no longer points to the appendix for them; the appendix
+  paragraph "Methods for running time." is commented out (it repeated Section 5.1), and its timing protocol (what is
+  timed, sequential methods on one machine with four jobs, the 30-minute rule and ExhAll's early check) stays as a
+  short "Timing protocol." paragraph, which the setup's "(Appendix C gives the timing protocol)" points to.

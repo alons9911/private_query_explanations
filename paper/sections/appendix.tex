@@ -688,6 +688,11 @@ Table~\ref{tab:pairs} lists all pairs.
 % In each run all methods run one after the other on the same machine, and each machine runs four single-process jobs at a time.
 % A point that reaches the limit of $30$ minutes is run three times, and \ExhAll{} runs only when the rate of its first block of sets shows that it can finish within the limit.
 
+\added{\paratitle{Timing protocol.}
+A running time covers the statistics, the selection and the release, after the data is loaded and the two queries are evaluated.
+In each run all methods run one after the other on the same machine, and each machine runs four single-process jobs at a time.
+A point that reaches the limit of $30$ minutes is run three times, and \ExhAll{} runs only when the rate of its first block of sets shows that it can finish within the limit.}
+
 \paratitle{Accuracy of the view stage.}
 We run the view stage alone with $\epsilon_P$ from $0.01$ to $10$ and measure the fraction of the $\tau$ retained views that belong to the exact top-$\tau$ by usefulness (Figure~\ref{fig:view-stage}).
 At the default $\epsilon_P=1/3$ this overlap is $0.83$ to $0.95$ on every dataset but MEPS, where it is $0.72$.

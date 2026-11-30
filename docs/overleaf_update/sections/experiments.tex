@@ -1,0 +1,388 @@
+\section{Experiments}
+\label{sec:experiments}
+
+We evaluate \sys{} on \added{six} datasets and \added{$36$} query refinements, \added{$10$} of them from earlier work, and ask three questions.
+(1)~Do the explanations reveal how a refinement changes the selected population (Section~\ref{sec:usecase-results})?
+(2)~How much utility does a private release lose, and which design choice causes the loss (Section~\ref{subsec:quality})?
+(3)~What does \sys{} cost in running time (Section~\ref{subsec:scalability})?
+
+\paratitle{Summary of findings.}
+Every release describes the tuples that the refinement adds or removes, which neither query states.
+At $\epsilon=1$, \sys{} keeps $88\%$ of the utility of its noise-free counterpart, so privacy costs little once the views are fixed.
+The larger loss comes from the view stage, which keeps $72\%$ of the non-private optimum \added{but explains views with twice the coverage ($0.20$ against $0.10$)}.
+%and in exchange explains views that hold twice as much of the two outputs.
+Privacy adds no measurable running time, and the time of \sys{} grows linearly with the size of the database and the number of views.
+
+
+
+
+% ---------------------------------------------------------------
+\subsection{Setup}
+\label{subsec:experimental-setup}
+
+\begin{table}[t]
+\centering
+\small
+\caption{Datasets and the source of their query pairs.}
+\label{tab:datasets}
+\setlength{\tabcolsep}{3pt}
+\resizebox{\columnwidth}{!}{\begin{tabular}{@{}llrrrrl@{}}
+\toprule
+Dataset & Domain & $N$ & $|\Attrs|$ & $|\mathcal{P}|$ & Pairs & Pairs from \\
+\midrule
+Adult~\cite{adult-uci}            & census          & 48{,}842    & 10 & 1{,}144 & 7  & ours \\
+ACSIncome~\cite{DingHMS21}       & census survey   & 1{,}664{,}500 & 10 & 1{,}084 & 10 & Erica~\cite{LMSJ23} \\
+Tax~\cite{BohannonFGJK07}        & synthetic tax   & 200{,}000   & 9  & 2{,}106 & 4  & ours \\
+COMPAS~\cite{compas-propublica}  & criminal justice & 11{,}757    & 10 & 407     & 5  & ours, groups of~\cite{ERICA} \\
+Law Students~\cite{lsac-wightman98} & education    & 21{,}791 & 8  & 659     & 5  & ours \\
+MEPS~\cite{meps-hc181}           & medical survey  & 35{,}427    & 10 & 563     & 5  & ours \\
+% Healthcare, out of the experiments (2026-11-29):
+% Healthcare~\cite{ERICA}          & patients        & 887         & 8  & 439     & 4  & Erica~\cite{ERICA} \\
+% CQA and contrast pairs, out of the experiments for now:
+% Tax-dirty~\cite{MahdaviAFMOST19} & 200{,}000   & 9  & 2{,}300 & CQA        & 3  & ours, rules~\cite{NiMZWLY24} \\
+% Hospital~\cite{rekatsinas2017}   & 1{,}000     & 10 & 502     & CQA        & 3  & ours \\
+% IPUMS-CPS~\cite{TaoGMR22}        & 1{,}146{,}552 & 8 & 746--1{,}124 & contrast  & 17 & DPXPlain~\cite{TaoGMR22} \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\paratitle{Datasets.}
+Table~\ref{tab:datasets} summarizes the \added{six} datasets, which come from five domains and range from \added{$11{,}757$} to $1.7$ million tuples \ifpaper(see the full version~\cite{fullversion} for their attributes)\else(\Cref{app:exp-details} describes them, and Table~\ref{tab:attributes} lists their attributes)\fi.
+Numeric attributes are bucketed into equal-width bins, and views are conjunctions of at most two conditions.
+
+\paratitle{Query pairs.}
+% In every pair, $Q_2$ changes the predicates of $Q_1$ so that its output meets a representation constraint that $Q_1$ violates.
+In every pair, \added{both queries compute the average of an outcome attribute of the dataset, such as the income in Adult and ACSIncome, and} $Q_2$ changes the \added{selection} predicate of $Q_1$ so that its output meets a representation constraint that $Q_1$ violates.
+\added{Ten} pairs come from the experiments of Erica~\cite{LMSJ23}, and the other $26$ are minimal refinements that we compute with our implementation of its search \ifpaper\cite{fullversion}\else(Table~\ref{tab:pairs} lists all pairs, and \Cref{app:exp-details} describes their construction)\fi.
+% Healthcare, out of the experiments (2026-11-29):
+% We measure quality on the $36$ pairs whose two outputs hold more than $1{,}000$ tuples each, and we use the four Healthcare pairs, whose outputs are too small for either stage, for running time only.
+
+\paratitle{Baselines and variations.}
+We compare \sys{} with three baselines and a random reference.
+{\emergencystretch=2em
+\begin{itemize}[leftmargin=*,itemsep=1pt,topsep=2pt]
+  \item \NonPrivOpt{} is the non-private optimum, the $k$ candidates of all views with the largest $F_\lambda$, which greedy selection computes exactly (Proposition~\ref{prop:greedy-exact}). It has no view stage and ignores representativeness and coverage.
+  \item \NonPrivPEEQ{} runs both stages of \sys{} without noise, so comparing \sys{} with it isolates the cost of privacy.
+  \item \SingleStage{} runs Algorithm~\ref{alg:topk} over the candidates of all views with the budget $\epsilon_P+\epsilon_S$, so it skips the view stage.
+  \item \RandomExpl{} draws $k$ candidates uniformly at random.
+\end{itemize}
+\added{For runtime, we also compare against:}
+\begin{itemize}[leftmargin=*,itemsep=1pt,topsep=2pt]
+  \item \added{\BatchPEEQ{} runs the stages and utilities of \sys{} but computes the statistics of all views on the same attributes in one pass over $D$, $21$ passes instead of $1{,}144$ on Adult, so it releases the same explanations faster.}
+  \item \added{\ExhPEEQ{} runs the view stage of \NonPrivPEEQ{} and then searches exhaustively for the $k$ candidates of the retained views with the largest $F_\lambda$.}
+  \item \added{\ExhTopK{} searches all views exhaustively over the $k$ best candidates of each attribute, which loses nothing, because a set that uses a worse candidate of an attribute can swap it for an unused better one.}
+  \item \added{\ExhAll{} searches exhaustively over every candidate of every view.}
+\end{itemize}
+\added{The three exhaustive searches are what one would run without Proposition~\ref{prop:greedy-exact}. They reach the optima of \NonPrivPEEQ{} and \NonPrivOpt{} and show the time that greedy selection saves.}\par}
+% (addressed) \yuval{No description of these methods in paper?}
+
+\paratitle{Metrics.}
+An explanation has no ground truth, so we measure each release against reference methods and by the coverage of its views.
+%so we measure how much of the attainable difference a release captures, which attributes it explains, and how much of the two outputs its views hold.
+\begin{itemize}[leftmargin=*,itemsep=1pt,topsep=2pt]
+  \item The \emph{ApproxRatio} of a release $E$ against a reference method that outputs $E_R$ is $F_\lambda(E)/F_\lambda(E_R)$, where both sets are scored at the default $\gamma$ of the pair. Against \NonPrivOpt{} it measures the overall loss, and the ratio between \sys{} and \NonPrivPEEQ{} measures the cost of privacy alone.
+  \item \emph{Attribute@k} is the multiset overlap between the attributes that a release and \NonPrivOpt{} \added{use}, divided by $k$, read it against the chance level of $k$ random candidates\added{, which is the attribute@k of \RandomExpl{}}. We prefer it to precision@k because many views are near-duplicates, so a release can explain what \NonPrivOpt{} explains through different views.
+  \item \emph{Coverage} is the mean $\Cov$ of the explained views (Eq.~\eqref{eq:coverage-proxy}), since a view that holds few output tuples tells the analyst little.
+\end{itemize}
+
+\paratitle{Default setting.}
+Unless stated otherwise, we use all of $D$ and all views with $k=5$, $\lambda=0.5$, $\epsilon=1$ split equally, $\gamma_R=N/100$, $\tau=15$, $\gamma$ by Eq.~\eqref{eq:gamma-rule} (between $144$ and $150$), and $\bar N=|D|$.
+Each accuracy point averages $40$ runs per pair and then the pairs of a dataset, or all $36$ pairs with equal weight where stated.
+We implemented all methods in Python~3.13 with Pandas and NumPy and timed them on machines with four cores of an Intel Xeon CPU at $2.3$\,GHz and $16$\,GB of RAM, with ten runs per point and a limit of $30$ minutes per run\ifpaper\else{} (\Cref{app:exp-details} gives the timing protocol)\fi.
+
+% ---------------------------------------------------------------
+\subsection{Case Studies}
+\label{sec:usecase-results}
+
+We study three refinements, \added{A1} (Adult, the running example), S1 (ACSIncome, from Erica) and C1 (COMPAS), \added{and the contrast SX1 (ACSIncome, the default question of DPXPlain~\cite{TaoGMR22}),} and make ten releases of each at the defaults\added{ (Table~\ref{tab:cases} shows the aggregate and the selection predicates of their queries)}.
+\added{Figure~\ref{fig:cases} shows two of the five explanations of the first release of each, and \ifpaper the full version~\cite{fullversion}\else Figure~\ref{fig:cases-all} in \Cref{app:exp-details}\fi{} shows all five.}
+% (addressed) \yuval{Include the queries for the use case?}
+
+\begin{table}[t]
+\centering
+\footnotesize
+\caption{The queries of the case studies, with the aggregate that both queries compute. Only the changed conditions of the selection predicate of $Q_2$ are shown, with the new values in bold.}
+\label{tab:cases}
+\setlength{\tabcolsep}{3pt}
+\begin{tabularx}{\columnwidth}{@{}l>{\raggedright\arraybackslash}p{1.5cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{2.05cm}>{\raggedright\arraybackslash}p{1.5cm}@{}}
+\toprule
+ & Aggregate & Selection predicate of $Q_1$ & Selection predicate of $Q_2$ & Constraint \\
+\midrule
+A1 & \texttt{AVG(income)} & \texttt{education IN (Bachelors, Masters)} $\wedge$ \texttt{hoursPerWeek\,$\ge$\,50} & \texttt{education = \textbf{Masters}} $\wedge$ \texttt{hoursPerWeek\,$\ge$\,\textbf{30}} & $\ge25\%$ women \\
+S1 & \texttt{AVG(PINCP)} & \texttt{WKHP\,$\ge$\,40} $\wedge$ \texttt{SCHL\,$\ge$\,19} $\wedge$ \texttt{COW IN (local-gov, state-gov, federal-gov)} & \texttt{COW IN (\ldots, \textbf{private})} & $\ge48{,}884$ married women, $\ge15{,}719$ Black \\
+C1 & \texttt{AVG(decile\_\allowbreak score)} & \texttt{priors\_count\,$\ge$\,7} & \texttt{priors\_count\,$\ge$\,\textbf{2}} & $\ge30\%$ Caucasian \\
+SX1 & \texttt{AVG(PINCP)} & \texttt{SEX = M} & \texttt{SEX = \textbf{F}} & -- (contrast) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+% \begin{figure*}[t]
+% \centering
+% \includegraphics[width=\linewidth]{figures/exp/cases.pdf}
+% \caption{The five explanations of the first of ten releases of A2 (Adult, the running example, top row), S1 (ACSIncome, from Erica, middle row) and C1 (COMPAS, bottom row). Bars show the released histograms of $Q_1$ and $Q_2$ and ticks the exact counts, which are not released, for at most the six bins with the largest exact difference. The number at the top right of each panel counts the releases that contain the same explanation. The occupation groups of S1 are office and administrative support (OASO), management (MBSA), sales (SRO), healthcare practitioners (HPTO), business operations (BOS), and computer and mathematical occupations (CMO).}
+% \label{fig:cases}\label{fig:case-a2}\label{fig:case-acs}\label{fig:case-co1}
+% \end{figure*}
+\begin{figure}[t]
+\centering
+\begin{subfigure}{\linewidth}
+\includegraphics[width=\linewidth]{figures/exp/cases_top2_a1.pdf}
+\caption{A1 (Adult, the running example)}
+\label{fig:case-a2}
+\end{subfigure}
+\begin{subfigure}{\linewidth}
+\includegraphics[width=\linewidth]{figures/exp/cases_top2_s1.pdf}
+\caption{S1 (ACSIncome)}
+\label{fig:case-acs}
+\end{subfigure}
+\begin{subfigure}{\linewidth}
+\includegraphics[width=\linewidth]{figures/exp/cases_top2_co1.pdf}
+\caption{C1 (COMPAS)}
+\label{fig:case-co1}
+\end{subfigure}
+\begin{subfigure}{\linewidth}
+\includegraphics[width=\linewidth]{figures/exp/cases_top2_sx1.pdf}
+\caption{SX1 (ACSIncome, men against women)}
+\label{fig:case-sx1}
+\end{subfigure}
+\caption{Two of the five explanations of the first of ten releases of each case study. Bars show the released histograms of $Q_1$ and $Q_2$ and ticks the real values, which are not released, for at most the six bins with the largest exact difference. The occupation groups of S1 and SX1 are office and administrative support (OASO), management (MBSA), sales (SRO), healthcare practitioners (HPTO), business operations (BOS), computer and mathematical occupations (CMO), transportation and material moving (TMMO), education, training and library (ETLO), and construction and extraction (CEO). \ifpaper The full version~\cite{fullversion} shows all five explanations.\else Figure~\ref{fig:cases-all} in \Cref{app:exp-details} shows all five explanations.\fi}
+\label{fig:cases}
+\end{figure}
+% \ag{Alon: please regenerate Figure~\ref{fig:cases} to show only the top-2 explanations of each of the two strongest use cases (we suggest A2 and C1), as a compact figure.}
+
+\paratitle{The refinement of \added{A1} reshapes the Master's holders.}
+In the running example\added{ (Example~\ref{ex:intro}), the query computes the fraction of high earners, and} the refinement replaces the Bachelor's holders who work long hours with Master's holders who work fewer hours\added{, which lowers this fraction from $59.5\%$ to $57.3\%$}.
+Every release explains Master's holders by occupation, relationship or workclass, and shows, for instance, that the share of professional-specialty workers among them rises from $41\%$ to $49\%$ \added{ (Figure~\ref{fig:case-a2})}.
+The removed Bachelor's holders appear in only three of the ten releases, because $\HD_\gamma$ measures change relative to the population of a view and the removed tuples are a minority of the Bachelor's holders in $D$.
+
+\paratitle{The refinement of S1 adds a different workforce.}
+In S1, \added{the query computes the average income of government employees who work at least $40$ hours a week and have at least some college, and the population it aggregates over falls short of both constraints.}
+\added{To meet them, }Erica adds the private sector, \added{the population grows more than fourfold, and the average income rises from \$70{,}390 to \$81{,}350.}
+% Erica adds the private sector, and the output grows more than fourfold.
+Every explanation of every release is on a private-sector view\added{, since every added person works in the private sector,} and shows, for instance, that $39\%$ of the added workers who work $40$ to $49$ hours a week hold a bachelor's degree\added{ and that the largest groups among them are office and administrative staff, managers and salespeople} \added{ (Figure~\ref{fig:case-acs})}.
+The analyst thus learns who was added, which the change of a single predicate does not reveal.
+
+\paratitle{The refinement of C1 adds younger, lower-risk defendants.}
+In C1, \added{the query computes the average risk score of the defendants with at least seven prior convictions, of whom $22.8\%$ are Caucasian.}
+\added{To raise this share above $30\%$, }the refinement lowers the threshold \added{to two} prior convictions\added{, which nearly triples the output}.
+Six of the ten releases explain the added defendants by age, risk score and race, and show that they are younger and have lower risk scores than those of $Q_1$ \added{ (Figure~\ref{fig:case-co1})}.
+\added{The average risk score that the query returns} therefore falls from $6.89$ to $5.49$ because of who is counted, not because any defendant's risk changed.
+% The mean risk score of the output therefore falls from $6.89$ to $5.49$ because of who is counted, not because any defendant's risk changed.
+
+\added{\paratitle{The contrast SX1 separates men and women by occupation and hours.}
+In SX1, $Q_1$ and $Q_2$ compute the average income of the men and of the women of ACSIncome, \$67{,}763 against \$44{,}605, as in the default question of DPXPlain~\cite{TaoGMR22}.
+Every release explains the occupations of married white workers (Figure~\ref{fig:case-sx1}). Among them, $19\%$ of the women work in office and administrative support against $5\%$ of the men, and $9\%$ of the men work in construction against fewer than $1\%$ of the women.
+Six of the ten releases also explain the weekly hours of married private-sector workers, of whom $28\%$ of the men work $50$ hours or more against $11\%$ of the women.
+Where DPXPlain reports which predicates contribute most to the gap in average income, the release shows how the two populations differ in composition.}
+
+
+
+% CQA and contrast case studies, out of the experiments for now:
+% \begin{figure*}[t]
+% \centering
+% \includegraphics[width=\linewidth]{figures/exp/case_c1.pdf}
+% \caption{D1 (Tax-dirty, Pacific division, $Q_1$ against its consistent answer $Q_2=Q_\Sigma$): the five explanations of the first release.}
+% \label{fig:case-c1}
+% \end{figure*}
+%
+% \paragraph{CQA (D1): the consistent answer loses half of Alaska, which raises the average rate.}
+% In D1, $Q_1$ selects the five Pacific states; $Q_\Sigma$ drops only $12\%$ of its tuples, yet the average tax rate over the output rises from $4.74$ to $5.23$.
+% Every release explains the state, on one to three of nine overlapping views (the two of the first release, in Figure~\ref{fig:case-c1}, appear in three releases and in one): Alaska, where every tuple has rate $0$, loses half of its tuples and the other states at most $7\%$, so dropping them raises the average.
+%
+% \begin{figure*}[t]
+% \centering
+% \includegraphics[width=\linewidth]{figures/exp/case_i1.pdf}
+% \caption{I1 (IPUMS-CPS, men against women): the five explanations of the first release. \texttt{NIU}: not in universe (not in the labour force).}
+% \label{fig:case-i1}
+% \end{figure*}
+%
+% \paragraph{Contrast (I1): low-income women are more often spouses and outside the labour force than low-income men.}
+% Contrasts are the classical setting of contrast-set mining~\cite{BayPazzani01,DongLi99}.
+% I1 takes the two groups of DPXPlain's default question, which compares the average income (\texttt{INCTOT}) of men and women: $Q_1$ selects the men and $Q_2$ the women.
+% Every release includes views on incomes under $25{,}000$, where there are $1.6$ women for every man (Figure~\ref{fig:case-i1}); there, women are more often outside the labour force ($52\%$ against $46\%$) and, among white respondents, the householder's spouse ($25\%$ against $14\%$), and more of them hold a bachelor's degree ($13\%$ against $9\%$).
+% Where DPXPlain reports which predicates contribute most to the gap in average income, the release shows how the low-income women differ from the low-income men.
+%
+
+% ---------------------------------------------------------------
+\subsection{Explanation Quality}
+\label{subsec:quality}
+
+\begin{table}[t]
+\centering
+\footnotesize
+\caption{Quality at the defaults, as the mean over the pairs of each dataset. The first four columns give the ApproxRatio against \NonPrivOpt{}, the fifth gives the ratio between the ApproxRatios of \sys{} and \NonPrivPEEQ{}, computed per pair, which is the cost of privacy, and the attribute@k of \RandomExpl{} is its chance level. The last row weights the $36$ pairs equally. Every cell is coloured by its value, from $0$ (red) through $0.5$ (grey) to $1$ (green).\ifpaper\else{} Table~\ref{tab:quality-all} gives every method.\fi}
+\label{tab:quality}
+\setlength{\tabcolsep}{2pt}
+\resizebox{\columnwidth}{!}{\begin{tabular}{@{}lccccccccccc@{}}
+\toprule
+ & \multicolumn{4}{c}{\begin{tabular}[b]{@{}c@{}}ApproxRatio\\vs.\ \NonPrivOpt{}\end{tabular}} & \begin{tabular}[b]{@{}c@{}}ApproxRatio\\vs.\ \NonPrivPEEQ{}\end{tabular} & \multicolumn{2}{c}{Attribute@k} & \multicolumn{4}{c}{Coverage} \\
+\cmidrule(lr){2-5}\cmidrule(lr){6-6}\cmidrule(lr){7-8}\cmidrule(l){9-12}
+Dataset & \rotatebox{90}{\NonPrivPEEQ{}} & \rotatebox{90}{\sys{}} & \rotatebox{90}{\SingleStage{}} & \rotatebox{90}{\RandomExpl{}} & \sys{} & \rotatebox{90}{\sys{}} & \rotatebox{90}{\RandomExpl{}} & \rotatebox{90}{\NonPrivPEEQ{}} & \rotatebox{90}{\sys{}} & \rotatebox{90}{\SingleStage{}} & \rotatebox{90}{\NonPrivOpt{}} \\
+\midrule
+Adult      & \cellcolor[HTML]{9CCF9E}0.76 & \cellcolor[HTML]{A2D2A4}\textbf{0.74} & \cellcolor[HTML]{4FB053}0.99 & \cellcolor[HTML]{EC5455}0.04 & \cellcolor[HTML]{56B35A}\textbf{0.97} & \cellcolor[HTML]{77C07A}\textbf{0.87} & \cellcolor[HTML]{F0BBBB}0.34 & \cellcolor[HTML]{EF8E8F}0.21 & \cellcolor[HTML]{EE8B8B}\textbf{0.20} & \cellcolor[HTML]{EE7A7A}0.15 & \cellcolor[HTML]{EE7D7E}0.16 \\
+ACSIncome  & \cellcolor[HTML]{BDDDBE}0.66 & \cellcolor[HTML]{F2EFEF}\textbf{0.49} & \cellcolor[HTML]{7EC381}0.85 & \cellcolor[HTML]{ED5B5C}0.06 & \cellcolor[HTML]{95CC97}\textbf{0.78} & \cellcolor[HTML]{B6DAB8}\textbf{0.68} & \cellcolor[HTML]{F0B8B8}0.33 & \cellcolor[HTML]{ED6869}0.10 & \cellcolor[HTML]{ED6869}\textbf{0.10} & \cellcolor[HTML]{EC5051}0.03 & \cellcolor[HTML]{EC5051}0.03 \\
+Tax        & \cellcolor[HTML]{D7E7D8}0.58 & \cellcolor[HTML]{DEEADF}\textbf{0.56} & \cellcolor[HTML]{4FB053}0.99 & \cellcolor[HTML]{EC4D4E}0.02 & \cellcolor[HTML]{59B45D}\textbf{0.96} & \cellcolor[HTML]{A2D2A4}\textbf{0.74} & \cellcolor[HTML]{EFA3A3}0.27 & \cellcolor[HTML]{EF9999}0.24 & \cellcolor[HTML]{EF9292}\textbf{0.22} & \cellcolor[HTML]{ED6262}0.08 & \cellcolor[HTML]{ED6566}0.09 \\
+COMPAS     & \cellcolor[HTML]{D4E6D5}0.59 & \cellcolor[HTML]{D7E7D8}\textbf{0.58} & \cellcolor[HTML]{56B35A}0.97 & \cellcolor[HTML]{ED6C6D}0.11 & \cellcolor[HTML]{53B256}\textbf{0.98} & \cellcolor[HTML]{A2D2A4}\textbf{0.74} & \cellcolor[HTML]{F0BBBB}0.34 & \cellcolor[HTML]{F1E1E1}0.45 & \cellcolor[HTML]{F0BBBB}\textbf{0.34} & \cellcolor[HTML]{EE7D7E}0.16 & \cellcolor[HTML]{EE8788}0.19 \\
+Law Students & \cellcolor[HTML]{84C687}0.83 & \cellcolor[HTML]{95CC97}\textbf{0.78} & \cellcolor[HTML]{59B45D}0.96 & \cellcolor[HTML]{ED6869}0.10 & \cellcolor[HTML]{60B763}\textbf{0.94} & \cellcolor[HTML]{8BC88E}\textbf{0.81} & \cellcolor[HTML]{F1DADA}0.43 & \cellcolor[HTML]{EF8E8F}0.21 & \cellcolor[HTML]{EF8E8F}\textbf{0.21} & \cellcolor[HTML]{ED6C6D}0.11 & \cellcolor[HTML]{ED6869}0.10 \\
+MEPS       & \cellcolor[HTML]{63B867}0.93 & \cellcolor[HTML]{B6DAB8}\textbf{0.68} & \cellcolor[HTML]{9CCF9E}0.76 & \cellcolor[HTML]{EE7D7E}0.16 & \cellcolor[HTML]{A2D2A4}\textbf{0.74} & \cellcolor[HTML]{B0D7B1}\textbf{0.70} & \cellcolor[HTML]{F1D0D0}0.40 & \cellcolor[HTML]{ED6C6D}0.11 & \cellcolor[HTML]{ED6869}\textbf{0.10} & \cellcolor[HTML]{ED5758}0.05 & \cellcolor[HTML]{ED6566}0.09 \\
+\midrule
+All $36$ pairs & \cellcolor[HTML]{A9D5AB}0.72 & \cellcolor[HTML]{CAE2CB}\textbf{0.62} & \cellcolor[HTML]{67BA6A}0.92 & \cellcolor[HTML]{ED6262}0.08 & \cellcolor[HTML]{74BF77}\textbf{0.88} & \cellcolor[HTML]{9FD0A1}\textbf{0.75} & \cellcolor[HTML]{F0BEBF}0.35 & \cellcolor[HTML]{EE8B8B}0.20 & \cellcolor[HTML]{EE8485}\textbf{0.18} & \cellcolor[HTML]{ED6566}0.09 & \cellcolor[HTML]{ED6869}0.10 \\
+\bottomrule
+\end{tabular}}
+\par\smallskip
+{\scriptsize\setlength{\tabcolsep}{0pt}\begin{tabular}{lcccccccccccccccccccccl}$0$\,~ & \cellcolor[HTML]{EC4647}\rule{0pt}{1.6ex}\hspace{0.9em} & \cellcolor[HTML]{ED5758}\rule{0pt}{1.6ex}\hspace{0.9em} & \cellcolor[HTML]{ED6869}\rule{0pt}{1.6ex}\hspace{0.9em} & \cellcolor[HTML]{EE7A7A}\rule{0pt}{1.6ex}\hspace{0.9em} & \cellcolor[HTML]{EE8B8B}\rule{0pt}{1.6ex}\hspace{0.9em} & \cellcolor[HTML]{EF9C9C}\rule{0pt}{1.6ex}\hspace{0.9em} & \cellcolor[HTML]{F0ADAE}\rule{0pt}{1.6ex}\hspace{0.9em} & \cellcolor[HTML]{F0BEBF}\rule{0pt}{1.6ex}\hspace{0.9em} & \cellcolor[HTML]{F1D0D0}\rule{0pt}{1.6ex}\hspace{0.9em} & \cellcolor[HTML]{F1E1E1}\rule{0pt}{1.6ex}\hspace{0.9em} & \cellcolor[HTML]{F2F2F2}\rule{0pt}{1.6ex}\hspace{0.9em} & \cellcolor[HTML]{E1EBE2}\rule{0pt}{1.6ex}\hspace{0.9em} & \cellcolor[HTML]{D1E5D2}\rule{0pt}{1.6ex}\hspace{0.9em} & \cellcolor[HTML]{C0DEC1}\rule{0pt}{1.6ex}\hspace{0.9em} & \cellcolor[HTML]{B0D7B1}\rule{0pt}{1.6ex}\hspace{0.9em} & \cellcolor[HTML]{9FD0A1}\rule{0pt}{1.6ex}\hspace{0.9em} & \cellcolor[HTML]{8ECA91}\rule{0pt}{1.6ex}\hspace{0.9em} & \cellcolor[HTML]{7EC381}\rule{0pt}{1.6ex}\hspace{0.9em} & \cellcolor[HTML]{6DBC70}\rule{0pt}{1.6ex}\hspace{0.9em} & \cellcolor[HTML]{5DB660}\rule{0pt}{1.6ex}\hspace{0.9em} & \cellcolor[HTML]{4CAF50}\rule{0pt}{1.6ex}\hspace{0.9em} & ~\,$1$\end{tabular}}
+\end{table}
+% \alon{(addressed)} \ag{Alon: the column \sys{} vs.\ \NonPrivPEEQ{} is now the ratio of the two dataset means, so please replace it by the mean of the per-pair ratios.}
+
+\begin{figure}[t]
+\centering
+\begin{subfigure}{0.5\linewidth}
+\includegraphics[width=\linewidth]{figures/exp/params_tau.pdf}
+\caption{Against $\tau$.}
+\label{fig:params-tau}
+\end{subfigure}\hfill
+\begin{subfigure}{0.48\linewidth}
+\includegraphics[width=\linewidth]{figures/exp/params_lambda.pdf}
+\caption{Against $\lambda$.}
+\label{fig:params-lambda}
+\end{subfigure}
+\caption{The effect of $\tau$ and $\lambda$ on \sys{}, as the mean over the $36$ pairs, on (a)~the ApproxRatio against \NonPrivOpt{} (left axis) and the coverage (right axis), where $\tau=\mathrm{all}$ retains every view, and (b)~the ApproxRatio (left axis) and the number of distinct explanation attributes per release (right axis). The defaults are shaded.}
+\label{fig:params}
+\end{figure}
+% Replaced by Figure~\ref{fig:params} and the text (user, 2026-11-29):
+% \begin{table}[t]
+% \centering
+% \footnotesize
+% \caption{\sys{} against \NonPrivOpt{} when one parameter varies, with defaults in bold and the mean over all $36$ pairs. Rows show ApproxRatio unless stated otherwise, and $\tau=$ all retains every view. The budget splits $(\epsilon_P,\epsilon_S,\epsilon_H)/\epsilon$ are $(0.05,0.6,0.35)$, $(0.1,0.55,0.35)$, $(0.2,0.4,0.4)$, $(1/3,1/3,1/3)$ and $(0.5,0.25,0.25)$. Each block comes from a separate run, so the defaults differ by up to $0.01$.}
+% \label{tab:params}
+% \setlength{\tabcolsep}{2.4pt}
+% \begin{tabular}{@{}lcccccccccc@{}}
+% \toprule
+% $\tau$ & 5 & 10 & \textbf{15} & 30 & 60 & 120 & 250 & 500 & 1000 & all\\
+% ApproxRatio & 0.47 & 0.57 & 0.63 & 0.72 & 0.72 & 0.75 & 0.80 & 0.83 & 0.87 & 0.88\\
+% Coverage & 0.24 & 0.21 & 0.18 & 0.15 & 0.13 & 0.11 & 0.10 & 0.10 & 0.10 & 0.10\\
+% \midrule
+% $\epsilon_P/\epsilon$ & 0.05 & 0.10 & 0.20 & \textbf{0.33} & 0.50 &&&&&\\
+% ApproxRatio & 0.50 & 0.57 & 0.62 & 0.63 & 0.62 &&&&&\\
+% \midrule
+% $\epsilon$ & 0.1 & 0.2 & 0.5 & \textbf{1} & 2 & 5 & 10 & 20 &&\\
+% \ $\gamma$ by Eq.~\eqref{eq:gamma-rule} & 0.36 & 0.46 & 0.57 & 0.62 & 0.64 & 0.66 & 0.66 & 0.66 &&\\
+% \ $\gamma$ fixed & 0.20 & 0.32 & 0.51 & 0.63 & 0.69 & 0.72 & 0.73 & 0.73 &&\\
+% \midrule
+% $\gamma$ / default & 0 & 0.03 & 0.1 & 0.3 & \textbf{1} & 3 & 10 & 30 &&\\
+% ApproxRatio & 0.26 & 0.30 & 0.38 & 0.49 & 0.63 & 0.69 & 0.68 & 0.62 &&\\
+% \midrule
+% $\lambda$ & 0 & 0.25 & \textbf{0.5} & 0.75 & 1 &&&&&\\
+% ApproxRatio & 0.63 & 0.63 & 0.63 & 0.63 & 0.62 &&&&&\\
+% Distinct attributes & 4.9 & 4.7 & 4.3 & 3.5 & 2.5 &&&&&\\
+% \bottomrule
+% \end{tabular}
+% \end{table}
+\begin{figure*}[t]
+\centering
+\begin{subfigure}{\linewidth}
+\includegraphics[width=\linewidth]{figures/exp/quality_eps.pdf}
+\caption{Against the privacy budget $\epsilon$.}
+\label{fig:quality-eps}
+\end{subfigure}
+\begin{subfigure}{\linewidth}
+\includegraphics[width=\linewidth]{figures/exp/quality_gamma.pdf}
+\caption{Against the $\gamma$ of the selection as a multiple of its default, where the leftmost point is $\gamma=0$.}
+\label{fig:quality-gamma}
+\end{subfigure}
+\caption{ApproxRatio against \NonPrivOpt{} and attribute@k as functions of $\epsilon$ and of the $\gamma$ of the selection. The ApproxRatio is scored at the default $\gamma$ throughout. Each curve is the mean over the pairs of a dataset (their number in parentheses), and shaded bands mark the defaults.}
+\label{fig:quality}
+\end{figure*}
+
+\begin{figure*}[t]
+\centering
+\begin{subfigure}{\linewidth}
+\includegraphics[width=\linewidth]{figures/exp/attrs_time.pdf}
+\caption{Running time (median of ten runs, dashed for \ExhTopK{} at $k=7$).}
+\label{fig:attrs-time}
+\end{subfigure}
+\begin{subfigure}{\linewidth}
+\includegraphics[width=\linewidth]{figures/exp/attrs_quality.pdf}
+\caption{ApproxRatio and attribute@k of \sys{} against \NonPrivOpt{} over the same attributes.}
+\label{fig:attrs-quality}
+\end{subfigure}
+\caption{Effect of the number of explanation attributes, taken as the first $|\Attrs|$ attributes of ten random orders of all attributes\ifpaper\else{} of Table~\ref{tab:attributes}\fi.}
+\label{fig:attrs}
+\end{figure*}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/exp/runtime_grid.pdf}
+\caption{End-to-end running time in seconds (median of ten runs, mean over the pairs) when one parameter varies, on Adult, ACSIncome and COMPAS. The parameter $k$ appears twice, once for the main methods (first column) and once on a logarithmic axis for the exhaustive searches (second column), where crosses mark runs stopped at $30$ minutes. The parameters $\epsilon$ and $\gamma$ do not change the time.
+% \alon{Decide which methods to show: \NonPrivPEEQ{} coincides with \sys{}, and \SingleStage{} with \NonPrivOpt{}.}
+}
+\label{fig:scalability}
+\end{figure*}
+
+\paratitle{Privacy costs little once the views are fixed.}
+At $\epsilon=1$, \sys{} keeps $0.88$ of the score of its noise-free counterpart \NonPrivPEEQ{}, and at least $0.94$ on four of the six datasets (Table~\ref{tab:quality}).
+The loss concentrates on MEPS and on the ACSIncome pairs with the smallest outputs.
+This is because their best candidates score close to the resolution of about one unit that Eq.~\eqref{eq:gamma-rule} sets for the exponential mechanism, so the noise often selects a weaker candidate.
+The view stage itself is accurate and retains most of the exact top-$\tau$ views on every dataset but MEPS\ifpaper\else{} (Figure~\ref{fig:view-stage} in \Cref{app:exp-details})\fi.
+
+\paratitle{The view stage trades difference score for coverage.}
+Restricting the selection to the $\tau$ most useful views keeps $0.72$ of the score of \NonPrivOpt{} but doubles the coverage of the explained views \added{(from $0.10$ to $0.20$ without noise and $0.18$ with it)}.
+This is because the largest differences lie in views that hold few output tuples, which \NonPrivOpt{} and \SingleStage{} favor since they ignore representativeness and coverage.
+The higher ApproxRatio of \SingleStage{} is therefore obtained on views that hold half as much of the outputs, and \RandomExpl{} stays far below every other method.
+
+\paratitle{The releases explain the attributes of the optimum.}
+The explained attributes mostly agree with those of \NonPrivOpt{}, with an attribute@k of $0.75$ against \added{$0.35$ for \RandomExpl{}}, and they are above chance on every dataset.
+Individual views rarely coincide, because many views are near-duplicates, such as a view and its specialization by one more condition, and a release often picks a neighbor of the optimal view.
+
+\paratitle{The remaining parameters behave as designed.}
+Increasing $\tau$ raises the ApproxRatio toward that of \SingleStage{} and lowers the coverage toward that of \NonPrivOpt{} (Figure~\added{\ref{fig:params-tau}}), so $\tau$ sets the trade-off between score and coverage that Section~\ref{subsec:two-stages} leaves open.
+\added{The equal budget split is as good as any split that we tried (\ifpaper see the full version~\cite{fullversion}\else \Cref{app:exp-details}\fi).}
+Decreasing $\lambda$ raises the number of distinct attributes per release from $2.5$ to $4.9$ at no cost in ApproxRatio\added{ (Figure~\ref{fig:params-lambda})}, so $\lambda$ controls diversity almost for free.
+
+\paratitle{More budget and more smoothing help up to the level of the noise-free algorithm.}
+The ApproxRatio rises steeply with $\epsilon$ up to $\epsilon=1$ and then levels off (Figure~\added{\ref{fig:quality-eps}}).
+With $\gamma$ fixed, it reaches the level of \NonPrivPEEQ{} from $\epsilon=10$, whereas with $\gamma$ set by Eq.~\eqref{eq:gamma-rule} it levels off lower, because at large budgets the rule selects with a smaller $\gamma$ than the one at which releases are scored.
+At $\epsilon=1$, removing the smoothing lowers the ApproxRatio from $0.63$ to $0.26$, and a $\gamma$ of three to ten times the default raises it to $0.69$ \added{ (Figure~\ref{fig:quality-gamma})}.
+This is because Eq.~\eqref{eq:gamma-rule} is a lower bound set by the budget alone, whereas the support of the explained bins, which bounds a useful $\gamma$ from above, is far larger\ifpaper\else{} (Remark~\ref{rem:gamma-window})\fi.
+
+\paratitle{More explanation attributes do not lower the quality, but wide attributes attract the explanations.}
+\label{subsec:attrs}
+Adding explanation attributes never lowers the ApproxRatio and raises it most on ACSIncome and Tax (Figure~\added{\ref{fig:attrs-quality}}).
+Attributes with hundreds of values, however, take most of the explanations, such as the place of birth and the state, which take $74\%$ of them on ACSIncome, and grouping their values, as Erica does for occupations, would avoid this.
+
+% ---------------------------------------------------------------
+\subsection{Running Time}
+\label{subsec:scalability}
+
+Privacy adds no measurable running time, since \sys{} and \NonPrivPEEQ{} are within $2\%$ of each other on every pair and almost all of their time is the computation of usefulness that they share (Figures~\ref{fig:scalability} and~\added{\ref{fig:attrs-time}}).
+\added{Figure~\ref{fig:scalability} shows Adult, the running example, and ACSIncome and COMPAS, the largest and the smallest datasets; the other three datasets show the same trends (\ifpaper see the full version~\cite{fullversion}\else Figure~\ref{fig:scalability-all} in \Cref{app:exp-details}\fi).}
+As Section~\ref{subsec:complexity-analysis} predicts, the time of \sys{} is linear in $N$ and $|\views|$ and flat in $k$ and $|\Attrs|$.
+At the defaults, \sys{} takes at most $0.6$\,s on \added{four of the six} datasets and $24$\,s on ACSIncome, which has $1.7$ million tuples.
+\BatchPEEQ{} releases the same explanations about \added{eight} times faster, because it computes the statistics of all views on the same attributes in one pass.
+The exhaustive searches do not scale, and \ExhTopK{}, \ExhPEEQ{} and \ExhAll{} exceed the $30$-minute limit from $k=8$, $k=6$ and $k=3$, respectively.
+% Detailed numbers (preview run), left out of the text for space; the full run updates them.
+% ExhPEEQ (TopTauExhaustive, every candidate of the retained views; supplementary run results_toptau, 10 runs per point, the 40 pairs):
+% k = 4: 0.8-29 s per pair (median 2.8 s); k = 5: 31-181 s (median 133 s); over the limit from k = 6 on every pair. At k = 5 against tau:
+% tau = 5: median 1.2 s, tau = 10: 19 s, tau = 15: 132 s, tau = 30: finishes on 8 of the 40 pairs (median 19 min), over the limit from tau = 60.
+% PEEQ and NonPrivOpt in that run take 1.10x their preview times (10-90%: 0.88-1.45): another machine, comparisons within runs only.
+% ExhAll finishes at k = 3 on Healthcare (869-1153 s) and exceeds the limit from k = 4 there; ExhTopK at k = 7 exceeds it from 11 or 12 attributes.
+% With Healthcare (40 pairs; Erica's copies of Adult and COMPAS are out): OptPEEQ 4.7-11.4x (median 7.8x), OPT/PEEQ 0.28-0.64 (median 0.34), identical releases in 120/120 runs; NonPrivate within 1.7% of PEEQ; median R^2 0.99 in N and |P|.
+% Healthcare: PEEQ 0.05 s at the defaults, 1.06-1.22x from a tenth of the data to all of it; FullExhaustive finishes at k=3 (869-1153 s) and exceeds the limit from k=4; TopKExhaustive from k=8.
+% We time all methods on every pair, one parameter varied at a time (Figure~\ref{fig:scalability}; Figure~\ref{fig:attrs}, top, for $|\Attrs|$).
+% Privacy adds no measurable time: \sys{} and \Bone{} are within $2\%$ of each other on every pair, since $94$--$99\%$ of the time is the $\Use$ pass they share.
+% As Section~\ref{subsec:complexity-analysis} predicts, the time of \sys{} is linear in $N$ and $|\mathcal{P}|$ (a straight line fits the pairs with a median $R^2$ of $0.99$; the worst fit, $0.48$, is a COMPAS pair that takes at most $0.11$\,s, where the noise of the measurement dominates), flat in $k$ and $|\Attrs|$, and grows by $21$--$46\%$ from $\tau=15$ to $\tau=|\mathcal{P}|$ (mean over the pairs of a dataset).
+% The budget $\epsilon$ and the smoothing $\gamma$ change only the noise, not what is computed: along their ranges the time of every method varies by about $10\%$, with no trend, and Figure~\ref{fig:scalability} omits them.
+% At the defaults, \sys{} takes $0.12$--$0.47$\,s on Adult, COMPAS, Law Students and MEPS, $3.7$\,s on Tax and $24$\,s on ACSIncome.
+% \sysopt{} releases the same explanations as \sys{} under the same randomness in all $108$ runs compared and is $5.1$--$11.4\times$ faster per pair (median $8.1\times$); from a tenth of the views to all of them its time grows at most $2.2\times$ (median $1.3\times$), against $6.9$--$10.7\times$ for \sys{}, but it grows with $\tau$ ($3.5\times$ at $\tau=|\mathcal{P}|$), since it builds the histograms of every retained view. With a tenth of the views it saves nothing (up to $16\%$ slower than \sys{} on $8$ pairs).
+% \BF{} and \SingleStage{} take $0.26$--$0.43$ of the time of \sys{}: they compute no Use and build the histograms of every view instead.
+% \TopKExh{} is exponential in $k$: $7$--$41$\,s per pair at $k=6$, $2.3$--$15$ minutes at $k=7$, and over the limit from $k=8$ on every dataset; at $k=7$ it takes about $27$ minutes at $11$ attributes, at the limit ($25$ of its $69$ runs exceed it), and exceeds it from $12$.
+% \FullExh{} finishes only at $k \le 2$ ($10$\,s per pair at $k=2$, at most $36$\,s); its extrapolated time is about eight hours at $k=3$ and $5{,}000$ years at $k=5$ (median over the pairs; $52$ years on COMPAS, $10^5$ on Tax).
+% On the ten pairs of the Erica experiments the picture is the same: \sys{} takes $0.05$\,s (Healthcare) to $0.41$\,s (Adult) at the defaults, \sysopt{} is $4.7$--$13.7\times$ faster (median $7.6\times$), \TopKExh{} is over the limit from $k=8$, and \FullExh{} at the defaults would take $22$ (Healthcare) to $10^4$ years (Adult).
+% Previous running-time run (PEEQ, NonPrivate, Exhaustive, OptPEEQ only; 29 pairs at the defaults, 18 in the sweeps):
+% We time \sys{}, \Bone{}, \Btwo{} and \sysopt{} on every pair, one parameter varied at a time (Figure~\ref{fig:scalability}; Figure~\ref{fig:attrs}, top, for $|\Attrs|$).
+% \alon{Runs in progress: the parameter sweeps (Figure~\ref{fig:scalability}) on COMPAS, Law Students and MEPS, \Btwo{} at $k=7$ against $|\Attrs|$ on them, and every timing of A1, T1, T4, L3, L5, M2 and M5, whose refined queries were replaced by exact minimal refinements. The numbers below cover the other pairs: $29$ for the defaults and $|\Attrs|$, and the $18$ of Adult, ACSIncome and Tax for the sweeps.}
+% Privacy adds no measurable time: \sys{} and \Bone{} are within $1\%$ of each other on every pair, since $96$--$99\%$ of the time is the $\Use$ pass they share (not shown).
+% As Section~\ref{subsec:complexity-analysis} predicts, the time of \sys{} is linear in $N$ and $|\mathcal{P}|$, flat in $k$, $\epsilon$, $\gamma$ and $|\Attrs|$ (within $18\%$), and grows by $29$--$33\%$ from $\tau=15$ to $\tau=|\mathcal{P}|$.
+% \Btwo{} is exponential: $20$--$61$\,s per pair at $k=6$, $6.7$--$17$ minutes at $k=7$, and over the limit from $k=8$; at $k=7$ it grows two- to threefold with each attribute beyond six and reaches the limit at $11$ attributes on Adult and ACSIncome, the two datasets with more than ten.
+% \sysopt{} releases the same explanations as \sys{} under the same randomness in all $290$ runs compared ($29$ pairs, ten runs each) and is $5.5$--$11.4\times$ faster per pair (median $7.5\times$; on ACSIncome $3.0$\,s per run instead of $26.8$\,s); from a tenth of the views to all of them its time grows at most $1.5\times$, against $8$--$9\times$ for \sys{}, but it grows with $\tau$ ($3.7$--$4.1\times$ at $\tau=|\mathcal{P}|$), since it builds the histograms of every retained view.
+% (44-pair version, with CQA and contrasts) ... grows by $18$--$41\%$ from $\tau=15$ to $\tau=|\mathcal{P}|$; \Btwo{} $15$--$61$\,s at $k=6$, $2.4$--$17$ minutes at $k=7$;
+% \sysopt{}: identical in all $440$ runs ($44$ pairs), $5.8$--$11.4\times$ faster (median $8.4\times$), at most $1.7\times$ over $|\mathcal{P}|$ against $7$--$10\times$, $3.2$--$4.6\times$ at $\tau=|\mathcal{P}|$.
