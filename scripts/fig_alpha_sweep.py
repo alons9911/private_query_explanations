@@ -1,10 +1,10 @@
 """Explanatory chart of the alpha sweep (user, 2026-11-30): what changes when gamma_R = alpha * N changes.
 
-Four panels against alpha (log scale), each with its own y-axis, the default alpha = 0.01 marked:
-(a) ApproxRatio of PEEQ against NonPrivOpt for the refinements, one line per dataset (only ACSIncome moves);
-(b) the same for the contrasts (flat on every dataset);
-(c) representativeness of the explained views, scored with the run's own alpha and with the default alpha;
-(d) coverage of the explained views.
+Three panels against alpha (log scale), each with its own y-axis, the default alpha = 0.01 marked; all 70 pairs
+(refinements and contrasts together):
+(a) ApproxRatio of PEEQ against NonPrivOpt, one line per dataset;
+(b) representativeness of the explained views, scored with the run's own alpha and with the default alpha;
+(c) coverage of the explained views, one line per dataset.
 Means over the 40 runs of a pair, then over the pairs.  Reads results_alpha/rescored/e8_alpha.csv; writes
 docs/reviews/alpha_sweep.png.
 
@@ -35,8 +35,7 @@ m = lambda d, c: d.groupby("alpha")[c].mean()
 
 plt.rcParams.update({"font.size": 9, "axes.edgecolor": MUTED, "axes.labelcolor": INK, "xtick.color": MUTED,
                      "ytick.color": MUTED, "font.family": "DejaVu Sans"})
-fig, axs = plt.subplots(2, 2, figsize=(10.5, 7.2))
-axes = axs.ravel()
+fig, axes = plt.subplots(1, 3, figsize=(13.5, 4.1))
 
 
 def line(ax, s, color, label, ls="-", marker="o", dy=0.0):
@@ -63,32 +62,29 @@ def frame(ax, title, ylabel, ylim):
     ax.set_title(title, loc="left", fontsize=10, color=INK)
 
 
-def by_dataset(ax, d, title):
-    frame(ax, title, "ApproxRatio vs. NonPrivOpt", (0, 1))
+def by_dataset(ax, col, title, ylabel, ylim, legend=True):
+    frame(ax, title, ylabel, ylim)
     for ds, name, color, mk in DS:
-        s = m(d[d.dataset == ds], "ratio_BF")
+        s = m(per[per.dataset == ds], col)
         ax.plot(s.index, s.values, color=color, lw=1.8, marker=mk, ms=6, mec="white", mew=1.0, zorder=3,
-                label=f"{name} ({d[d.dataset == ds].pair.nunique()})")
-    ax.legend(loc="lower right", ncol=2, fontsize=8, frameon=False, handlelength=2.2)
-    ax.set_xlim(0.0006, 6)
+                label=f"{name} ({per[per.dataset == ds].pair.nunique()})")
+    if legend:
+        ax.legend(loc="lower right", ncol=1, fontsize=8, frameon=False, handlelength=2.2)
 
 
-by_dataset(axes[0], ref, "(a) Quality of the release, refinements (36 pairs)")
-by_dataset(axes[1], con, "(b) Quality of the release, contrasts (34 pairs)")
+by_dataset(axes[0], "ratio_BF", "(a) Quality of the release, by dataset", "ApproxRatio vs. NonPrivOpt", (0, 1))
 
-ax = axes[2]
-frame(ax, "(c) Representativeness of the explained views", "mean Rep", (0, 1))
+ax = axes[1]
+frame(ax, "(b) Representativeness of the explained views", "mean Rep", (0, 1))
 line(ax, m(per, "rep_default"), AQUA, "scored with the\ndefault " + r"$\alpha$", marker="o", dy=0.03)
 line(ax, m(per, "rep_alpha"), BLUE, "scored with the\nrun's own " + r"$\alpha$", marker="D")
 ax.set_xlim(0.0006, 6)
 
-ax = axes[3]
-frame(ax, "(d) Coverage of the explained views", "mean Cov", (0, 0.5))
-line(ax, m(con, "cov"), ORANGE, "contrasts", marker="s")
-line(ax, m(ref, "cov"), BLUE, "refinements")
-ax.set_xlim(0.0006, 6)
+by_dataset(axes[2], "cov", "(c) Coverage of the explained views, by dataset", "mean Cov", (0, 0.7), legend=False)
+axes[2].legend(*axes[0].get_legend_handles_labels(), loc="upper right", ncol=1, fontsize=8, frameon=False,
+               handlelength=2.2)
 
-fig.tight_layout(w_pad=2.0, h_pad=2.2)
+fig.tight_layout(w_pad=2.0)
 out = ROOT / "docs" / "reviews" / "alpha_sweep.png"
 fig.savefig(out, dpi=200, bbox_inches="tight")
 print(out)
