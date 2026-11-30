@@ -321,3 +321,7 @@ point); dense sweeps; 22 runtime pairs; eps up to 20; E1 with 10 releases.
 * 2026-11-30 09:02 UTC: irt-1 session_01U646maajyEabirc6VsVtCa, irt-2 ..mcCstJf7Z8aa7EPhqW, irt-3 ..maaBFDGnsXhGhShKsf
   (branches ...-irt-<n>, `scripts/shards_status.sh irt` once added); irq-1 runs locally (2 at a time) into
   results_shards/irq-1/ (log in the scratchpad). 30 cloud machines in all.
+* 2026-11-30: ALPHA SWEEP (user: 1c, 2a, 3 yes; AG's open comment in model.tex): E8 part "alpha" (src/pqde/experiments/
+  e8_review.py), alpha in {0.001, 0.003, 0.01, 0.03, 0.1, 1}, 40 runs of PEEQ and NonPrivPEEQ per alpha on all 82 pairs
+  (36 refinement + 41 contrasts + IR1-5), with the mean Rep (at alpha and at the default) and Cov of the explained
+  views; rescored by scripts/rescore_bruteforce.py (e8_alpha). configs/experiments_alpha.yaml, shard alpha-1, local.

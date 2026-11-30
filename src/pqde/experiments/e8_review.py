@@ -40,10 +40,12 @@ from ..baselines import b1, b3, greedy, objective
 from ..metrics import release_metrics, set_metrics
 from ..mechanisms import laplace_mechanism
 from ..pairs import resolve_pair
-from .common import default_cache, make_params, out_dir, run_metadata, spawn_rngs, stable_key, write_json, write_raw
+from ..stats import build_cache
+from .common import (default_cache, make_params, out_dir, run_metadata, spawn_rngs, stable_key, stats_route, write_json,
+                     write_raw)
 
 EXP = "e8"
-PARTS = ("competitors", "fixed_gamma", "tau", "lambda")
+PARTS = ("competitors", "fixed_gamma", "tau", "lambda")  # "alpha" (user, 2026-11-30) runs only when listed in e8.parts
 
 
 def _labels(cache, sel):
@@ -184,6 +186,27 @@ def run_pair(pair_id: str, cfg: dict, trials: int, parts=PARTS) -> dict[str, lis
                 res = explain(cache, p, rng)
                 out["lambda"].append(_row(cache, res.selections, res.explanations, k, lam, ge, ref,
                                           {**meta, "lam": lam, "trial": t, "gamma": res.gamma, **div}))
+    if "alpha" in parts:
+        # The reference fraction alpha of gamma_R = alpha N (Eq. (4)); the default is 1/100.  alpha enters Rep, hence
+        # Use and the view stage only: NonPrivOpt and the scores of the candidates do not depend on it, so every
+        # release is scored against the same optimum.  The guarantee needs N~ >= 1/alpha; N~ = |D| >= 11,757 here.
+        route = stats_route(d)
+        for a in [float(x) for x in e.get("alphas", [])]:
+            ca = build_cache(pair.dataset, pair.q1, pair.q2, cache.views, gamma_R=a * cache.N, **route)
+            r1 = b1(ca, base).selections
+            ref = {**ref0, "B1": (r1, objective(cache, r1, lam0, ge))}
+            extra_ref = {"B1_rep_alpha": float(np.mean([ca.rep[v] for v, _ in r1])) if r1 else np.nan,
+                         "B1_cov": float(np.mean([cache.cov[v] for v, _ in r1])) if r1 else np.nan}
+            for t, rng in enumerate(rngs(f"alpha:{a}")):
+                res = explain(ca, base, rng)
+                views = [v for v, _ in res.selections]
+                out["alpha"].append(_row(cache, res.selections, res.explanations, k, lam0, ge, ref,
+                                         {**meta, "alpha": a, "gamma_R": a * cache.N, "trial": t, "gamma": res.gamma,
+                                          "tau": res.tau,
+                                          "rep_alpha": float(np.mean([ca.rep[v] for v in views])) if views else np.nan,
+                                          "rep_default": float(np.mean([cache.rep[v] for v in views])) if views else np.nan,
+                                          "cov": float(np.mean([cache.cov[v] for v in views])) if views else np.nan,
+                                          **extra_ref}))
     return out
 
 

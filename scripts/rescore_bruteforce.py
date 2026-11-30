@@ -60,9 +60,9 @@ SRC = {"e2": read("results/e2/raw/trials.csv"), "e2_b1": read("results/e2/raw/ba
        "e7g": read("results/e7/raw/trials_fixed_gamma.csv"),
        "e8_competitors": read("results/e8/raw/competitors.csv"),
        "e8_fixed_gamma": read("results/e8/raw/fixed_gamma.csv"), "e8_tau": read("results/e8/raw/tau.csv"),
-       "e8_lambda": read("results/e8/raw/lambda.csv")}
+       "e8_lambda": read("results/e8/raw/lambda.csv"), "e8_alpha": read("results/e8/raw/alpha.csv")}
 KEEP = ["pair", "dataset", "sweep", "value", "split", "trial", "order", "attrs", "epsilon", "method", "tau",
-        "tau_is_all", "lam", "gamma"]
+        "tau_is_all", "lam", "gamma", "alpha", "gamma_R", "rep_alpha", "rep_default", "cov", "B1_rep_alpha", "B1_cov"]
 
 
 def sel_of(row) -> list:
@@ -104,7 +104,7 @@ for pid in pairs:
     draws = [attr_at_k([(int(f // na), c.explain_attrs[int(f % na)]) for f in rng.choice(valid, K, replace=False)], ref0)
              for _ in range(2000)]
     acc["chance"].append({"pair": pid, "dataset": c.ds.name, "chance_attr_at_k": float(np.mean(draws))})
-    for name in ("e2", "e2_b1", "e3", "e6", "e6_b1", "e8_competitors", "e8_fixed_gamma", "e8_tau", "e8_lambda"):
+    for name in ("e2", "e2_b1", "e3", "e6", "e6_b1", "e8_competitors", "e8_fixed_gamma", "e8_tau", "e8_lambda", "e8_alpha"):
         df = SRC[name]
         if df.empty:
             continue
