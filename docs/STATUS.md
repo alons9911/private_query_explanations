@@ -430,3 +430,4 @@ point); dense sweeps; 22 runtime pairs; eps up to 20; E1 with 10 releases.
   scripts/merge_contrast_quality.py now lets a later shard override a pair (cpx-1 over cq/csq; apx-1 over alpha-1 with
   --out results_alpha --shards alpha-1 apx-1 --exps e8). Running time of these 10 pairs is kept from the old setting
   (one or two attributes more); to note or rerun.
+- 2026-11-30 15:57 UTC: cst-3 and cst-4 relaunched on their rebalanced 16-job lists (jobs file from 98a16ae; code unchanged, so the proxies are included as in every other runtime run); cst-9..cst-14 cloned before the proxy commit (cst-9 launched 15:57:40), same setting.
