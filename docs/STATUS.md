@@ -449,3 +449,4 @@ point); dense sweeps; 22 runtime pairs; eps up to 20; E1 with 10 releases.
   results_contrast_runtime/), the alpha sweep on all 70 pairs; E1 reports of 58 pairs. Not run for the contrasts:
   E7 with a fixed gamma (e7/raw/trials_fixed_gamma.csv, rescored/e7g.csv). results_all/README.md lists the files.
 - 2026-11-30: the 36 cloud sessions of the contrast runs (ct-1..22, cst-1..14) archived (user). Their results are on the shard branches and merged; what they had uncommitted was only the shard console logs.
+- 2026-11-30: the older finished worker sessions archived as well (user): 67 sessions of the earlier runs (rt-1..12, rt-12b, pv-1..12, pv-8b, tt-1..5, fix-1..3, new-1..6, all44-*, eqbins-*, e7k7-*, e8-review). All had pushed their results to their shard branches; the branches stay on GitHub. No worker session of this project is active any more.
