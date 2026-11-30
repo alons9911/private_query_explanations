@@ -431,3 +431,4 @@ point); dense sweeps; 22 runtime pairs; eps up to 20; E1 with 10 releases.
   --out results_alpha --shards alpha-1 apx-1 --exps e8). Running time of these 10 pairs is kept from the old setting
   (one or two attributes more); to note or rerun.
 - 2026-11-30 15:57 UTC: cst-3 and cst-4 relaunched on their rebalanced 16-job lists (jobs file from 98a16ae; code unchanged, so the proxies are included as in every other runtime run); cst-9..cst-14 cloned before the proxy commit (cst-9 launched 15:57:40), same setting.
+- 2026-11-30 16:20 UTC check-in: ct: 6 shards left (ct-8 76/107, ct-9 102/105, others 1 job each); cst-1..8 pushing, cst-9..14 started 15:57; rescoring after the proxy reruns in progress.
