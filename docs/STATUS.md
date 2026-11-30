@@ -360,3 +360,7 @@ point); dense sweeps; 22 runtime pairs; eps up to 20; E1 with 10 releases.
 - 2026-11-30: appendix case-study figure (Figure 12) split into one subfigure per row (user), like Figure 4:
   fig_cases also saves cases_{a1,s1,co1,sx1}.pdf (row_parts); cases.pdf itself unchanged (pixel-identical);
   labels fig:cases-all-{a1,s1,co1,sx1}; the old block is commented out.
+- 2026-11-30: OPEN (user: decide later): SX1 releases hold three occupation explanations each (HD_gamma 11.7, 10.6,
+  10.5 against 2.5 for hours; 25 occupation bins against 6; the third copy at weight 1/4 still beats hours). Options
+  given: explain it in half a sentence in the SX1 paragraph (recommended), a smaller lambda for this case study, or
+  normalise HD_gamma by the number of bins. Paper unchanged for now.
