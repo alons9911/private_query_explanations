@@ -667,16 +667,10 @@ MEPS~\cite{meps-hc181} holds the $35{,}427$ respondents of the 2015 Medical Expe
 Missing and out-of-domain values are mapped to dedicated bins, and Table~\ref{tab:attributes} lists the attributes of every dataset.
 
 \paratitle{Query pairs.}
-% \added{Every query of a dataset computes the average of the same outcome attribute (Table~\ref{tab:pairs}).}
 \added{The experiments use $36$ refinements and $34$ contrasts between groups (Tables~\ref{tab:pairs} and~\ref{tab:pairs-contrasts}), and every query of a dataset computes the average of the same outcome attribute.}
-% The ten pairs on ACSIncome~\cite{LMSJ23} use the \added{selection predicates}, constraints and minimal refinements of the Erica experiments\added{, whose queries do not aggregate, with the average income as their aggregate}.
-% For the other $26$ pairs, a base query has at most two conditions and an output of at least $1{,}500$ tuples, and a constraint asks for a minimum share of a group that lies between its share in the base query and its share in the data.
 \added{Among the refinements, the} ten pairs on ACSIncome~\cite{LMSJ23} use the \added{selection predicates}, constraints and minimal refinements of the Erica experiments\added{, whose queries do not aggregate, with the average income as their aggregate}.
 For the other $26$ \added{refinements}, a base query has at most two conditions and an output of at least $1{,}500$ tuples, and a constraint asks for a minimum share of a group that lies between its share in the base query and its share in the data.
 The refined query is a minimal refinement in the sense of Erica, so no other refinement that satisfies the constraint is closer to $Q_1$ in every condition, and we compute it with our implementation of Erica's search.
-% \added{The $15$ contrasts on ACSIncome pose the group comparisons of DPXPlain~\cite{TaoGMR22} with the attributes of ACSIncome, and the $19$ contrasts on the other datasets compare groups in the same way, by sex, race, marital status, children, education, class of worker, age, charge degree, region or insurance (Table~\ref{tab:pairs-contrasts}).
-% Besides the attribute that defines the groups, we exclude from the views and from $\Attrs$ the attributes that determine it or are derived from it, which the schema declares: \texttt{relationship} for \texttt{gender} and \texttt{maritalStatus} in Adult, \texttt{RELP} and \texttt{MAR} for each other in ACSIncome, and the exemptions for marital status and children in Tax.
-% Otherwise such an attribute would restate the definition of the groups and take over the explanations of the contrast.}
 \added{In a contrast, $Q_1$ and $Q_2$ select two groups defined by one attribute, such as men and women, so their outputs are disjoint.
 The $15$ contrasts on ACSIncome pose the group comparisons of DPXPlain~\cite{TaoGMR22} with the attributes of ACSIncome, and the $19$ on the other datasets compare groups in the same way, by sex, race, marital status, children, education, class of worker, age, charge degree, region or insurance.
 The attribute that defines the groups is excluded from the views and from $\Attrs$, together with the attributes that the schema declares to determine it or to be derived from it (\texttt{relationship} for \texttt{gender} and \texttt{maritalStatus} in Adult, \texttt{RELP} and \texttt{MAR} for each other in ACSIncome, and the exemptions for marital status and children in Tax).
@@ -684,7 +678,6 @@ Otherwise such an attribute would restate the definition of the groups and take 
 % Healthcare, out of the experiments (2026-11-29):
 % We measure quality only when both outputs hold more than $1{,}000$ tuples.
 % Below that size neither stage can work, since on Healthcare a refinement changes at most $26$ tuples, so every candidate scores $\HD_\gamma\le26/\gamma\approx0.18$, far below the resolution of about one unit that the selection achieves (Eq.~\eqref{eq:gamma-rule}).
-% Table~\ref{tab:pairs} lists all pairs.
 
 % Methods for running time: removed (user, 2026-11-30); the methods are described in Section 5.1.
 % \paratitle{Methods for running time.}
