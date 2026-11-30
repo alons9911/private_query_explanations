@@ -93,7 +93,7 @@ We implemented all methods in Python~3.13 with Pandas and NumPy and timed them o
 \subsection{Case Studies}
 \label{sec:usecase-results}
 
-We study three refinements, \added{A1} (Adult, the running example), S1 (ACSIncome, from Erica) and C1 (COMPAS), and make ten releases of each at the defaults\added{ (Table~\ref{tab:cases} shows their queries)}.
+We study three refinements, \added{A1} (Adult, the running example), S1 (ACSIncome, from Erica) and C1 (COMPAS), \added{and the contrast SX1 (ACSIncome, the default question of DPXPlain~\cite{TaoGMR22}),} and make ten releases of each at the defaults\added{ (Table~\ref{tab:cases} shows their queries)}.
 \added{Figure~\ref{fig:cases} shows two of the five explanations of the first release of each, and \ifpaper the full version~\cite{fullversion}\else Figure~\ref{fig:cases-all} in \Cref{app:exp-details}\fi{} shows all five.}
 % (addressed) \yuval{Include the queries for the use case?}
 
@@ -110,6 +110,7 @@ We study three refinements, \added{A1} (Adult, the running example), S1 (ACSInco
 A1 & \texttt{education IN (Bachelors, Masters)} $\wedge$ \texttt{hoursPerWeek\,$\ge$\,50} & \texttt{education = \textbf{Masters}} $\wedge$ \texttt{hoursPerWeek\,$\ge$\,\textbf{30}} & $\ge25\%$ women \\
 S1 & \texttt{WKHP\,$\ge$\,40} $\wedge$ \texttt{SCHL\,$\ge$\,19} $\wedge$ \texttt{COW IN (local-gov, state-gov, federal-gov)} & \texttt{COW IN (\ldots, \textbf{private})} & $\ge48{,}884$ married women, $\ge15{,}719$ Black \\
 C1 & \texttt{priors\_count\,$\ge$\,7} & \texttt{priors\_count\,$\ge$\,\textbf{2}} & $\ge30\%$ Caucasian \\
+SX1 & \texttt{SEX = M} & \texttt{SEX = \textbf{F}} & -- (contrast) \\
 \bottomrule
 \end{tabularx}
 \end{table}
@@ -137,7 +138,12 @@ C1 & \texttt{priors\_count\,$\ge$\,7} & \texttt{priors\_count\,$\ge$\,\textbf{2}
 \caption{C1 (COMPAS)}
 \label{fig:case-co1}
 \end{subfigure}
-\caption{Two of the five explanations of the first of ten releases of each case study. Bars show the released histograms of $Q_1$ and $Q_2$ and ticks the real values, which are not released, for at most the six bins with the largest exact difference. The number at the top right of each panel counts the releases that contain the same explanation. The occupation groups of S1 are office and administrative support (OASO), management (MBSA), sales (SRO), healthcare practitioners (HPTO), business operations (BOS), and computer and mathematical occupations (CMO). \ifpaper The full version~\cite{fullversion} shows all five explanations.\else Figure~\ref{fig:cases-all} in \Cref{app:exp-details} shows all five explanations.\fi}
+\begin{subfigure}{\linewidth}
+\includegraphics[width=\linewidth]{figures/exp/cases_top2_sx1.pdf}
+\caption{SX1 (ACSIncome, men against women)}
+\label{fig:case-sx1}
+\end{subfigure}
+\caption{Two of the five explanations of the first of ten releases of each case study. Bars show the released histograms of $Q_1$ and $Q_2$ and ticks the real values, which are not released, for at most the six bins with the largest exact difference. The number at the top right of each panel counts the releases that contain the same explanation. The occupation groups of S1 and SX1 are office and administrative support (OASO), management (MBSA), sales (SRO), healthcare practitioners (HPTO), business operations (BOS), computer and mathematical occupations (CMO), transportation and material moving (TMMO), education, training and library (ETLO), and construction and extraction (CEO). \ifpaper The full version~\cite{fullversion} shows all five explanations.\else Figure~\ref{fig:cases-all} in \Cref{app:exp-details} shows all five explanations.\fi}
 \label{fig:cases}
 \end{figure}
 % \ag{Alon: please regenerate Figure~\ref{fig:cases} to show only the top-2 explanations of each of the two strongest use cases (we suggest A2 and C1), as a compact figure.}
@@ -158,6 +164,12 @@ In C1, \added{the query selects the defendants with at least seven prior convict
 \added{To raise this share above $30\%$, }the refinement lowers the threshold \added{to two} prior convictions\added{, which nearly triples the output}.
 Six of the ten releases explain the added defendants by age, risk score and race, and show that they are younger and have lower risk scores than those of $Q_1$ \added{ (Figure~\ref{fig:case-co1})}.
 The mean risk score of the output therefore falls from $6.89$ to $5.49$ because of who is counted, not because any defendant's risk changed.
+
+\added{\paratitle{The contrast SX1 separates men and women by occupation and hours.}
+In SX1, $Q_1$ and $Q_2$ select the men and the women of ACSIncome, the two groups of the default question of DPXPlain~\cite{TaoGMR22}, whose average incomes are \$67{,}763 and \$44{,}605.
+Every release explains the occupations of married white workers (Figure~\ref{fig:case-sx1}): $19\%$ of the women among them work in office and administrative support against $5\%$ of the men, and $9\%$ of the men work in construction against fewer than $1\%$ of the women.
+Six of the ten releases also explain the weekly hours of married private-sector workers, of whom $28\%$ of the men work $50$ hours or more against $11\%$ of the women.
+Where DPXPlain reports which predicates contribute most to the gap in average income, the release shows how the two populations differ in composition.}
 
 
 

@@ -339,3 +339,9 @@ point); dense sweeps; 22 runtime pairs; eps up to 20; E1 with 10 releases.
   cst-4 ..mb1L5DnvRcn2KrwHMw, cst-5 ..mbY9jCKuvWyYG8KabY, cst-6 ..mcfdU8NrUmZNswCRiC, cst-7 ..mYpjnNvkVKuMibCyfM,
   cst-8 ..mdFG32DhgyRXBLEgJ9 (`scripts/shards_status.sh cst`). Local: alpha-1 (70 pairs) and csq-1, 2 jobs each.
   Cloud machines now: ct-1..22 + cst-1..8 = 30.
+* 2026-11-30: contrast case study SX1 (user; DPXPlain's default question, men against women, on ACSIncome): paper IDs of
+  contrasts are dataset letter + X + number (XS1 = SX1, XA1 = AX1; paper_tables.display_ids); Figure 4d shows its
+  occupation and hours explanations (CASES_TOP2), Figure 12 (appendix) a fourth row; Table 2 row; paragraph in 6.2;
+  e1 results copied from shard cq-3 into results/e1/XS1. Body of the conference version about 9 lines longer.
+  The container restart also removed TeX Live: reinstall with apt (latexmk texlive-latex-extra texlive-fonts-extra
+  texlive-science texlive-publishers texlive-bibtex-extra).
