@@ -53,7 +53,7 @@ Numeric attributes are bucketed into equal-width bins, and views are conjunction
 \paratitle{Query pairs.}
 % In every pair, $Q_2$ changes the predicates of $Q_1$ so that its output meets a representation constraint that $Q_1$ violates.
 In every pair, \added{both queries perform an aggregation on an attribute of the dataset, such as the average income in Adult and ACSIncome.}
-\added{In the $36$ refinements,} $Q_2$ changes the \added{selection} predicate of $Q_1$\added{. Ten} come from Erica's experiments~\cite{LMSJ23}, and the other $26$ are minimal refinements calculated by its algorithm.
+\added{In the $36$ refinements,} $Q_2$ changes the \added{selection} predicate of $Q_1$. 10 come from Erica's experiments~\cite{LMSJ23}, and the other $26$ are minimal refinements calculated by its algorithm.
 \added{In the $34$ contrasts, $Q_1$ and $Q_2$ select two groups, such as men and women, as in DPXPlain~\cite{TaoGMR22}, whose questions the $15$ contrasts on ACSIncome pose.
 \sys{} calibrates them by Proposition~\ref{prop:contrast-sensitivity} and excludes the attribute of the groups and the attributes derived from it} \ifpaper \cite{fullversion}\else (Tables~\ref{tab:pairs} and~\ref{tab:pairs-contrasts} list all pairs and \Cref{app:exp-details} describes their construction)\fi.
 % Healthcare, out of the experiments (2026-11-29):
@@ -89,8 +89,8 @@ An explanation has no ground truth, so we measure each release against reference
 
 \paratitle{Default setting.}
 Unless stated otherwise, we use all of $D$ and all views with $k=5$, $\lambda=0.5$, $\epsilon=1$ split equally, $\gamma_R=N/100$, $\tau=15$, $\gamma$ by Eq.~\eqref{eq:gamma-rule} (between \added{$135$} and $150$), and $\bar N=|D|$.
-Each accuracy point averages $40$ runs per pair and then the pairs of a dataset, \added{refinements and contrasts together,} or all \added{$70$} pairs with equal weight where stated.
-We implemented all methods in Python~3.13 with Pandas and NumPy and timed them on machines with four cores of an Intel Xeon CPU at \added{$2.1$ to $2.3$}\,GHz and $16$\,GB of RAM, with ten runs per point and a limit of $30$ minutes per run\ifpaper\else{} (\Cref{app:exp-details} gives the timing protocol)\fi.
+Each accuracy point averages $40$ runs per pair and then the pairs of a dataset, or all $70$ pairs with equal weight where stated.
+We implemented all methods in Python~3.13 with Pandas and NumPy and timed them on machines with four cores of an Intel Xeon CPU at $2.1$ to $2.3$\,GHz and $16$\,GB of RAM, with ten runs per point and a limit of $30$ minutes per run\ifpaper\else{} (\Cref{app:exp-details} gives the timing protocol)\fi.
 
 % ---------------------------------------------------------------
 \subsection{Case Studies}
@@ -323,7 +323,7 @@ All $70$ pairs & \cellcolor[HTML]{9FD0A1}0.75 & \cellcolor[HTML]{BADBBB}\textbf{
 \end{figure*}
 
 \paratitle{Privacy costs little once the views are fixed.}
-At $\epsilon=1$, \sys{} keeps \added{$0.89$} of the score of its noise-free counterpart \NonPrivPEEQ{}, and at least \added{$0.88$ on five} of the six datasets (Table~\ref{tab:quality}).
+At $\epsilon=1$, \sys{} keeps \added{$0.89$} of the score of its noise-free counterpart \NonPrivPEEQ{}, and at least \added{$0.88$ on 5} of the 6 datasets (Table~\ref{tab:quality}).
 The loss concentrates on MEPS\added{,} on the ACSIncome pairs with the smallest outputs \added{and on the contrasts of Tax, whose groups differ little in the other attributes}.
 This is because their best candidates score close to the resolution of about one unit that Eq.~\eqref{eq:gamma-rule} sets for the exponential mechanism, so the noise often selects a weaker candidate.
 The view stage itself is accurate and retains \added{at least $84\%$} of the exact top-$\tau$ views on every dataset\ifpaper\else{} (Figure~\ref{fig:view-stage} in \Cref{app:exp-details})\fi.
@@ -354,7 +354,7 @@ This is because Eq.~\eqref{eq:gamma-rule} is a lower bound set by the budget alo
 
 \paratitle{More explanation attributes do not lower the quality, but wide attributes attract the explanations.}
 \label{subsec:attrs}
-Adding \added{an} explanation \added{attribute lowers the ApproxRatio by at most $0.03$, and adding all of them} raises it most on ACSIncome and Tax\added{, from $0.60$ to $0.75$ and from $0.40$ to $0.76$} (Figure~\added{\ref{fig:attrs-quality}}).
+Adding an explanation \added{attribute lowers the ApproxRatio by at most $0.03$, and adding all of them} raises it most on ACSIncome and Tax\added{, from $0.60$ to $0.75$ and from $0.40$ to $0.76$} (Figure~\added{\ref{fig:attrs-quality}}).
 Attributes with hundreds of values, however, take most of the explanations, such as the place of birth and the state, which take \added{$81\%$} of them on ACSIncome, and grouping their values, as Erica does for occupations, would avoid this.
 
 % ---------------------------------------------------------------
@@ -364,8 +364,8 @@ Attributes with hundreds of values, however, take most of the explanations, such
 Privacy adds no measurable running time, since \sys{} and \NonPrivPEEQ{} are within \added{$1\%$} of each other on every pair and almost all of their time is the computation of usefulness that they share (Figures~\ref{fig:scalability} and~\added{\ref{fig:attrs-time}}).
 \added{Figure~\ref{fig:scalability} shows Adult, the running example, and ACSIncome and COMPAS, the largest and the smallest datasets; the other three datasets show the same trends (\ifpaper see the full version~\cite{fullversion}\else Figure~\ref{fig:scalability-all} in \Cref{app:exp-details}\fi).}
 As Section~\ref{subsec:complexity-analysis} predicts, the time of \sys{} is linear in $N$ and $|\views|$ and flat in $k$ and $|\Attrs|$.
-At the defaults, \sys{} takes at most $0.6$\,s on \added{four of the six} datasets and \added{$21$}\,s on ACSIncome, which has $1.7$ million tuples.
-\BatchPEEQ{} releases the same explanations about \added{seven} times faster, because it computes the statistics of all views on the same attributes in one pass.
+At the defaults, \sys{} takes at most $0.6$\,s on 4 of the 6 datasets and $21$\,s on ACSIncome, which has $1.7$ million tuples.
+\BatchPEEQ{} releases the same explanations about 7 times faster, because it computes the statistics of all views on the same attributes in one pass.
 The exhaustive searches do not scale, and \ExhTopK{}, \ExhPEEQ{} and \ExhAll{} exceed the $30$-minute limit from $k=8$, $k=6$ and $k=3$, respectively.
 % Detailed numbers (preview run), left out of the text for space; the full run updates them.
 % ExhPEEQ (TopTauExhaustive, every candidate of the retained views; supplementary run results_toptau, 10 runs per point, the 40 pairs):
