@@ -217,16 +217,13 @@ Every round of the explanation stage applies the exponential mechanism at sensit
 
 \added{\paratitle{Scope of the guarantee.}
 Theorem~\ref{thm:framework-dp} protects the presence of every individual in $D$ in everything that \sys{} releases.
-It treats as public the schema, the attribute domains, the views $\views$, the explanation and reference attributes, the parameters and $\bar N$, all fixed before $D$ is read.
 % , namely the selected views, the selected attributes and the noisy histograms.
 It treats as public the schema and the attribute domains, the view predicates $\views$, the explanation and reference attributes, the parameters, and the bound $\bar N$, all of which are fixed before $D$ is read.
-It also requires the two queries to be fixed independently of $D$, or $Q_2$ to be produced under differential privacy.
-This holds when the analyst writes $Q_2$, when $Q_2$ is computed from statistics that were already released under differential privacy, which is post-processing, and when a differentially private refinement mechanism produces $Q_2$.
-In the first two cases the guarantee is $\epsilon$, and when an $\epsilon_{\mathrm{ref}}$-differentially private mechanism produces $Q_2$, sequential composition (Theorem~\ref{thm:sequential-composition}) gives $\epsilon_{\mathrm{ref}}+\epsilon$ for the refined query and its explanations together.}
-\added{\paratitle{Scope of the guarantee.}
-Theorem~\ref{thm:framework-dp} protects the presence of every individual in $D$ in everything that \sys{} releases.
-It treats as public the schema, the attribute domains, the views $\views$, the explanation and reference attributes, the parameters and $\bar N$, all fixed before $D$ is read.
 It also requires $Q_2$ to be fixed independently of $D$, as when the analyst writes it or computes it from previously released DP statistics (post-processing), or to be produced by an $\epsilon_{\mathrm{ref}}$-DP refinement mechanism, in which case sequential composition (Theorem~\ref{thm:sequential-composition}) gives $\epsilon_{\mathrm{ref}}+\epsilon$ in total.}
+% It also requires the two queries to be fixed independently of $D$, or $Q_2$ to be produced under differential privacy.
+% This holds when the analyst writes $Q_2$, when $Q_2$ is computed from statistics that were already released under differential privacy, which is post-processing, and when a differentially private refinement mechanism produces $Q_2$.
+% In the first two cases the guarantee is $\epsilon$, and when an $\epsilon_{\mathrm{ref}}$-differentially private mechanism produces $Q_2$, sequential composition (Theorem~\ref{thm:sequential-composition}) gives $\epsilon_{\mathrm{ref}}+\epsilon$ for the refined query and its explanations together.}
+
 
 
 \paratitle{Complexity.}

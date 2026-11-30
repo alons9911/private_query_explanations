@@ -1,14 +1,14 @@
 \section{Experiments}
 \label{sec:experiments}
 
-We evaluate \sys{} on \added{6} datasets\added{, $36$ query refinements, $10$ of them from earlier work, and $34$ contrasts between groups,} and ask three questions.
-(1)~Do the explanations reveal \added{how the outputs of the two queries differ} (Section~\ref{sec:usecase-results})?
+We evaluate \sys{} on \added{6} datasets, $70$ query pairs ($36$ query refinements, and $34$ contrasts between groups), and ask three questions.
+(1)~Do the explanations reveal how the outputs of the two queries differ (Section~\ref{sec:usecase-results})?
 (2)~How much utility does a private release lose, and which design choice causes the loss (Section~\ref{subsec:quality})?
 (3)~What does \sys{} cost in running time (Section~\ref{subsec:scalability})?
 
 \paratitle{Summary of findings.}
 Every release describes the tuples that the refinement adds or removes\added{, or those that set the two groups apart}, which neither query states.
-At $\epsilon=1$, \sys{} keeps \added{$89\%$} of the utility of its noise-free counterpart, so privacy costs little once the views are fixed.
+At $\epsilon=1$, \sys{} keeps $89$ of the utility of its noise-free counterpart, so privacy costs little once the views are fixed.
 The larger loss comes from the view stage, which keeps \added{$75\%$} of the non-private optimum \added{but explains views with twice the coverage}.
 %and in exchange explains views that hold twice as much of the two outputs.
 Privacy adds no measurable running time, and \sys{} scales linearly with the database size and the number of views.
@@ -32,7 +32,7 @@ Dataset & Domain & $N$ & $|\Attrs|$ & $|\mathcal{P}|$ & Ref. & Con. & Pairs from
 \midrule
 Adult~\cite{adult-uci}            & census          & 48{,}842    & 10 & 1{,}144 & 7  & 5  & ours \\
 ACSIncome~\cite{DingHMS21}       & census survey   & 1{,}664{,}500 & 10 & 1{,}084 & 10 & 15 & Erica~\cite{LMSJ23}, DPXPlain~\cite{TaoGMR22} \\
-Tax~\cite{BohannonFGJK07,MahdaviAFMOST19} & synthetic tax   & 200{,}000   & 9  & 2{,}106 & 4  & 3  & ours \\
+Tax~\cite{BohannonFGJK07,MahdaviAFMOST19}        & synthetic tax   & 200{,}000   & 9  & 2{,}106 & 4  & 3  & ours \\
 COMPAS~\cite{compas-propublica}  & criminal justice & 11{,}757    & 10 & 407     & 5  & 4  & ours, groups of~\cite{ERICA} \\
 Law Students~\cite{lsac-wightman98} & education    & 21{,}791 & 8  & 659     & 5  & 3  & ours \\
 MEPS~\cite{meps-hc181}           & medical survey  & 35{,}427    & 10 & 563     & 5  & 4  & ours \\
@@ -47,17 +47,14 @@ MEPS~\cite{meps-hc181}           & medical survey  & 35{,}427    & 10 & 563     
 \end{table}
 
 \paratitle{Datasets.}
-Table~\ref{tab:datasets} summarizes the \added{6} datasets, which come from five domains and range from \added{$11{,}757$} to $1.7$ million tuples \ifpaper(see the full version~\cite{fullversion} for their attributes)\else(\Cref{app:exp-details} describes them, and Table~\ref{tab:attributes} lists their attributes)\fi.
+Table~\ref{tab:datasets} summarizes the 6 datasets, which come from five domains and range from $11{,}757$ to $1.7$ million tuples \ifpaper(see the full version~\cite{fullversion} for their attributes)\else(\Cref{app:exp-details} describes them, and Table~\ref{tab:attributes} lists their attributes)\fi.
 Numeric attributes are bucketed into equal-width bins, and views are conjunctions of at most two conditions.
 
 \paratitle{Query pairs.}
-In every pair, \added{both queries aggregate an attribute, such as the average income in Adult and ACSIncome.}
-\added{Of the $36$ refinements, in which $Q_2$ changes the selection predicate of $Q_1$, ten come from Erica's experiments~\cite{LMSJ23} and $26$ are minimal refinements computed by its algorithm.}
-\added{Of the $34$ contrasts, in which $Q_1$ and $Q_2$ select two groups such as men and women, $15$ pose the questions of DPXPlain~\cite{TaoGMR22} on ACSIncome.
-\sys{} calibrates the contrasts by Proposition~\ref{prop:contrast-sensitivity} and excludes the group attribute and the attributes derived from it} \ifpaper\cite{fullversion}\else(Tables~\ref{tab:pairs} and~\ref{tab:pairs-contrasts}, \Cref{app:exp-details})\fi.
-% In every pair, $Q_2$ changes the predicates of $Q_1$ so that its output meets a representation constraint that $Q_1$ violates.
-% Healthcare, out of the experiments (2026-11-29):
-% We measure quality on the $36$ pairs whose two outputs hold more than $1{,}000$ tuples each, and we use the four Healthcare pairs, whose outputs are too small for either stage, for running time only.
+In every pair, both queries aggregate an attribute, such as the average income in Adult and ACSIncome.
+Of the $36$ refinements, in which $Q_2$ changes the selection predicate of $Q_1$, 10 come from Erica's experiments~\cite{LMSJ23} and $26$ are minimal refinements computed by its algorithm.
+Of the $34$ contrasts, in which $Q_1$ and $Q_2$ select two groups such as men and women, $15$ pose the questions of DPXPlain~\cite{TaoGMR22} on ACSIncome.
+\sys{} calibrates the contrasts by Proposition~\ref{prop:contrast-sensitivity} and excludes the group attribute and the attributes derived from it \ifpaper\cite{fullversion}\else(Tables~\ref{tab:pairs} and~\ref{tab:pairs-contrasts}, \Cref{app:exp-details})\fi.
 
 \paratitle{Baselines and variations.}
 We compare \sys{} with three baselines and a random reference.
@@ -103,7 +100,7 @@ We study three refinements, \added{A1} (Adult, the running example), S1 (ACSInco
 \begin{table}[t]
 \centering
 \footnotesize
-\caption{The queries of the case studies, with the aggregate that both queries compute. Only the changed conditions of the selection predicate of $Q_2$ are shown, with the new values in bold.}
+\caption{The queries of the case studies. Only the changed conditions of the selection predicate of $Q_2$ are shown, with the new values in bold.}
 \label{tab:cases}
 \setlength{\tabcolsep}{3pt}
 \begin{tabularx}{\columnwidth}{@{}l>{\raggedright\arraybackslash}p{1.5cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{2.05cm}>{\raggedright\arraybackslash}p{1.5cm}@{}}
@@ -146,7 +143,7 @@ SX1 & \texttt{AVG(PINCP)} & \texttt{SEX = M} & \texttt{SEX = \textbf{F}} & -- (c
 \caption{SX1 (ACSIncome, men against women)}
 \label{fig:case-sx1}
 \end{subfigure}
-\caption{Two of the five explanations of the first of ten releases of each case study. Bars show the released histograms of $Q_1$ and $Q_2$ and ticks the real values, which are not released, for at most the six bins with the largest exact difference.}
+\caption{Two explanations from the first release of each case study. Bars show the released histograms of $Q_1$ and $Q_2$ and ticks the real values, which are not released, for at most the six bins with the largest exact difference.}
 \label{fig:cases}
 \end{figure}
 % \ag{Alon: please regenerate Figure~\ref{fig:cases} to show only the top-2 explanations of each of the two strongest use cases (we suggest A2 and C1), as a compact figure.}
@@ -301,7 +298,7 @@ All $70$ pairs & \cellcolor[HTML]{9FD0A1}0.75 & \cellcolor[HTML]{BADBBB}\textbf{
 \centering
 \begin{subfigure}{\linewidth}
 \includegraphics[width=\linewidth]{figures/exp/attrs_time.pdf}
-\caption{Running time (median of ten runs, dashed for \ExhTopK{} at $k=7$).}
+\caption{Running time.}
 \label{fig:attrs-time}
 \end{subfigure}
 \begin{subfigure}{\linewidth}
@@ -323,7 +320,7 @@ All $70$ pairs & \cellcolor[HTML]{9FD0A1}0.75 & \cellcolor[HTML]{BADBBB}\textbf{
 \end{figure*}
 
 \paratitle{Privacy costs little once the views are fixed.}
-At $\epsilon=1$, \sys{} keeps \added{$0.89$} of the score of its noise-free counterpart \NonPrivPEEQ{}, and at least \added{$0.88$ on 5} of the 6 datasets (Table~\ref{tab:quality}).
+At $\epsilon=1$, \sys{} keeps $0.89$ of the score of its noise-free counterpart \NonPrivPEEQ{}, and at least $0.88$ on 5 of the 6 datasets (Table~\ref{tab:quality}).
 The loss concentrates on MEPS\added{,} on the ACSIncome pairs with the smallest outputs \added{and on the contrasts of Tax, whose groups differ little in the other attributes}.
 This is because their best candidates score close to the resolution of about one unit that Eq.~\eqref{eq:gamma-rule} sets for the exponential mechanism, so the noise often selects a weaker candidate.
 The view stage itself is accurate and retains \added{at least $84\%$} of the exact top-$\tau$ views on every dataset\ifpaper\else{} (Figure~\ref{fig:view-stage} in \Cref{app:exp-details})\fi.
@@ -331,7 +328,7 @@ The view stage itself is accurate and retains \added{at least $84\%$} of the exa
 \paratitle{The view stage trades difference score for coverage.}
 Restricting the selection to the $\tau$ most useful views keeps \added{$0.75$} of the score of \NonPrivOpt{} but doubles the coverage of the explained views \added{(from $0.12$ to $0.25$, with or without noise)}.
 This is because the largest differences lie in views that hold few output tuples, which \NonPrivOpt{} and \SingleStage{} favor since they ignore representativeness and coverage.
-The higher ApproxRatio of \SingleStage{} is therefore obtained on views that hold \added{less than} half as much of the outputs, and \RandomExpl{} stays far below every other method.
+The higher ApproxRatio of \SingleStage{} is therefore obtained on views that hold less than half as much of the outputs, and \RandomExpl{} stays far below every other method.
 
 \paratitle{The releases explain the attributes of the optimum.}
 The explained attributes mostly agree with those of \NonPrivOpt{}, with an attribute@k of $0.75$ against \added{$0.36$ for \RandomExpl{}}.

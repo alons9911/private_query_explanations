@@ -2,9 +2,9 @@
 % Contrasts between groups (formerly Section 5.1); the discussion of consistent query answering (formerly Section 5.2) was removed.
 \subsection{Extension: Contrasts Between Groups}
 \label{sec:extension}\label{subsec:ext-contrast}
-
 \added{\sys{} applies to any two aggregate queries over the same database, and an important case beyond refinement is the contrast between two groups.
-DPXPlain~\cite{TaoGMR22} studies this case for the noisy answer to a group-by query with grouping attribute $A_{gb}$, and asks why the aggregate value of a group $g_1$ exceeds that of a group $g_2$.
+DPXPlain~\cite{TaoGMR22} asks why, in the noisy answer to a group-by query on attribute $A_{gb}$, the aggregate of group $g_1$ exceeds that of $g_2$.
+% DPXPlain~\cite{TaoGMR22} studies this case for the noisy answer to a group-by query with grouping attribute $A_{gb}$, and asks why the aggregate value of a group $g_1$ exceeds that of a group $g_2$.
 We read the group-by query as one aggregate query per group, so that the question becomes the pair of queries $Q_1,Q_2$ that compute the same aggregate over the outputs $\sigma_{\varphi\wedge A_{gb}=g_i}(D)$ for $i=1,2$, where $\varphi$ is the selection predicate of the query.
 Since a tuple belongs to at most one of the two outputs, two of the bounds of Proposition~\ref{prop:stage-sensitivity} tighten.}
 
