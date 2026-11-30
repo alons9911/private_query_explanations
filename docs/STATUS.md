@@ -367,3 +367,9 @@ point); dense sweeps; 22 runtime pairs; eps up to 20; E1 with 10 releases.
 - 2026-11-30: release counts ("6/10") removed from the case-study panels (user): fig_cases_compact badges=False;
   Figures 4 and 12 regenerated (same sizes), the caption sentence about them removed; the text already states the
   counts where they matter (A1, S1, C1, SX1 paragraphs). Skill reference figures-tables.md updated.
+- 2026-11-30: AGGREGATE FRAMING (user/advisors: a DP paper must present aggregate queries; we "peel" the aggregate
+  but the setting stays aggregate). Decided: S1 computes AVG(PINCP) ($70,390 -> $81,350), C1 AVG(decile_score)
+  (6.89 -> 5.49); A1 AVG(income) (59.5% -> 57.3%), SX1 AVG(PINCP). Done: case-study paragraphs and Table 2 (columns
+  Aggregate / Selection predicate of Q1 / of Q2 / Constraint). Open: aggregates for every pair of the appendix pairs
+  table (user: add them there too), the term "output" for sigma_phi(D) (user asked for an explanation), and the
+  sweep of the rest of the paper (abstract, intro, preliminaries, model, extension, conclusion).
