@@ -1,0 +1,1142 @@
+{
+  "pair": {
+    "pair": "IR4",
+    "dataset": "ipums",
+    "synthetic_data": false,
+    "N": 1146552,
+    "kind": "refinement",
+    "Q1": "EDUC = 'Master''s degree'",
+    "Q2": "EDUC IN ('Associate''s degree, academic program', 'Master''s degree')",
+    "|Q1|": 90627,
+    "|Q2|": 154095,
+    "|Q1 & Q2|": 90627,
+    "constraint: >= 35% with AGE IN ('(20, 30]', '(30, 40]')": {
+      "share_Q1": 0.3395,
+      "share_Q2": 0.3602
+    }
+  },
+  "parameters": {
+    "k": 5,
+    "lambda": 0.5,
+    "epsilon": 1.0,
+    "eps_P": 0.333333333,
+    "eps_S": 0.333333333,
+    "eps_H": 0.333333334,
+    "tau": 15,
+    "gamma": 147.15824350031113,
+    "gamma_R": 11465.52,
+    "|P|": 1124,
+    "|Attrs|": 9,
+    "Delta_Use": 3.4887209651197678e-06,
+    "laplace_scale_per_bin": 29.999999940000002,
+    "sigma_of_released_difference": 59.999999880000004
+  },
+  "view_stage": {
+    "exact_top_tau": [
+      {
+        "rank": 1,
+        "view": "CITIZEN='Born in U.S'",
+        "use": 0.17515151535093318,
+        "coverage": 0.17860419762906524,
+        "representativeness": 0.9806685266977724
+      },
+      {
+        "rank": 2,
+        "view": "RACE='White'",
+        "use": 0.1656264888213084,
+        "coverage": 0.16836044069523232,
+        "representativeness": 0.9837613167164789
+      },
+      {
+        "rank": 3,
+        "view": "RACE='White' AND CITIZEN='Born in U.S'",
+        "use": 0.1486879610376836,
+        "coverage": 0.15207421904981197,
+        "representativeness": 0.9777328594334639
+      },
+      {
+        "rank": 4,
+        "view": "MARST='Married, spouse present'",
+        "use": 0.1312734122914593,
+        "coverage": 0.14349458201634116,
+        "representativeness": 0.9148318385742947
+      },
+      {
+        "rank": 5,
+        "view": "SEX='Female'",
+        "use": 0.11845120377186429,
+        "coverage": 0.12342745902497226,
+        "representativeness": 0.9596827538019627
+      },
+      {
+        "rank": 6,
+        "view": "RELATE='Head/householder'",
+        "use": 0.11800410527932145,
+        "coverage": 0.1234300755656961,
+        "representativeness": 0.9560401282952578
+      },
+      {
+        "rank": 7,
+        "view": "MARST='Married, spouse present' AND RACE='White'",
+        "use": 0.10695058361686603,
+        "coverage": 0.11761612207732401,
+        "representativeness": 0.9093190774182627
+      },
+      {
+        "rank": 8,
+        "view": "MARST='Married, spouse present' AND CITIZEN='Born in U.S'",
+        "use": 0.10663720504046223,
+        "coverage": 0.11918691869186919,
+        "representativeness": 0.8947056120827203
+      },
+      {
+        "rank": 9,
+        "view": "SEX='Female' AND CITIZEN='Born in U.S'",
+        "use": 0.10034423896144505,
+        "coverage": 0.10553642573559681,
+        "representativeness": 0.950801945982519
+      },
+      {
+        "rank": 10,
+        "view": "RELATE='Head/householder' AND CITIZEN='Born in U.S'",
+        "use": 0.097674038326366,
+        "coverage": 0.1036498998737083,
+        "representativeness": 0.942345708441363
+      },
+      {
+        "rank": 11,
+        "view": "CLASSWKR='Wage/salary, private'",
+        "use": 0.09721597304335926,
+        "coverage": 0.10311176466483858,
+        "representativeness": 0.9428213488475985
+      },
+      {
+        "rank": 12,
+        "view": "SEX='Female' AND RACE='White'",
+        "use": 0.09243557246728507,
+        "coverage": 0.0973667134155276,
+        "representativeness": 0.9493549615134063
+      },
+      {
+        "rank": 13,
+        "view": "RELATE='Head/householder' AND RACE='White'",
+        "use": 0.09080962035490714,
+        "coverage": 0.09607327011770944,
+        "representativeness": 0.9452121307377873
+      },
+      {
+        "rank": 14,
+        "view": "SEX='Male'",
+        "use": 0.08654388146715342,
+        "coverage": 0.09001423398153768,
+        "representativeness": 0.9614466250404792
+      },
+      {
+        "rank": 15,
+        "view": "CITIZEN='Born in U.S' AND CLASSWKR='Wage/salary, private'",
+        "use": 0.0763558319585422,
+        "coverage": 0.08237131852720156,
+        "representativeness": 0.9269711026093038
+      }
+    ],
+    "retained": [
+      {
+        "noisy_rank": 1,
+        "view": "CITIZEN='Born in U.S'",
+        "exact_rank": 1,
+        "use": 0.17515151535093318,
+        "coverage": 0.17860419762906524,
+        "representativeness": 0.9806685266977724
+      },
+      {
+        "noisy_rank": 2,
+        "view": "RACE='White'",
+        "exact_rank": 2,
+        "use": 0.1656264888213084,
+        "coverage": 0.16836044069523232,
+        "representativeness": 0.9837613167164789
+      },
+      {
+        "noisy_rank": 3,
+        "view": "RACE='White' AND CITIZEN='Born in U.S'",
+        "exact_rank": 3,
+        "use": 0.1486879610376836,
+        "coverage": 0.15207421904981197,
+        "representativeness": 0.9777328594334639
+      },
+      {
+        "noisy_rank": 4,
+        "view": "MARST='Married, spouse present'",
+        "exact_rank": 4,
+        "use": 0.1312734122914593,
+        "coverage": 0.14349458201634116,
+        "representativeness": 0.9148318385742947
+      },
+      {
+        "noisy_rank": 5,
+        "view": "SEX='Female'",
+        "exact_rank": 5,
+        "use": 0.11845120377186429,
+        "coverage": 0.12342745902497226,
+        "representativeness": 0.9596827538019627
+      },
+      {
+        "noisy_rank": 6,
+        "view": "RELATE='Head/householder'",
+        "exact_rank": 6,
+        "use": 0.11800410527932145,
+        "coverage": 0.1234300755656961,
+        "representativeness": 0.9560401282952578
+      },
+      {
+        "noisy_rank": 7,
+        "view": "MARST='Married, spouse present' AND RACE='White'",
+        "exact_rank": 7,
+        "use": 0.10695058361686603,
+        "coverage": 0.11761612207732401,
+        "representativeness": 0.9093190774182627
+      },
+      {
+        "noisy_rank": 8,
+        "view": "MARST='Married, spouse present' AND CITIZEN='Born in U.S'",
+        "exact_rank": 8,
+        "use": 0.10663720504046223,
+        "coverage": 0.11918691869186919,
+        "representativeness": 0.8947056120827203
+      },
+      {
+        "noisy_rank": 9,
+        "view": "SEX='Female' AND CITIZEN='Born in U.S'",
+        "exact_rank": 9,
+        "use": 0.10034423896144505,
+        "coverage": 0.10553642573559681,
+        "representativeness": 0.950801945982519
+      },
+      {
+        "noisy_rank": 10,
+        "view": "RELATE='Head/householder' AND CITIZEN='Born in U.S'",
+        "exact_rank": 10,
+        "use": 0.097674038326366,
+        "coverage": 0.1036498998737083,
+        "representativeness": 0.942345708441363
+      },
+      {
+        "noisy_rank": 11,
+        "view": "CLASSWKR='Wage/salary, private'",
+        "exact_rank": 11,
+        "use": 0.09721597304335926,
+        "coverage": 0.10311176466483858,
+        "representativeness": 0.9428213488475985
+      },
+      {
+        "noisy_rank": 12,
+        "view": "SEX='Female' AND RACE='White'",
+        "exact_rank": 12,
+        "use": 0.09243557246728507,
+        "coverage": 0.0973667134155276,
+        "representativeness": 0.9493549615134063
+      },
+      {
+        "noisy_rank": 13,
+        "view": "RELATE='Head/householder' AND RACE='White'",
+        "exact_rank": 13,
+        "use": 0.09080962035490714,
+        "coverage": 0.09607327011770944,
+        "representativeness": 0.9452121307377873
+      },
+      {
+        "noisy_rank": 14,
+        "view": "SEX='Male'",
+        "exact_rank": 14,
+        "use": 0.08654388146715342,
+        "coverage": 0.09001423398153768,
+        "representativeness": 0.9614466250404792
+      },
+      {
+        "noisy_rank": 15,
+        "view": "CITIZEN='Born in U.S' AND CLASSWKR='Wage/salary, private'",
+        "exact_rank": 15,
+        "use": 0.0763558319585422,
+        "coverage": 0.08237131852720156,
+        "representativeness": 0.9269711026093038
+      }
+    ],
+    "overlap_with_exact_top_tau": 1.0,
+    "retained_atom_counts": {
+      "CITIZEN='Born in U.S'": 6,
+      "RACE='White'": 5,
+      "MARST='Married, spouse present'": 3,
+      "SEX='Female'": 3,
+      "RELATE='Head/householder'": 3,
+      "CLASSWKR='Wage/salary, private'": 2,
+      "SEX='Male'": 1
+    },
+    "query_attribute_views": []
+  },
+  "explanations": [
+    {
+      "round": 1,
+      "view": "MARST='Married, spouse present'",
+      "attr": "CLASSWKR",
+      "bins": [
+        "Wage/salary, private",
+        "NIU",
+        "Local government employee",
+        "Self-employed, not incorporated",
+        "State government employee",
+        "Self-employed, incorporated",
+        "Federal government employee",
+        "Armed forces",
+        "Unpaid family worker"
+      ],
+      "noisy_h1": [
+        28282.12,
+        12546.537,
+        9414.198,
+        2545.365,
+        5790.414,
+        2084.252,
+        2307.549,
+        575.613,
+        0.413
+      ],
+      "noisy_h2": [
+        49472.856,
+        20656.05,
+        11844.907,
+        4372.603,
+        7221.852,
+        3197.436,
+        3328.798,
+        1018.288,
+        41.678
+      ],
+      "exact_n": [
+        319812,
+        160413,
+        37731,
+        33322,
+        24770,
+        20799,
+        14002,
+        4563,
+        259
+      ],
+      "exact_h1": [
+        28257,
+        12546,
+        9340,
+        2517,
+        5775,
+        2063,
+        2321,
+        551,
+        14
+      ],
+      "exact_h2": [
+        49552,
+        20643,
+        11833,
+        4289,
+        7223,
+        3184,
+        3348,
+        1037,
+        31
+      ],
+      "hd_gamma": 0.5649970357039077,
+      "utility": 0.5649970357039077,
+      "n_candidates": 112,
+      "bins_clearing_2sigma": [
+        "Wage/salary, private",
+        "NIU",
+        "Local government employee",
+        "Self-employed, not incorporated",
+        "State government employee",
+        "Self-employed, incorporated",
+        "Federal government employee",
+        "Armed forces"
+      ],
+      "exact_share_q1": [
+        0.4458,
+        0.1979,
+        0.1474,
+        0.0397,
+        0.0911,
+        0.0325,
+        0.0366,
+        0.0087,
+        0.0002
+      ],
+      "exact_share_q2": [
+        0.4899,
+        0.2041,
+        0.117,
+        0.0424,
+        0.0714,
+        0.0315,
+        0.0331,
+        0.0103,
+        0.0003
+      ],
+      "noisy_total_q1": 63546.461,
+      "noisy_total_q2": 101154.468,
+      "exact_total_q1": 63384,
+      "exact_total_q2": 101140,
+      "exact_abs_diff_total": 37756,
+      "share_of_releases_with_this_explanation": 0.1,
+      "share_of_releases_explaining_this_attr": 0.6
+    },
+    {
+      "round": 2,
+      "view": "RACE='White' AND CITIZEN='Born in U.S'",
+      "attr": "EDUC",
+      "bins": [
+        "High school diploma or equivalent",
+        "Bachelor's degree",
+        "Some college but no degree",
+        "Master's degree",
+        "Associate's degree, academic program",
+        "Associate's degree, occupational/vocational program",
+        "Grade 11",
+        "Grade 10",
+        "Grade 9",
+        "Grades 7 or 8",
+        "Doctorate degree",
+        "12th grade, no diploma",
+        "Grades 5 or 6",
+        "Professional school degree",
+        "Grades 1, 2, 3, or 4",
+        "None or preschool"
+      ],
+      "noisy_h1": [
+        -17.363,
+        -5.357,
+        10.968,
+        64098.07,
+        -24.138,
+        -80.917,
+        -12.636,
+        -47.247,
+        37.729,
+        12.208,
+        5.334,
+        -11.239,
+        19.497,
+        -16.772,
+        63.692,
+        -7.049
+      ],
+      "noisy_h2": [
+        -25.125,
+        -6.775,
+        -37.878,
+        64111.939,
+        46209.389,
+        -45.157,
+        -37.388,
+        -10.794,
+        -39.23,
+        -68.683,
+        -5.917,
+        -5.358,
+        9.496,
+        -27.866,
+        20.122,
+        78.216
+      ],
+      "exact_n": [
+        220858,
+        159729,
+        150863,
+        64089,
+        46183,
+        37267,
+        21982,
+        18083,
+        11941,
+        10998,
+        10875,
+        8452,
+        1921,
+        9255,
+        1011,
+        640
+      ],
+      "exact_h1": [
+        0,
+        0,
+        0,
+        64089,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "exact_h2": [
+        0,
+        0,
+        0,
+        64089,
+        46183,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "hd_gamma": 0.9968237051398166,
+      "utility": 0.9968237051398166,
+      "n_candidates": 111,
+      "bins_clearing_2sigma": [
+        "Associate's degree, academic program"
+      ],
+      "exact_share_q1": [
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "exact_share_q2": [
+        0.0,
+        0.0,
+        0.0,
+        0.5812,
+        0.4188,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "noisy_total_q1": 64024.78,
+      "noisy_total_q2": 110118.99100000001,
+      "exact_total_q1": 64089,
+      "exact_total_q2": 110272,
+      "exact_abs_diff_total": 46183,
+      "share_of_releases_with_this_explanation": 0.2,
+      "share_of_releases_explaining_this_attr": 1.0
+    },
+    {
+      "round": 3,
+      "view": "SEX='Female' AND CITIZEN='Born in U.S'",
+      "attr": "EDUC",
+      "bins": [
+        "High school diploma or equivalent",
+        "Bachelor's degree",
+        "Some college but no degree",
+        "Master's degree",
+        "Associate's degree, academic program",
+        "Associate's degree, occupational/vocational program",
+        "Grade 11",
+        "Grade 10",
+        "Grade 9",
+        "Grades 7 or 8",
+        "Doctorate degree",
+        "12th grade, no diploma",
+        "Grades 5 or 6",
+        "Professional school degree",
+        "Grades 1, 2, 3, or 4",
+        "None or preschool"
+      ],
+      "noisy_h1": [
+        11.723,
+        23.718,
+        -59.557,
+        43931.146,
+        -10.314,
+        -16.125,
+        53.914,
+        -15.964,
+        90.403,
+        23.874,
+        -4.608,
+        8.059,
+        -30.419,
+        35.994,
+        -82.766,
+        22.235
+      ],
+      "noisy_h2": [
+        -40.137,
+        -20.701,
+        -1.996,
+        43935.579,
+        33077.355,
+        61.942,
+        -3.463,
+        -2.306,
+        10.956,
+        -18.724,
+        11.304,
+        6.108,
+        7.626,
+        0.04,
+        -7.227,
+        36.444
+      ],
+      "exact_n": [
+        134750,
+        100072,
+        100610,
+        43943,
+        33117,
+        23381,
+        14481,
+        11483,
+        7424,
+        6288,
+        5552,
+        5586,
+        1318,
+        4794,
+        714,
+        438
+      ],
+      "exact_h1": [
+        0,
+        0,
+        0,
+        43943,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "exact_h2": [
+        0,
+        0,
+        0,
+        43943,
+        33117,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "hd_gamma": 0.9955760719263332,
+      "utility": 0.4977880359631666,
+      "n_candidates": 110,
+      "bins_clearing_2sigma": [
+        "Associate's degree, academic program"
+      ],
+      "exact_share_q1": [
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "exact_share_q2": [
+        0.0,
+        0.0,
+        0.0,
+        0.5702,
+        0.4298,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "noisy_total_q1": 43981.313,
+      "noisy_total_q2": 77052.79999999999,
+      "exact_total_q1": 43943,
+      "exact_total_q2": 77060,
+      "exact_abs_diff_total": 33117,
+      "share_of_releases_with_this_explanation": 0.4,
+      "share_of_releases_explaining_this_attr": 1.0
+    },
+    {
+      "round": 4,
+      "view": "CITIZEN='Born in U.S'",
+      "attr": "INCTOT",
+      "bins": [
+        "<25k",
+        "25k-50k",
+        "50k-75k",
+        "75k-100k",
+        "100k+"
+      ],
+      "noisy_h1": [
+        12696.647,
+        16862.383,
+        19182.561,
+        11568.37,
+        14248.701
+      ],
+      "noisy_h2": [
+        32451.317,
+        35692.72,
+        29264.552,
+        15563.952,
+        17236.144
+      ],
+      "exact_n": [
+        412805,
+        263044,
+        140649,
+        64424,
+        68258
+      ],
+      "exact_h1": [
+        12624,
+        16892,
+        19184,
+        11570,
+        14268
+      ],
+      "exact_h2": [
+        32431,
+        35699,
+        29263,
+        15591,
+        17257
+      ],
+      "hd_gamma": 0.29697564146608263,
+      "utility": 0.29697564146608263,
+      "n_candidates": 109,
+      "bins_clearing_2sigma": [
+        "<25k",
+        "25k-50k",
+        "50k-75k",
+        "75k-100k",
+        "100k+"
+      ],
+      "exact_share_q1": [
+        0.1694,
+        0.2266,
+        0.2574,
+        0.1552,
+        0.1914
+      ],
+      "exact_share_q2": [
+        0.249,
+        0.2741,
+        0.2247,
+        0.1197,
+        0.1325
+      ],
+      "noisy_total_q1": 74558.662,
+      "noisy_total_q2": 130208.685,
+      "exact_total_q1": 74538,
+      "exact_total_q2": 130241,
+      "exact_abs_diff_total": 55703,
+      "share_of_releases_with_this_explanation": 0.1,
+      "share_of_releases_explaining_this_attr": 0.4
+    },
+    {
+      "round": 5,
+      "view": "SEX='Female' AND CITIZEN='Born in U.S'",
+      "attr": "AGE",
+      "bins": [
+        "(10, 20]",
+        "(20, 30]",
+        "(30, 40]",
+        "(40, 50]",
+        "(50, 60]",
+        "(60, 70]",
+        "(70, 80]",
+        "(80, 90]"
+      ],
+      "noisy_h1": [
+        33.365,
+        4115.096,
+        11221.359,
+        10217.595,
+        7963.119,
+        6608.09,
+        3159.425,
+        583.608
+      ],
+      "noisy_h2": [
+        285.923,
+        9725.746,
+        18340.817,
+        17394.941,
+        14481.321,
+        10722.533,
+        5027.191,
+        948.595
+      ],
+      "exact_n": [
+        32733,
+        78469,
+        87603,
+        86604,
+        81937,
+        65534,
+        47855,
+        13216
+      ],
+      "exact_h1": [
+        23,
+        4119,
+        11135,
+        10219,
+        8048,
+        6633,
+        3161,
+        605
+      ],
+      "exact_h2": [
+        336,
+        9718,
+        18369,
+        17406,
+        14477,
+        10657,
+        5100,
+        997
+      ],
+      "hd_gamma": 0.4553397514440658,
+      "utility": 0.4553397514440658,
+      "n_candidates": 108,
+      "bins_clearing_2sigma": [
+        "(10, 20]",
+        "(20, 30]",
+        "(30, 40]",
+        "(40, 50]",
+        "(50, 60]",
+        "(60, 70]",
+        "(70, 80]",
+        "(80, 90]"
+      ],
+      "exact_share_q1": [
+        0.0005,
+        0.0937,
+        0.2534,
+        0.2326,
+        0.1831,
+        0.1509,
+        0.0719,
+        0.0138
+      ],
+      "exact_share_q2": [
+        0.0044,
+        0.1261,
+        0.2384,
+        0.2259,
+        0.1879,
+        0.1383,
+        0.0662,
+        0.0129
+      ],
+      "noisy_total_q1": 43901.65699999999,
+      "noisy_total_q2": 76927.06700000001,
+      "exact_total_q1": 43943,
+      "exact_total_q2": 77060,
+      "exact_abs_diff_total": 33117,
+      "share_of_releases_with_this_explanation": 0.1,
+      "share_of_releases_explaining_this_attr": 0.5
+    }
+  ],
+  "releases": {
+    "n": 10,
+    "selections": [
+      [
+        [
+          "MARST='Married, spouse present'",
+          "CLASSWKR"
+        ],
+        [
+          "RACE='White' AND CITIZEN='Born in U.S'",
+          "EDUC"
+        ],
+        [
+          "SEX='Female' AND CITIZEN='Born in U.S'",
+          "EDUC"
+        ],
+        [
+          "CITIZEN='Born in U.S'",
+          "INCTOT"
+        ],
+        [
+          "SEX='Female' AND CITIZEN='Born in U.S'",
+          "AGE"
+        ]
+      ],
+      [
+        [
+          "MARST='Married, spouse present' AND CITIZEN='Born in U.S'",
+          "EDUC"
+        ],
+        [
+          "RELATE='Head/householder'",
+          "MARST"
+        ],
+        [
+          "RACE='White' AND CITIZEN='Born in U.S'",
+          "SEX"
+        ],
+        [
+          "SEX='Female' AND RACE='White'",
+          "MARST"
+        ],
+        [
+          "SEX='Male'",
+          "AGE"
+        ]
+      ],
+      [
+        [
+          "RELATE='Head/householder' AND RACE='White'",
+          "EDUC"
+        ],
+        [
+          "RELATE='Head/householder'",
+          "EDUC"
+        ],
+        [
+          "SEX='Female' AND RACE='White'",
+          "AGE"
+        ],
+        [
+          "CLASSWKR='Wage/salary, private'",
+          "RELATE"
+        ],
+        [
+          "SEX='Male'",
+          "CLASSWKR"
+        ]
+      ],
+      [
+        [
+          "RELATE='Head/householder' AND CITIZEN='Born in U.S'",
+          "EDUC"
+        ],
+        [
+          "RELATE='Head/householder'",
+          "MARST"
+        ],
+        [
+          "SEX='Female' AND CITIZEN='Born in U.S'",
+          "EDUC"
+        ],
+        [
+          "MARST='Married, spouse present'",
+          "AGE"
+        ],
+        [
+          "MARST='Married, spouse present'",
+          "CITIZEN"
+        ]
+      ],
+      [
+        [
+          "SEX='Male'",
+          "EDUC"
+        ],
+        [
+          "SEX='Female' AND CITIZEN='Born in U.S'",
+          "EDUC"
+        ],
+        [
+          "SEX='Female' AND RACE='White'",
+          "CITIZEN"
+        ],
+        [
+          "SEX='Female' AND CITIZEN='Born in U.S'",
+          "MARST"
+        ],
+        [
+          "SEX='Female' AND RACE='White'",
+          "RELATE"
+        ]
+      ],
+      [
+        [
+          "SEX='Male'",
+          "MARST"
+        ],
+        [
+          "CITIZEN='Born in U.S' AND CLASSWKR='Wage/salary, private'",
+          "EDUC"
+        ],
+        [
+          "SEX='Male'",
+          "RELATE"
+        ],
+        [
+          "MARST='Married, spouse present' AND RACE='White'",
+          "RELATE"
+        ],
+        [
+          "RELATE='Head/householder'",
+          "INCTOT"
+        ]
+      ],
+      [
+        [
+          "CITIZEN='Born in U.S' AND CLASSWKR='Wage/salary, private'",
+          "EDUC"
+        ],
+        [
+          "RELATE='Head/householder' AND RACE='White'",
+          "INCTOT"
+        ],
+        [
+          "SEX='Female'",
+          "RELATE"
+        ],
+        [
+          "MARST='Married, spouse present' AND RACE='White'",
+          "CLASSWKR"
+        ],
+        [
+          "SEX='Female' AND CITIZEN='Born in U.S'",
+          "INCTOT"
+        ]
+      ],
+      [
+        [
+          "CITIZEN='Born in U.S'",
+          "AGE"
+        ],
+        [
+          "RELATE='Head/householder' AND RACE='White'",
+          "CLASSWKR"
+        ],
+        [
+          "CLASSWKR='Wage/salary, private'",
+          "EDUC"
+        ],
+        [
+          "SEX='Female' AND CITIZEN='Born in U.S'",
+          "EDUC"
+        ],
+        [
+          "SEX='Female' AND CITIZEN='Born in U.S'",
+          "RELATE"
+        ]
+      ],
+      [
+        [
+          "CLASSWKR='Wage/salary, private'",
+          "EDUC"
+        ],
+        [
+          "RACE='White'",
+          "CLASSWKR"
+        ],
+        [
+          "SEX='Female' AND CITIZEN='Born in U.S'",
+          "CLASSWKR"
+        ],
+        [
+          "SEX='Female'",
+          "CITIZEN"
+        ],
+        [
+          "MARST='Married, spouse present' AND RACE='White'",
+          "CITIZEN"
+        ]
+      ],
+      [
+        [
+          "CITIZEN='Born in U.S'",
+          "EDUC"
+        ],
+        [
+          "RACE='White'",
+          "INCTOT"
+        ],
+        [
+          "MARST='Married, spouse present' AND RACE='White'",
+          "CLASSWKR"
+        ],
+        [
+          "RELATE='Head/householder'",
+          "RACE"
+        ],
+        [
+          "RACE='White' AND CITIZEN='Born in U.S'",
+          "EDUC"
+        ]
+      ]
+    ],
+    "retained_overlap_with_exact_top_tau": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ]
+  },
+  "timings": {
+    "view_stage_ms": 0.24756999999908658,
+    "explanation_stage_ms": 476.33050100000673,
+    "mechanism_ms": 476.5780710000058,
+    "cache_build_s": 17.84205965199999
+  },
+  "note": "exact_* fields are NOT differentially private; they are reported only to check the text."
+}
