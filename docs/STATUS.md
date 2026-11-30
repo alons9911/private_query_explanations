@@ -389,3 +389,9 @@ point); dense sweeps; 22 runtime pairs; eps up to 20; E1 with 10 releases.
   contributions bullet now names only the contrast extension; the conclusion's future work drops "consistent query
   answers". No undefined references remain; full version 27 -> 26 pages, conference version 15.
 - 2026-11-30: synced with Overleaf zip v21 (after the CQA removal): every .tex file and every used figure identical; the same unused leftovers in Overleaf.
+- 2026-11-30: reference audit (user): no undefined or multiply defined labels or citations in either version, no "??"
+  in the PDFs; the word before every \ref matches the type of its target; every Section/Appendix reference points to
+  a section with the content the sentence claims; all hard-coded algorithm line numbers (Lines 1, 3-9 of the two
+  algorithms) still match after Algorithm 2 gained a line; no CQA mention, citation or bibliography entry remains
+  (the CQA blocks are comments). Fixed: appendix B.3 "Other questions" wrote the queries as selections
+  (Q1 = sigma...), now the pair of queries whose outputs are sigma...(D).

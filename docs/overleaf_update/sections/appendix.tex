@@ -587,7 +587,8 @@ The question is posed on noisy aggregate values, whose release is outside \sys{}
 Because of the noise, the observed order of the two values may not hold in the data; DPXPlain tests this with a confidence interval for $o_1-o_2$ that it derives from the noisy answers at no privacy cost~\cite{TaoGMR22}, and the same test can precede \sys{}.
 
 \paragraph{Other questions.}
-A comparison of a group with all the others is the pair $Q_1=\sigma_{\varphi\wedge A_{gb}=g_1}$ and $Q_2=\sigma_{\varphi\wedge A_{gb}\neq g_1}$, whose conditions are again mutually exclusive, so Proposition~\ref{prop:contrast-sensitivity} applies to it as well.
+% A comparison of a group with all the others is the pair $Q_1=\sigma_{\varphi\wedge A_{gb}=g_1}$ and $Q_2=\sigma_{\varphi\wedge A_{gb}\neq g_1}$, whose conditions are again mutually exclusive, so Proposition~\ref{prop:contrast-sensitivity} applies to it as well.
+A comparison of a group with all the others is the pair \added{of queries whose outputs are} $\sigma_{\varphi\wedge A_{gb}=g_1}(D)$ and $\sigma_{\varphi\wedge A_{gb}\neq g_1}(D)$, whose \added{selection predicates} are again mutually exclusive, so Proposition~\ref{prop:contrast-sensitivity} applies to it as well.
 
 \paragraph{Reading aggregate values from a release.}
 The released histograms relate an explanation to the aggregate by post-processing, at no privacy cost. The bars of a group in a view sum to an estimate of its \texttt{COUNT} in the view, and when the attribute of the candidate is $A_{agg}$, its histogram gives estimates of the \texttt{SUM} and the \texttt{AVG} of the group in the view, exactly up to the noise if $A_{agg}$ is categorical and up to the width of the buckets otherwise.
