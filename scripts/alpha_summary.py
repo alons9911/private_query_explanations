@@ -35,6 +35,6 @@ for kind, g in per.groupby("kind"):
     t = g.groupby(["alpha", "dataset"]).ratio_BF.mean().unstack().reindex(columns=ORDER)
     print(f"\n--- {kind}: ApproxRatio of PEEQ by dataset")
     print(t.round(2).to_string())
-    t = g.groupby(["alpha", "dataset"]).cov.mean().unstack().reindex(columns=ORDER)
+    t = g.groupby(["alpha", "dataset"])["cov"].mean().unstack().reindex(columns=ORDER)
     print(f"\n--- {kind}: coverage of the explained views by dataset")
     print(t.round(3).to_string())
