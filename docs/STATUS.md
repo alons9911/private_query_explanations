@@ -395,3 +395,4 @@ point); dense sweeps; 22 runtime pairs; eps up to 20; E1 with 10 releases.
   algorithms) still match after Algorithm 2 gained a line; no CQA mention, citation or bibliography entry remains
   (the CQA blocks are comments). Fixed: appendix B.3 "Other questions" wrote the queries as selections
   (Q1 = sigma...), now the pair of queries whose outputs are sigma...(D).
+- 2026-11-30: bibliography audit (user): no key defined twice and no paper under two keys (titles, DOIs, first author + year compared over all 85 entries, 72 cited). Look-alikes are different papers: LMSJ23 (PVLDB 17(2) research paper) vs ERICA (PVLDB 16(12) demo), CSSM24 (PACMMOD 2024) vs CampbellSM24 (Rodeo demo, PVLDB 17(12)). No change.
