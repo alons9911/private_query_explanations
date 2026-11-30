@@ -668,11 +668,11 @@ Missing and out-of-domain values are mapped to dedicated bins, and Table~\ref{ta
 
 \paratitle{Query pairs.}
 \added{The experiments use $36$ refinements and $34$ contrasts between groups (Tables~\ref{tab:pairs} and~\ref{tab:pairs-contrasts}), and every query of a dataset computes the average of the same outcome attribute.}
-\added{Among the refinements, the} ten pairs on ACSIncome~\cite{LMSJ23} use the \added{selection predicates}, constraints and minimal refinements of the Erica experiments\added{, whose queries do not aggregate, with the average income as their aggregate}.
+\added{Among the refinements, the} 10 pairs on ACSIncome~\cite{LMSJ23} use the \added{selection predicates}, constraints and minimal refinements of the Erica experiments\added{, whose queries do not aggregate, with the average income as their aggregate}.
 For the other $26$ \added{refinements}, a base query has at most two conditions and an output of at least $1{,}500$ tuples, and a constraint asks for a minimum share of a group that lies between its share in the base query and its share in the data.
 The refined query is a minimal refinement in the sense of Erica, so no other refinement that satisfies the constraint is closer to $Q_1$ in every condition, and we compute it with our implementation of Erica's search.
 \added{In a contrast, $Q_1$ and $Q_2$ select two groups defined by one attribute, such as men and women, so their outputs are disjoint.
-The $15$ contrasts on ACSIncome pose the group comparisons of DPXPlain~\cite{TaoGMR22} with the attributes of ACSIncome, and the $19$ on the other datasets compare groups in the same way, by sex, race, marital status, children, education, class of worker, age, charge degree, region or insurance.
+The $15$ contrasts on ACSIncome pose the group comparisons of DPXPlain~\cite{TaoGMR22} with the attributes of ACSIncome, and the $19$ on the other datasets compare groups in the same way.
 The attribute that defines the groups is excluded from the views and from $\Attrs$, together with the attributes that the schema declares to determine it or to be derived from it (\texttt{relationship} for \texttt{gender} and \texttt{maritalStatus} in Adult, \texttt{RELP} and \texttt{MAR} for each other in ACSIncome, and the exemptions for marital status and children in Tax).
 Otherwise such an attribute would restate the definition of the groups and take over the explanations of the contrast.}
 % Healthcare, out of the experiments (2026-11-29):
