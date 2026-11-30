@@ -8,7 +8,7 @@ Section~\ref{sec:solution} then shows how good explanations are selected and rel
 \label{subsec:private-query-difference-setting}
 
 \paratitle{Setting.}
-A trusted server holds a private database $D$ and receives two related \added{aggregate} queries $Q_1$ and $Q_2$ over it\added{, which compute the same aggregate under different selection predicates}.
+A trusted server holds a private database $D$ and receives two related queries $Q_1$ and $Q_2$ over it\added{, which differ in their selection predicates}.
 The analyst wants to know \emph{where in the data the two outputs differ, and in what respect}.
 In the running example (Example~\ref{ex:intro}), the two outputs share only $874$ of their tuples, and the analyst wants to know which populations the refinement removed, which it added, and how it reshaped those it kept.
 Since $D$ is private, the answer has to be released under differential privacy.
@@ -20,7 +20,7 @@ The query $Q_2$ is obtained by relaxing, tightening, removing or replacing atomi
 Example~\ref{ex:intro} is of this kind.
 We treat the refinement mechanism as a black box.
 % The model uses only the fact that both queries are selections over $D$, so it applies equally to two groups of a table that the analyst wishes to compare~\cite{BayPazzani01,TaoGMR22} (Section~\ref{subsec:ext-contrast}) and to two versions of a query written by hand.
-The model uses only the \added{outputs of the two queries}, so it applies equally to \added{every aggregate function, to} two groups of a table that the analyst wishes to compare~\cite{BayPazzani01,TaoGMR22} (Section~\ref{subsec:ext-contrast}) and to two versions of a query written by hand.
+The model uses only the \added{outputs of the two queries}, so it applies equally to two groups of a table that the analyst wishes to compare~\cite{BayPazzani01,TaoGMR22} (Section~\ref{subsec:ext-contrast}) and to two versions of a query written by hand.
 % Section~\ref{subsec:ext-cqa} discusses outputs that are not selections.
 %For a view $p$, we write $Q_i(\pD)$ for the output of $Q_i$ restricted to the view, which equals $Q_i(D)\cap\pD$ (Eq.~\eqref{eq:view-restriction}).
 

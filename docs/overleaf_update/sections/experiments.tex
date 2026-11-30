@@ -1,7 +1,7 @@
 \section{Experiments}
 \label{sec:experiments}
 
-We evaluate \sys{} on \added{six} datasets and \added{$36$} query refinements, \added{$10$} of them from earlier work, and ask three questions.
+We evaluate \sys{} on \added{6} datasets and \added{$36$} query refinements, \added{$10$} of them from earlier work, and ask three questions.
 (1)~Do the explanations reveal how a refinement changes the selected population (Section~\ref{sec:usecase-results})?
 (2)~How much utility does a private release lose, and which design choice causes the loss (Section~\ref{subsec:quality})?
 (3)~What does \sys{} cost in running time (Section~\ref{subsec:scalability})?
@@ -9,7 +9,7 @@ We evaluate \sys{} on \added{six} datasets and \added{$36$} query refinements, \
 \paratitle{Summary of findings.}
 Every release describes the tuples that the refinement adds or removes, which neither query states.
 At $\epsilon=1$, \sys{} keeps $88\%$ of the utility of its noise-free counterpart, so privacy costs little once the views are fixed.
-The larger loss comes from the view stage, which keeps $72\%$ of the non-private optimum \added{but explains views with twice the coverage ($0.20$ against $0.10$)}.
+The larger loss comes from the view stage, which keeps $72\%$ of the non-private optimum \added{but explains views with twice the coverage}.
 %and in exchange explains views that hold twice as much of the two outputs.
 Privacy adds no measurable running time, and the time of \sys{} grows linearly with the size of the database and the number of views.
 
@@ -47,13 +47,13 @@ MEPS~\cite{meps-hc181}           & medical survey  & 35{,}427    & 10 & 563     
 \end{table}
 
 \paratitle{Datasets.}
-Table~\ref{tab:datasets} summarizes the \added{six} datasets, which come from five domains and range from \added{$11{,}757$} to $1.7$ million tuples \ifpaper(see the full version~\cite{fullversion} for their attributes)\else(\Cref{app:exp-details} describes them, and Table~\ref{tab:attributes} lists their attributes)\fi.
+Table~\ref{tab:datasets} summarizes the \added{6} datasets, which come from five domains and range from \added{$11{,}757$} to $1.7$ million tuples \ifpaper(see the full version~\cite{fullversion} for their attributes)\else(\Cref{app:exp-details} describes them, and Table~\ref{tab:attributes} lists their attributes)\fi.
 Numeric attributes are bucketed into equal-width bins, and views are conjunctions of at most two conditions.
 
 \paratitle{Query pairs.}
 % In every pair, $Q_2$ changes the predicates of $Q_1$ so that its output meets a representation constraint that $Q_1$ violates.
-In every pair, \added{both queries compute the average of an outcome attribute of the dataset, such as the income in Adult and ACSIncome, and} $Q_2$ changes the \added{selection} predicate of $Q_1$ so that its output meets a representation constraint that $Q_1$ violates.
-\added{Ten} pairs come from the experiments of Erica~\cite{LMSJ23}, and the other $26$ are minimal refinements that we compute with our implementation of its search \ifpaper\cite{fullversion}\else(Table~\ref{tab:pairs} lists all pairs, and \Cref{app:exp-details} describes their construction)\fi.
+In every pair, \added{both queries perform an aggregation on an attribute of the dataset, such as the average income in Adult and ACSIncome, and} $Q_2$ changes the \added{selection} predicate of $Q_1$.
+The \added{10} pairs come from Erica's experiments~\cite{LMSJ23}, and the other $26$ are minimal refinements calculated by its algorithm \ifpaper \cite{fullversion} \else (Table~\ref{tab:pairs} lists all pairs and \Cref{app:exp-details} describes their construction)\fi.
 % Healthcare, out of the experiments (2026-11-29):
 % We measure quality on the $36$ pairs whose two outputs hold more than $1{,}000$ tuples each, and we use the four Healthcare pairs, whose outputs are too small for either stage, for running time only.
 
@@ -68,9 +68,9 @@ We compare \sys{} with three baselines and a random reference.
 \end{itemize}
 \added{For runtime, we also compare against:}
 \begin{itemize}[leftmargin=*,itemsep=1pt,topsep=2pt]
-  \item \added{\BatchPEEQ{} runs the stages and utilities of \sys{} but computes the statistics of all views on the same attributes in one pass over $D$, $21$ passes instead of $1{,}144$ on Adult, so it releases the same explanations faster.}
+  \item \added{\BatchPEEQ{} runs the stages and utilities of \sys{} but computes the statistics of all views on the same attributes in one pass over $D$, $21$ passes instead of $1{,}144$ on Adult.}
   \item \added{\ExhPEEQ{} runs the view stage of \NonPrivPEEQ{} and then searches exhaustively for the $k$ candidates of the retained views with the largest $F_\lambda$.}
-  \item \added{\ExhTopK{} searches all views exhaustively over the $k$ best candidates of each attribute, which loses nothing, because a set that uses a worse candidate of an attribute can swap it for an unused better one.}
+  \item \added{\ExhTopK{} searches all views exhaustively over the $k$ best candidates of each attribute, which loses nothing, because a set that uses a worse candidate can swap it for an unused better one.}
   \item \added{\ExhAll{} searches exhaustively over every candidate of every view.}
 \end{itemize}
 \added{The three exhaustive searches are what one would run without Proposition~\ref{prop:greedy-exact}. They reach the optima of \NonPrivPEEQ{} and \NonPrivOpt{} and show the time that greedy selection saves.}\par}
@@ -94,7 +94,7 @@ We implemented all methods in Python~3.13 with Pandas and NumPy and timed them o
 \subsection{Case Studies}
 \label{sec:usecase-results}
 
-We study three refinements, \added{A1} (Adult, the running example), S1 (ACSIncome, from Erica) and C1 (COMPAS), \added{and the contrast SX1 (ACSIncome, the default question of DPXPlain~\cite{TaoGMR22}),} and make ten releases of each at the defaults\added{ (Table~\ref{tab:cases} shows the aggregate and the selection predicates of their queries)}.
+We study three refinements, \added{A1} (Adult, the running example), S1 (ACSIncome, from Erica) and C1 (COMPAS), \added{and the contrast SX1 (ACSIncome, the default question of DPXPlain~\cite{TaoGMR22}),} and make ten releases of each at the defaults\added{ (Table~\ref{tab:cases} shows their queries)}.
 \added{Figure~\ref{fig:cases} shows two of the five explanations of the first release of each, and \ifpaper the full version~\cite{fullversion}\else Figure~\ref{fig:cases-all} in \Cref{app:exp-details}\fi{} shows all five.}
 % (addressed) \yuval{Include the queries for the use case?}
 
@@ -152,7 +152,7 @@ SX1 & \texttt{AVG(PINCP)} & \texttt{SEX = M} & \texttt{SEX = \textbf{F}} & -- (c
 \paratitle{The refinement of \added{A1} reshapes the Master's holders.}
 In the running example\added{ (Example~\ref{ex:intro}), the query computes the fraction of high earners, and} the refinement replaces the Bachelor's holders who work long hours with Master's holders who work fewer hours\added{, which lowers this fraction from $59.5\%$ to $57.3\%$}.
 Every release explains Master's holders by occupation, relationship or workclass, and shows, for instance, that the share of professional-specialty workers among them rises from $41\%$ to $49\%$ \added{ (Figure~\ref{fig:case-a2})}.
-The removed Bachelor's holders appear in only three of the ten releases, because $\HD_\gamma$ measures change relative to the population of a view and the removed tuples are a minority of the Bachelor's holders in $D$.
+The removed Bachelor's holders appear in only 3 of the 10 releases, because $\HD_\gamma$ measures change relative to the view and the removed tuples are a minority of the Bachelor's holders in~$D$.
 
 \paratitle{The refinement of S1 adds a different workforce.}
 In S1, \added{the query computes the average income of government employees who work at least $40$ hours a week and have at least some college, and the population it aggregates over falls short of both constraints.}
@@ -172,7 +172,7 @@ Six of the ten releases explain the added defendants by age, risk score and race
 In SX1, $Q_1$ and $Q_2$ compute the average income of the men and of the women of ACSIncome, \$67{,}763 against \$44{,}605, as in the default question of DPXPlain~\cite{TaoGMR22}.
 Every release explains the occupations of married white workers (Figure~\ref{fig:case-sx1}). Among them, $19\%$ of the women work in office and administrative support against $5\%$ of the men, and $9\%$ of the men work in construction against fewer than $1\%$ of the women.
 Six of the ten releases also explain the weekly hours of married private-sector workers, of whom $28\%$ of the men work $50$ hours or more against $11\%$ of the women.
-Where DPXPlain reports which predicates contribute most to the gap in average income, the release shows how the two populations differ in composition.}
+Where DPXPlain reports which predicates contribute most to the gap in average income, the release shows how the two populations differ.}
 
 
 
@@ -289,7 +289,7 @@ All $36$ pairs & \cellcolor[HTML]{A9D5AB}0.72 & \cellcolor[HTML]{CAE2CB}\textbf{
 \caption{Against the $\gamma$ of the selection as a multiple of its default, where the leftmost point is $\gamma=0$.}
 \label{fig:quality-gamma}
 \end{subfigure}
-\caption{ApproxRatio against \NonPrivOpt{} and attribute@k as functions of $\epsilon$ and of the $\gamma$ of the selection. The ApproxRatio is scored at the default $\gamma$ throughout. Each curve is the mean over the pairs of a dataset (their number in parentheses), and shaded bands mark the defaults.}
+\caption{ApproxRatio against \NonPrivOpt{} and attribute@k as functions of $\epsilon$ and $\gamma$. The ApproxRatio is scored at the default $\gamma$. Each curve is the mean over the pairs of a dataset (their number in parentheses), and shaded bands mark the defaults.}
 \label{fig:quality}
 \end{figure*}
 
@@ -305,14 +305,14 @@ All $36$ pairs & \cellcolor[HTML]{A9D5AB}0.72 & \cellcolor[HTML]{CAE2CB}\textbf{
 \caption{ApproxRatio and attribute@k of \sys{} against \NonPrivOpt{} over the same attributes.}
 \label{fig:attrs-quality}
 \end{subfigure}
-\caption{Effect of the number of explanation attributes, taken as the first $|\Attrs|$ attributes of ten random orders of all attributes\ifpaper\else{} of Table~\ref{tab:attributes}\fi.}
+\caption{Effect of the number of explanation attributes, added one at a time in ten random orders.}
 \label{fig:attrs}
 \end{figure*}
 
 \begin{figure*}[t]
 \centering
 \includegraphics[width=\linewidth]{figures/exp/runtime_grid.pdf}
-\caption{End-to-end running time in seconds (median of ten runs, mean over the pairs) when one parameter varies, on Adult, ACSIncome and COMPAS. The parameter $k$ appears twice, once for the main methods (first column) and once on a logarithmic axis for the exhaustive searches (second column), where crosses mark runs stopped at $30$ minutes. The parameters $\epsilon$ and $\gamma$ do not change the time.
+\caption{End-to-end running time in seconds when one parameter varies, on Adult, ACSIncome and COMPAS. The parameter $k$ appears twice, once for the main methods (first column) and once on a logarithmic axis for the exhaustive searches (second column), where crosses mark runs stopped at $30$ minutes. The parameters $\epsilon$ and $\gamma$ do not change the time.
 % \alon{Decide which methods to show: \NonPrivPEEQ{} coincides with \sys{}, and \SingleStage{} with \NonPrivOpt{}.}
 }
 \label{fig:scalability}
@@ -330,7 +330,7 @@ This is because the largest differences lie in views that hold few output tuples
 The higher ApproxRatio of \SingleStage{} is therefore obtained on views that hold half as much of the outputs, and \RandomExpl{} stays far below every other method.
 
 \paratitle{The releases explain the attributes of the optimum.}
-The explained attributes mostly agree with those of \NonPrivOpt{}, with an attribute@k of $0.75$ against \added{$0.35$ for \RandomExpl{}}, and they are above chance on every dataset.
+The explained attributes mostly agree with those of \NonPrivOpt{}, with an attribute@k of $0.75$ against \added{$0.35$ for \RandomExpl{}}.
 Individual views rarely coincide, because many views are near-duplicates, such as a view and its specialization by one more condition, and a release often picks a neighbor of the optimal view.
 
 \paratitle{The remaining parameters behave as designed.}

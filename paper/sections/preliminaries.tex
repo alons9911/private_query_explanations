@@ -31,18 +31,15 @@ We consider \added{aggregate queries of the form}
 \texttt{ FROM } D
 \texttt{ WHERE } \varphi ,
 \]
-where $agg \in \{\texttt{COUNT},\texttt{SUM},\texttt{AVG}\}$ and $\varphi$\added{, the \emph{selection predicate} of the query,} is a Boolean combination of \emph{atomic conditions}, which are comparisons such as $A \leq c$ or $A \geq c$, equalities $A = v$, and set memberships $A \in S$.
+where $agg \in \{\texttt{COUNT},\texttt{SUM},\texttt{AVG}\}$ and $\varphi$\added{, the \emph{selection predicate},} is a Boolean combination of \emph{atomic conditions}, which are comparisons such as $A \leq c$ or $A \geq c$, equalities $A = v$, and set memberships $A \in S$.
 % Our explanations describe the \emph{population} that a query selects rather than the scalar that it may return, since it is the population whose composition changes when a query is refined.
 % We therefore identify a query $Q$ with its selection and write
-\added{The query returns a single value, its \emph{result}, computed over the tuples that satisfy $\varphi$.
-Our explanations describe this \emph{population} rather than the result, since it is the population whose composition changes when a query is refined, and the result may change because of who is counted (Example~\ref{ex:intro}).
-We write}
+\added{The query computes its \emph{result} over the population of tuples that satisfy $\varphi$, which we call its \emph{output} and write}
 \[
-Q(D) \;=\; \sigma_{\varphi}(D) \;=\; \{t \in D \mid \varphi(t)=\texttt{true}\}
+Q(D) \;=\; \sigma_{\varphi}(D) \;=\; \{t \in D \mid \varphi(t)=\texttt{true}\} .
 \]
 % for the \emph{output} of $Q$ on $D$.
-\added{for this population and call it the \emph{output} of $Q$ on $D$, as distinct from its result.
-The explanations depend on a query only through its output, so they apply to every aggregate function.}
+\added{Our explanations describe the output and not the result, since it is the population whose composition changes when a query is refined.}
 
 \paragraph{Views.}
 Explanation frameworks commonly localize a change to a subpopulation that is defined by a predicate~\cite{FEDEX,TaoGMR22,wu2013}, and so do we.
