@@ -11,7 +11,7 @@ import pandas as pd
 import yaml
 
 from .cqa import choose_cqa_selection, conflict_hypergraph
-from .data import CONFIG_DIR, EncodedDataset, load_dataset
+from .data import CONFIG_DIR, EncodedDataset, dataset_config, load_dataset
 from .query import Atom, parse
 from .refinement import Constraint, refine
 from .stats import StatsCache, build_cache
@@ -111,8 +111,16 @@ def _resolve(pair_id: str, config_path: str | None) -> QueryPair:
     if spec.get("exclude_group_attrs", kind == "contrast"):
         # Contrast pairs: a view on an attribute that defines the two groups is one-sided by
         # construction, and that attribute's own histogram only restates the groups, so both
-        # are removed (views and explanation attributes); A_R is kept.
+        # are removed (views and explanation attributes); A_R is kept.  The same holds for the
+        # attributes that the schema declares as proxies of a grouping attribute (group_proxies in
+        # configs/datasets.yaml, e.g. relationship for maritalStatus; user, 2026-11-30): the choice
+        # depends on the queries and the schema alone, so it costs no privacy budget.
         group_attrs = parse(q1_sql).attributes() | parse(q2_sql).attributes()
+        try:
+            proxies = dataset_config(ds.name).get("group_proxies", {}) or {}
+        except KeyError:
+            proxies = {}
+        group_attrs = group_attrs | {p for a in group_attrs for p in proxies.get(a, [])}
         ds = replace(ds, explain_attrs=[a for a in ds.explain_attrs if a not in group_attrs],
                      view_attrs=[a for a in ds.view_attrs if a not in group_attrs],
                      meta={**ds.meta, "excluded_group_attrs": sorted(group_attrs)})

@@ -423,3 +423,10 @@ point); dense sweeps; 22 runtime pairs; eps up to 20; E1 with 10 releases.
   machines now: 36. Expected end of cst about 21:00 UTC; ct-8, ct-9 about 18:00-19:00 UTC.
 - 2026-11-30: DECIDED (user): option (a) for proxies of the grouping attribute: exclude, besides A_gb, the attributes
   that the schema declares as determined by it or determining it; rerun the quality of the affected contrast pairs.
+- 2026-11-30 16:00 UTC: proxies excluded (option a): configs/datasets.yaml group_proxies (adult: gender/maritalStatus <->
+  relationship; acsincome: MAR <-> RELP; tax: MaritalStatus -> SingleExemp/MarriedExemp, HasChild -> ChildExemp),
+  applied in pqde.pairs with the grouping attribute; tests pass. 10 contrast pairs change: AX1, AX3, SX3, SX6-SX10, TX2,
+  TX3 (SX1, the case study, does not). Local reruns: cpx-1 (quality, 60 jobs, 3 at a time) and apx-1 (alpha, 10 pairs).
+  scripts/merge_contrast_quality.py now lets a later shard override a pair (cpx-1 over cq/csq; apx-1 over alpha-1 with
+  --out results_alpha --shards alpha-1 apx-1 --exps e8). Running time of these 10 pairs is kept from the old setting
+  (one or two attributes more); to note or rerun.

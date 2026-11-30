@@ -5,6 +5,10 @@
 # `n_bins` quantile bins (Section 5.1).
 
 adult:
+  # Attributes that determine, or are determined by, another one by definition (Husband / Wife imply male / female and
+  # married).  A contrast on one of them also excludes its proxies from the views and the explanation attributes
+  # (user, 2026-11-30), as it excludes the grouping attribute itself (pqde.pairs).
+  group_proxies: {gender: [relationship], maritalStatus: [relationship], relationship: [gender, maritalStatus]}
   loader: adult
   n_bins: 6
   max_view_atoms: 2
@@ -24,6 +28,10 @@ adult:
   view_attrs: [workclass, education, occupation, race, gender, hoursPerWeek]
 
 tax:
+  # The generator derives the exemptions from MaritalStatus and HasChild; a contrast on one of them also excludes its
+  # proxies (user, 2026-11-30; see adult).
+  group_proxies: {MaritalStatus: [SingleExemp, MarriedExemp], HasChild: [ChildExemp], SingleExemp: [MaritalStatus],
+                  MarriedExemp: [MaritalStatus], ChildExemp: [HasChild]}
   loader: tax
   # The benchmark file has 200,000 rows; set to 500000 to up-sample to the size
   # quoted in the paper (rows are re-sampled with replacement, seed below).
@@ -94,6 +102,9 @@ stackoverflow:
   view_attrs: [WorkRemote, OrgSize, Age, EdLevel, UsingAI, UsesPython, JobSat, YearsCodePro, Country]
 
 acsincome:
+  # A spouse (RELP) is married (MAR) by definition; a contrast on one of them also excludes the other (user,
+  # 2026-11-30; see adult).
+  group_proxies: {MAR: [RELP], RELP: [MAR]}
   # ACSIncome (folktables) as distributed with Erica (Li et al., PVLDB 17(2), 2023): 1,664,500 rows,
   # with Erica's preprocessing (SEX M/F, age/income buckets, occupation groups).
   loader: acsincome
