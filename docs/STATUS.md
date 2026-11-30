@@ -448,3 +448,4 @@ point); dense sweeps; 22 runtime pairs; eps up to 20; E1 with 10 releases.
   of results_toptau/, the sources of the paper's runtime figures and numbers), 34 contrasts (results_contrast/,
   results_contrast_runtime/), the alpha sweep on all 70 pairs; E1 reports of 58 pairs. Not run for the contrasts:
   E7 with a fixed gamma (e7/raw/trials_fixed_gamma.csv, rescored/e7g.csv). results_all/README.md lists the files.
+- 2026-11-30: the 36 cloud sessions of the contrast runs (ct-1..22, cst-1..14) archived (user). Their results are on the shard branches and merged; what they had uncommitted was only the shard console logs.
