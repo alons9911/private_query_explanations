@@ -181,7 +181,6 @@ The algorithms calibrate the view stage to $4/\bar N$ and the explanation stage 
 It remains to show that these scales are correct, and that the pipeline as a whole is differentially private.
 We use the unbounded neighboring relation (Definition~\ref{def:neighboring}) and the notation $\Delta_f$ and $\Delta_f(N)$ of Section~\ref{subsec:prelim-dp}.
 Both outputs are selections, so adding a tuple to the database changes each output by at most that tuple.
-Section~\ref{subsec:ext-cqa} discusses what changes without this property.
 
 \begin{proposition}[Sensitivity of the two stages]
 \label{prop:stage-sensitivity}
@@ -215,6 +214,13 @@ Given a public bound $\bar N\ge1/\alpha$ that is fixed before $D$ is read, Algor
 The proof appears in \ifpaper the full version~\cite{fullversion}\else \Cref{app:proof-privacy}\fi.
 The view stage is $\epsilon_P$-differentially private by the guarantee of the one-shot top-$\tau$ mechanism~\cite{DurfeeRogers19} at sensitivity $4/\bar N$.
 Every round of the explanation stage applies the exponential mechanism at sensitivity $1/(1+\gamma)$ and the Laplace mechanism to a pair of histograms of $L_1$-sensitivity $2$, and adaptive composition (Theorem~\ref{thm:sequential-composition}) adds the budgets up to~$\epsilon$.
+
+\added{\paratitle{Scope of the guarantee.}
+Theorem~\ref{thm:framework-dp} protects the presence of every individual in $D$ in everything that \sys{} releases, namely the selected views, the selected attributes and the noisy histograms.
+It treats as public the schema and the attribute domains, the view predicates $\views$, the explanation and reference attributes, the parameters, and the bound $\bar N$, all of which are fixed before $D$ is read.
+It also requires the two queries to be fixed independently of $D$, or $Q_2$ to be produced under differential privacy.
+This holds when the analyst writes $Q_2$, when $Q_2$ is computed from statistics that were already released under differential privacy, which is post-processing, and when a differentially private refinement mechanism produces $Q_2$.
+In the first two cases the guarantee is $\epsilon$, and when an $\epsilon_{\mathrm{ref}}$-differentially private mechanism produces $Q_2$, sequential composition (Theorem~\ref{thm:sequential-composition}) gives $\epsilon_{\mathrm{ref}}+\epsilon$ for the refined query and its explanations together.}
 
 \paratitle{Complexity.}
 \label{subsec:complexity-analysis}

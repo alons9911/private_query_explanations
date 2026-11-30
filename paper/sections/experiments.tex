@@ -56,7 +56,7 @@ In every pair, $Q_2$ changes the predicates of $Q_1$ so that its output meets a 
 % Healthcare, out of the experiments (2026-11-29):
 % We measure quality on the $36$ pairs whose two outputs hold more than $1{,}000$ tuples each, and we use the four Healthcare pairs, whose outputs are too small for either stage, for running time only.
 
-\paratitle{Methods.}
+\paratitle{Baselines and variations.}
 We compare \sys{} with three baselines and a random reference.
 {\emergencystretch=2em
 \begin{itemize}[leftmargin=*,itemsep=1pt,topsep=2pt]
@@ -65,7 +65,7 @@ We compare \sys{} with three baselines and a random reference.
   \item \SingleStage{} runs Algorithm~\ref{alg:topk} over the candidates of all views with the budget $\epsilon_P+\epsilon_S$, so it skips the view stage.
   \item \RandomExpl{} draws $k$ candidates uniformly at random.
 \end{itemize}
-\added{For running time, we also measure four methods \ifpaper\cite{fullversion}\else(\Cref{app:exp-details})\fi.}
+\added{For runtime, we also compare against \ifpaper\cite{fullversion}\else(\Cref{app:exp-details})\fi:}
 \begin{itemize}[leftmargin=*,itemsep=1pt,topsep=2pt]
   \item \added{\BatchPEEQ{} runs the stages and utilities of \sys{} but computes the statistics of all views on the same attributes in one pass over $D$, $21$ passes instead of $1{,}144$ on Adult, so it releases the same explanations faster.}
   \item \added{\ExhPEEQ{} runs the view stage of \NonPrivPEEQ{} and then searches exhaustively for the $k$ candidates of the retained views with the largest $F_\lambda$.}

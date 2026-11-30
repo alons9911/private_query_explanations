@@ -345,3 +345,10 @@ point); dense sweeps; 22 runtime pairs; eps up to 20; E1 with 10 releases.
   e1 results copied from shard cq-3 into results/e1/XS1. Body of the conference version about 9 lines longer.
   The container restart also removed TeX Live: reinstall with apt (latexmk texlive-latex-extra texlive-fonts-extra
   texlive-science texlive-publishers texlive-bibtex-extra).
+* 2026-11-30: synced with Overleaf v18 (PDF v36): the advisors' edits taken (main.tex \balance; solution.tex: the
+  paragraph "Scope of the guarantee" (threat model, eps_ref + eps); extension.tex: Section 5 is now a subsection
+  "Extension: Contrasts Between Groups", CQA removed; conclusion rewritten; experiments.tex: "Baselines and variations",
+  "For runtime, we also compare against"; bibliography: howpublished dropped). v18 did not contain the SX1 step (its
+  figures were uploaded to figures/ instead of figures/exp/); SX1 re-applied on top of v18. Open: four references to
+  the removed CQA material are broken in v18 (model.tex:23, related.tex:34, appendix proof of prop:cqa-sensitivity,
+  appendix "Consistent Query Answering: Details").
