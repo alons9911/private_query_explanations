@@ -876,3 +876,48 @@ XM4:
   aggregate: UTILIZATION
   q1: "INSCOV = 'private'"
   q2: "INSCOV = 'public only'"
+
+# ---------------------------------------------------------------------------------------------------------------
+# IPUMS-CPS refinements (user, 2026-11-30): minimal refinements from our ERICA-style search
+# (scripts/search_refinement_pairs.py ipums; income thresholds on a 1,000-dollar grid), one per constraint plus a
+# second one on sex; chosen by hand from results/pair_search/refinement_ipums.csv (refinements that add NIU excluded).
+
+IR1:
+  source: "ours: minimal refinement from our ERICA-style search (IPUMS-CPS)"
+  dataset: ipums
+  kind: refinement
+  q1: "INCTOT >= 100000 AND CLASSWKR = 'Wage/salary, private'"
+  q2: "INCTOT >= 34000 AND CLASSWKR = 'Wage/salary, private'"
+  constraints: [{attr: SEX, value: Female, min_share: 0.4}]
+
+IR2:
+  source: "ours: minimal refinement from our ERICA-style search (IPUMS-CPS)"
+  dataset: ipums
+  kind: refinement
+  q1: "EDUC IN ('Bachelor''s degree', 'Master''s degree') AND CLASSWKR IN ('Self-employed, not incorporated', 'Self-employed, incorporated')"
+  q2: "EDUC IN ('Bachelor''s degree', 'Master''s degree') AND CLASSWKR IN ('Federal government employee', 'Self-employed, incorporated')"
+  constraints: [{attr: RACE, value: Black, min_share: 0.1}]
+
+IR3:
+  source: "ours: minimal refinement from our ERICA-style search (IPUMS-CPS)"
+  dataset: ipums
+  kind: refinement
+  q1: "INCTOT >= 100000 AND MARST = 'Married, spouse present'"
+  q2: "INCTOT >= 26000 AND MARST = 'Married, spouse present'"
+  constraints: [{attr: CITIZEN, values: ['Not a citizen', 'Naturalized citizen'], min_share: 0.15}]
+
+IR4:
+  source: "ours: minimal refinement from our ERICA-style search (IPUMS-CPS)"
+  dataset: ipums
+  kind: refinement
+  q1: "EDUC = 'Master''s degree'"
+  q2: "EDUC IN ('Associate''s degree, academic program', 'Master''s degree')"
+  constraints: [{where: "AGE IN ('(20, 30]', '(30, 40]')", min_share: 0.35}]
+
+IR5:
+  source: "ours: minimal refinement from our ERICA-style search (IPUMS-CPS)"
+  dataset: ipums
+  kind: refinement
+  q1: "INCTOT >= 100000 AND AGE IN ('(50, 60]', '(60, 70]')"
+  q2: "INCTOT >= 37000 AND AGE IN ('(50, 60]', '(60, 70]')"
+  constraints: [{attr: SEX, value: Female, min_share: 0.4}]

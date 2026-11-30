@@ -316,3 +316,5 @@ point); dense sweeps; 22 runtime pairs; eps up to 20; E1 with 10 releases.
   cq-4 ..maCBuoFimxg2WHpXTQ, cq-5 ..mcjTQKnroLr5dPacHD (prefix session_01U646). Three more for the IPUMS-CPS
   refinements once the search is approved.
 * 2026-11-30: Tax XT1-XT3 stay as they are (user: option a; no special mention in the paper, they serve the experiments only).
+* 2026-11-30: IPUMS-CPS refinements IR1-IR5 approved (configs/pairs.yaml): running time on 3 cloud shards irt-1..3,
+  quality (irq-1) on the main session machine (quality is not timed, so it needs no machine of its own).
