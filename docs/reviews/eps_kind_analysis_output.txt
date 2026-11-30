@@ -1,0 +1,172 @@
+eps_P values: [np.float64(0.01), np.float64(0.0333), np.float64(0.1), np.float64(0.3333), np.float64(1.0), np.float64(3.0), np.float64(10.0)]
+kind      contrast  refinement
+peeq01       0.658       0.361
+peeq02       0.686       0.465
+peeq1        0.710       0.624
+np01         0.756       0.689
+ss01         0.757       0.670
+ss1          0.916       0.915
+rand         0.208       0.077
+F_BF        20.507      16.733
+besthd       6.321       4.010
+vs0.01       0.566       0.168
+vs0.0333     0.752       0.291
+vs0.1        0.908       0.539
+vs0.3333     0.972       0.873
+vs1.0        0.988       0.963
+vs3.0        0.996       0.986
+vs10.0       0.999       0.997
+
+medians
+            peeq01  peeq1   F_BF  besthd       sym
+kind                                              
+contrast      0.69   0.72  17.30    4.23  165063.5
+refinement    0.35   0.64  12.96    2.54    4637.5
+stratified permutation p (diff 0.297): 4.999750012499375e-05
+
+share of pairs with peeq01 < 0.5: {'contrast': 0.32, 'refinement': 0.83}
+contrast spearman peeq01~besthd 0.78  ~F_BF 0.7  ~rand 0.34
+refinement spearman peeq01~besthd 0.73  ~F_BF 0.57  ~rand 0.35
+kind                                     contrast coef +0.297 (se 0.052)  R2 0.32
+kind + log besthd                        contrast coef +0.232 (se 0.035)  R2 0.72
+kind + log besthd + dataset              contrast coef +0.244 (se 0.031)  R2 0.80
+kind + SingleStage@0.1                   contrast coef +0.241 (se 0.034)  R2 0.72
+kind + log besthd + SingleStage@0.1      contrast coef +0.230 (se 0.032)  R2 0.76
+                kind         ds  peeq01  peeq1  ss01  besthd   F_BF
+pair                                                               
+XL3         contrast        law    0.31   0.50  0.23    0.46   1.74
+ACS_Q4C7  refinement  acsincome    0.06   0.26  0.19    0.58   5.25
+M5        refinement       meps    0.21   0.67  0.25    0.77   3.74
+ACS_Q4C8  refinement  acsincome    0.01   0.36  0.02    0.85   2.31
+XS13        contrast  acsincome    0.21   0.22  0.68    0.87   8.79
+CO5       refinement     compas    0.08   0.29  0.15    0.88   9.34
+A1        refinement      adult    0.16   0.18  0.87    1.02  20.64
+ACS_Q3C6  refinement  acsincome    0.05   0.29  0.06    1.08   4.76
+M4        refinement       meps    0.15   0.72  0.20    1.11   4.93
+XT2         contrast        tax    0.45   0.50  0.37    1.18   3.80
+M1        refinement       meps    0.48   0.76  0.59    1.20   5.28
+XT1         contrast        tax    0.42   0.47  0.38    1.24   3.96
+M2        refinement       meps    0.31   0.70  0.38    1.25   5.87
+XT3         contrast        tax    0.39   0.45  0.34    1.28   3.87
+XM1         contrast       meps    0.47   0.53  0.42    1.37   5.81
+XL2         contrast        law    0.46   0.52  0.45    1.42   8.39
+XC1         contrast     compas    0.50   0.67  0.55    1.56   7.30
+XC3         contrast     compas    0.35   0.73  0.45    1.57   5.91
+XS12        contrast  acsincome    0.38   0.38  0.52    1.70   8.28
+M3        refinement       meps    0.33   0.57  0.54    1.71  10.44
+XM3         contrast       meps    0.51   0.59  0.68    1.77  11.49
+CO1       refinement     compas    0.39   0.64  0.82    1.81  13.54
+R2        refinement      adult    0.17   0.52  0.94    1.89  18.12
+CO2       refinement     compas    0.39   0.60  0.62    1.94  12.39
+XC4         contrast     compas    0.73   0.90  0.78    2.18   7.91
+XM2         contrast       meps    0.59   0.78  0.76    2.19  10.83
+L5        refinement        law    0.34   0.81  0.58    2.28  10.26
+L4        refinement        law    0.34   0.73  0.63    2.35  11.66
+A2        refinement      adult    0.11   0.71  0.55    2.41  14.62
+L2        refinement        law    0.29   0.59  0.61    2.47  14.51
+XM4         contrast       meps    0.67   0.61  0.94    2.51  17.08
+CO4       refinement     compas    0.36   0.66  0.72    2.54  14.57
+ACS_Q3C5  refinement  acsincome    0.04   0.35  0.42    2.54   7.00
+CO3       refinement     compas    0.48   0.73  0.70    2.61  12.98
+L3        refinement        law    0.41   0.93  0.78    2.90  10.63
+ACS_Q2C1  refinement  acsincome    0.55   0.58  0.89    2.94  10.02
+L1        refinement        law    0.40   0.83  0.71    3.07  12.00
+XC2         contrast     compas    0.86   0.93  0.92    3.43  13.21
+XS15        contrast  acsincome    0.55   0.55  0.90    3.53  13.69
+XA4         contrast      adult    0.76   0.85  0.81    3.65  11.10
+R3        refinement      adult    0.79   0.95  0.94    3.84  12.94
+ACS_Q3C4  refinement  acsincome    0.28   0.93  0.82    4.51  10.69
+XA3         contrast      adult    0.93   0.96  0.96    4.81  18.87
+R4        refinement      adult    0.33   0.82  0.85    5.19  20.38
+T3        refinement        tax    0.45   0.50  0.86    6.06  18.29
+ACS_Q2C3  refinement  acsincome    0.33   0.34  0.84    6.16  42.67
+ACS_Q2C2  refinement  acsincome    0.45   0.46  0.96    6.49  33.34
+XA1         contrast      adult    0.80   0.85  0.89    6.82  24.75
+XS7         contrast  acsincome    0.83   0.83  0.93    6.87  17.52
+XS4         contrast  acsincome    0.71   0.72  0.88    6.96  19.54
+T1        refinement        tax    0.57   0.64  0.96    7.18  24.90
+ACS_Q1C2  refinement  acsincome    0.50   0.51  0.95    7.31  30.66
+XS6         contrast  acsincome    0.66   0.66  0.85    7.37  25.40
+XL1         contrast        law    0.96   0.96  0.96    7.45  22.83
+XA5         contrast      adult    0.95   0.97  0.95    8.03  27.73
+XS3         contrast  acsincome    0.46   0.46  0.81    8.14  46.23
+R5        refinement        tax    0.36   0.53  0.96    8.73  22.84
+R1        refinement      adult    0.50   0.99  0.89    9.02  27.40
+XA2         contrast      adult    0.97   0.98  0.99   10.25  35.29
+XS14        contrast  acsincome    0.66   0.66  0.86   10.40  32.15
+A3        refinement      adult    0.98   0.99  0.99   10.43  36.19
+XS8         contrast  acsincome    0.70   0.71  0.93   10.76  36.21
+XS1         contrast  acsincome    0.74   0.74  0.86   11.67  31.84
+T2        refinement        tax    0.56   0.55  0.94   13.23  47.07
+XS9         contrast  acsincome    0.84   0.86  0.89   13.82  35.87
+ACS_Q1C1  refinement  acsincome    0.77   0.77  0.98   14.05  40.13
+XS5         contrast  acsincome    0.89   0.90  0.96   15.33  41.22
+XS10        contrast  acsincome    0.77   0.77  0.89   17.48  47.11
+XS11        contrast  acsincome    0.96   0.96  0.97   18.34  45.97
+XS2         contrast  acsincome    0.96   0.97  0.97   18.49  45.55
+
+== vs0.0333
+['isc'] ({'const': (np.float64(0.292), np.float64(0.054)), 'isc': (np.float64(0.46), np.float64(0.077))}, np.float64(0.34))
+['lsize'] ({'const': (np.float64(-1.506), np.float64(0.097)), 'lsize': (np.float64(0.43), np.float64(0.02))}, np.float64(0.87))
+['isc', 'lsize'] ({'const': (np.float64(-1.383), np.float64(0.09)), 'isc': (np.float64(0.155), np.float64(0.034)), 'lsize': (np.float64(0.388), np.float64(0.02))}, np.float64(0.9))
+['lsize_eff'] ({'const': (np.float64(-1.422), np.float64(0.081)), 'lsize_eff': (np.float64(0.4), np.float64(0.016))}, np.float64(0.9))
+['isc', 'lsize_eff'] ({'const': (np.float64(-1.383), np.float64(0.09)), 'isc': (np.float64(0.038), np.float64(0.037)), 'lsize_eff': (np.float64(0.388), np.float64(0.02))}, np.float64(0.9))
+['isc', 'lsize_eff', 'lbest'] ({'const': (np.float64(-1.346), np.float64(0.102)), 'isc': (np.float64(0.045), np.float64(0.039)), 'lsize_eff': (np.float64(0.376), np.float64(0.026)), 'lbest': (np.float64(0.037), np.float64(0.048))}, np.float64(0.9))
+
+== peeq01
+['isc'] ({'const': (np.float64(0.361), np.float64(0.036)), 'isc': (np.float64(0.297), np.float64(0.052))}, np.float64(0.32))
+['lsize'] ({'const': (np.float64(-0.235), np.float64(0.154)), 'lsize': (np.float64(0.158), np.float64(0.032))}, np.float64(0.26))
+['isc', 'lsize'] ({'const': (np.float64(-0.058), np.float64(0.146)), 'isc': (np.float64(0.221), np.float64(0.056)), 'lsize': (np.float64(0.097), np.float64(0.033))}, np.float64(0.4))
+['lsize_eff'] ({'const': (np.float64(-0.258), np.float64(0.14)), 'lsize_eff': (np.float64(0.158), np.float64(0.028))}, np.float64(0.31))
+['isc', 'lsize_eff'] ({'const': (np.float64(-0.058), np.float64(0.146)), 'isc': (np.float64(0.191), np.float64(0.061)), 'lsize_eff': (np.float64(0.097), np.float64(0.033))}, np.float64(0.4))
+['isc', 'lsize_eff', 'lbest'] ({'const': (np.float64(0.422), np.float64(0.11)), 'isc': (np.float64(0.291), np.float64(0.042)), 'lsize_eff': (np.float64(-0.065), np.float64(0.028)), 'lbest': (np.float64(0.485), np.float64(0.052))}, np.float64(0.74))
+
+median output size (q1+q2) by kind: {'contrast': 165063.5, 'refinement': 10486.0}
+size range by kind: {'min': {'contrast': 4923, 'refinement': 3814}, 'max': {'contrast': 1664500, 'refinement': 1174863}}
+
+peeq01 by output size and kind (mean, number of pairs)
+             mean               count           
+kind     contrast refinement contrast refinement
+sbin                                            
+<10k         0.39       0.23        3         16
+10k-30k      0.69       0.39        7         10
+30k-100k     0.80       0.58        6          5
+>100k        0.64       0.52       18          5
+
+view-stage overlap at eps_P = 0.033 by output size and kind
+             mean               count           
+kind     contrast refinement contrast refinement
+sbin                                            
+<10k         0.24       0.06        3         16
+10k-30k      0.46       0.10        7         10
+30k-100k     0.68       0.73        6          5
+>100k        0.98       0.97       18          5
+
+rank correlation of peeq01 with log size, within kind: {'contrast': np.float64(0.23), 'refinement': np.float64(0.67)}
+
+== cost01: mean by kind {'contrast': 0.864, 'refinement': 0.551}
+['isc'] ({'const': (np.float64(0.551), np.float64(0.04)), 'isc': (np.float64(0.313), np.float64(0.058))}, np.float64(0.3))
+['lsize_eff'] ({'const': (np.float64(-0.407), np.float64(0.123)), 'lsize_eff': (np.float64(0.229), np.float64(0.025))}, np.float64(0.55))
+['isc', 'lsize_eff'] ({'const': (np.float64(-0.306), np.float64(0.135)), 'isc': (np.float64(0.097), np.float64(0.056)), 'lsize_eff': (np.float64(0.199), np.float64(0.03))}, np.float64(0.57))
+['isc', 'lsize_eff', 'vs0.0333'] ({'const': (np.float64(0.545), np.float64(0.265)), 'isc': (np.float64(0.074), np.float64(0.052)), 'lsize_eff': (np.float64(-0.04), np.float64(0.071)), 'vs0.0333': (np.float64(0.615), np.float64(0.169))}, np.float64(0.64))
+
+== np01: mean by kind {'contrast': 0.756, 'refinement': 0.689}
+['isc'] ({'const': (np.float64(0.689), np.float64(0.033)), 'isc': (np.float64(0.067), np.float64(0.048))}, np.float64(0.03))
+['lsize_eff'] ({'const': (np.float64(0.811), np.float64(0.129)), 'lsize_eff': (np.float64(-0.019), np.float64(0.026))}, np.float64(0.01))
+['isc', 'lsize_eff'] ({'const': (np.float64(0.95), np.float64(0.139)), 'isc': (np.float64(0.133), np.float64(0.058)), 'lsize_eff': (np.float64(-0.061), np.float64(0.031))}, np.float64(0.08))
+['isc', 'lsize_eff', 'vs0.0333'] ({'const': (np.float64(0.649), np.float64(0.295)), 'isc': (np.float64(0.141), np.float64(0.058)), 'lsize_eff': (np.float64(0.024), np.float64(0.08)), 'vs0.0333': (np.float64(-0.217), np.float64(0.189))}, np.float64(0.1))
+
+== cost1: mean by kind {'contrast': 0.898, 'refinement': 0.881}
+['isc'] ({'const': (np.float64(0.881), np.float64(0.025)), 'isc': (np.float64(0.017), np.float64(0.036))}, np.float64(0.0))
+['lsize_eff'] ({'const': (np.float64(0.657), np.float64(0.091)), 'lsize_eff': (np.float64(0.048), np.float64(0.018))}, np.float64(0.09))
+['isc', 'lsize_eff'] ({'const': (np.float64(0.601), np.float64(0.1)), 'isc': (np.float64(-0.054), np.float64(0.042)), 'lsize_eff': (np.float64(0.065), np.float64(0.023))}, np.float64(0.11))
+['isc', 'lsize_eff', 'vs0.0333'] ({'const': (np.float64(0.626), np.float64(0.216)), 'isc': (np.float64(-0.054), np.float64(0.043)), 'lsize_eff': (np.float64(0.058), np.float64(0.058)), 'vs0.0333': (np.float64(0.018), np.float64(0.138))}, np.float64(0.11))
+
+by output size and kind: privacy cost at 0.1, NonPrivPEEQ at 0.1, SingleStage at 0.1, Random
+           cost01                np01                ss01                rand           
+kind     contrast refinement contrast refinement contrast refinement contrast refinement
+sbin                                                                                    
+<10k         0.53       0.35     0.77       0.69     0.41       0.43     0.20       0.08
+10k-30k      0.83       0.52     0.83       0.76     0.77       0.79     0.19       0.08
+30k-100k     0.92       0.87     0.86       0.66     0.86       0.94     0.13       0.03
+>100k        0.91       0.93     0.69       0.56     0.78       0.92     0.24       0.10
