@@ -1,1 +1,7 @@
 == e5 (E5 -- what privacy, exhaustiveness and the optimisations cost, end to end (Section 5.3.2, Figure 8).)
+/usr/local/lib/python3.13/site-packages/numpy/_core/fromnumeric.py:3862: RuntimeWarning: Mean of empty slice
+  return _methods._mean(a, axis=axis, dtype=dtype,
+/usr/local/lib/python3.13/site-packages/numpy/_core/_methods.py:142: RuntimeWarning: invalid value encountered in scalar divide
+  ret = ret.dtype.type(ret / rcount)
+  E5 I6: PRIV_EXPL 11.631s  OPT_PRIV_EXPL 1.849s  B1 11.602s  B2 nans  B3 nans  OPT 4.002s  SINGLE_STAGE 4.221s  EXH_ALL 4.666s  EXH_NAIVE 1800.000s  identical 10/10
+== e5 done in 1358.3s
