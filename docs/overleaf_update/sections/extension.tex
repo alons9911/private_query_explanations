@@ -1,0 +1,22 @@
+\input{macros}
+% Contrasts between groups (formerly Section 5.1); the discussion of consistent query answering (formerly Section 5.2) was removed.
+\subsection{Extension: Contrasts Between Groups}
+\label{sec:extension}\label{subsec:ext-contrast}
+\sys{} applies to any two aggregate queries over the same database, and an important case beyond refinement is the contrast between two groups.
+DPXPlain~\cite{TaoGMR22} asks why, in the noisy answer to a group-by query on attribute $A_{gb}$, the aggregate of group $g_1$ exceeds that of $g_2$.
+% DPXPlain~\cite{TaoGMR22} studies this case for the noisy answer to a group-by query with grouping attribute $A_{gb}$, and asks why the aggregate value of a group $g_1$ exceeds that of a group $g_2$.
+We read the group-by query as one aggregate query per group, so that the question becomes the pair of queries $Q_1,Q_2$ that compute the same aggregate over the outputs $\sigma_{\varphi\wedge A_{gb}=g_i}(D)$ for $i=1,2$, where $\varphi$ is the selection predicate of the query.
+Since a tuple belongs to at most one of the two outputs, two of the bounds of Section~\ref{subsec:dp-proof} tighten.
+
+\begin{proposition}[Disjoint outputs]
+\label{prop:contrast-sensitivity}
+Let the selection predicates of $Q_1$ and $Q_2$ be mutually exclusive, and let $\gamma_R=\alpha N$.
+Then (1)~$\Delta_{\Use}(N)\le 2/N$ for every $N\ge1/\alpha$, (2)~the sensitivity of $\HD_\gamma$ remains $1/(1+\gamma)$, and (3)~the two histograms of a candidate 
+% together 
+have $L_1$-sensitivity $1$.
+\end{proposition}
+
+Intuitively, a tuple contributes to at most one output, so \sys{} can calibrate the view stage to $2/\bar N$ and the Laplace noise to scale $k/\epsilon_H$, which halves the noise of both steps (see \ifpaper the full version~\cite{fullversion}\else \Cref{app:proof-contrast}\fi{} for the proof).
+The grouping attribute requires care, because a view that constrains $A_{gb}$ is reached by one output only, and a candidate on $A_{gb}$ separates the two outputs by definition.
+We therefore remove $A_{gb}$ from the views and from $\Attrs$, a choice that depends on the query alone and so costs no privacy budget\ifpaper\else{} (\Cref{app:contrast-shares} discusses further aspects of contrasts)\fi.
+Unlike DPClustX~\cite{DPClustX}, which explains each cluster by attributes whose histograms over the cluster are released with noise, \sys{} locates each explanation in a view and selects views and explanations in two stages over the pair of outputs, so a contrast is explained by where in the data the two groups differ and not only by which attribute separates them.

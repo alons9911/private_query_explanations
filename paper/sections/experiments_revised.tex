@@ -51,7 +51,7 @@ MEPS~\cite{meps-hc181}           & medical survey  & 35{,}427    & 10 & 563     
 
 \paratitle{Datasets.}
 Table~\ref{tab:datasets} summarizes the 6 datasets, which come from five domains and range from $11{,}757$ to $1.7$ million tuples \ifpaper(see the full version~\cite{fullversion} for their attributes)\else(\Cref{app:exp-details} describes them, and Table~\ref{tab:attributes} lists their attributes)\fi.
-Numeric attributes are bucketed into equal-width bins, and views are conjunctions of at most two conditions.
+Numeric attributes are bucketed into fixed bins, and views are conjunctions of at most two conditions.
 
 \paratitle{Query pairs.}
 In every pair, both queries compute the same aggregate, such as the average income in Adult and ACSIncome.
@@ -91,7 +91,7 @@ We implemented all methods in Python~3.13 with Pandas and NumPy and timed them o
 \label{sec:usecase-results}
 
 We study three refinements, A1 (Adult, the running example), S1 (ACSIncome, from Erica) and C1 (COMPAS), and the contrast SX1 (ACSIncome, adapted from the default question of DPXPlain~\cite{TaoGMR22}), and make ten releases of each at the defaults (Table~\ref{tab:cases} shows their queries).
-These are the running example and the first pair of ACSIncome, of COMPAS and of the contrasts.
+These are the running example, the first pair of ACSIncome and of COMPAS, and the first contrast of ACSIncome.
 % TODO (Alon): please confirm this selection rule.
 Figure~\ref{fig:cases} shows two of the five explanations of the first release of each, and \ifpaper the full version~\cite{fullversion}\else Figure~\ref{fig:cases-all} in \Cref{app:exp-details}\fi{} shows all five.
 % (addressed) \yuval{Include the queries for the use case?}
@@ -158,7 +158,7 @@ This is benign, since the removal is evident from the two queries, whereas the s
 In S1, the query computes the average income of government employees who work at least $40$ hours a week and have at least some college, and its output falls short of both constraints.
 To meet them, Erica adds the private sector, so the output grows more than fourfold and the average income rises from \$70{,}390 to \$81{,}350.
 % Erica adds the private sector, and the output grows more than fourfold.
-Every explanation of every release is on a private-sector view and shows that $39\%$ of the added workers who work $40$ to $49$ hours a week hold a bachelor's degree  (Figure~\ref{fig:case-acs}).
+Every explanation of every release is on a private-sector view, and 8 of the 10 releases show that $39\%$ of the added workers who work $40$ to $49$ hours a week hold a bachelor's degree  (Figure~\ref{fig:case-acs}).
 The analyst thus learns who was added, which the changed predicate does not reveal.
 
 \paratitle{The refinement of C1 adds younger, lower-risk defendants.}
@@ -173,7 +173,7 @@ In SX1, which adapts the default question of DPXPlain~\cite{TaoGMR22}, $Q_1$ and
 Every release explains the occupations of married white workers (Figure~\ref{fig:case-sx1}). Among them, $19\%$ of the women work in office and administrative support against $5\%$ of the men.
 Of the 10 releases, 6 also explain the weekly hours of married private-sector workers, of whom $28\%$ of the men work $50$ hours or more against $11\%$ of the women.
 % On its own dataset, DPXPlain attributes this gap to married and white respondents, and \sys{} points to the same subpopulations and shows how men and women differ within them.
-On its own dataset, DPXPlain's top predicates concern householders, spouses, graduates and white respondents, and PEEQ points to overlapping subpopulations and shows how men and women differ within them.
+On its own dataset, DPXPlain's top predicates concern householders, spouses, graduates and white respondents, and \sys{} points to overlapping subpopulations and shows how men and women differ within them.
 
 
 
@@ -335,12 +335,12 @@ The contrasts behave like the refinements, as Section~\ref{subsec:ext-contrast} 
 
 \paratitle{The releases explain the attributes of the optimum.}
 The explained attributes mostly agree with those of \NonPrivOpt{}, with an attribute@k of $0.75$ against $0.36$ for \RandomExpl{}.
-\RandomExpl{} scores higher on the contrasts ($0.21$ against $0.08$), because two disjoint groups differ in many attributes, yet the attribute@k of \sys{} is twice the chance level for both kinds of pairs.
+\RandomExpl{} has a higher ApproxRatio on the contrasts ($0.21$ against $0.08$), because two disjoint groups differ in many attributes, yet the attribute@k of \sys{} is twice the chance level for both kinds of pairs.
 
 \paratitle{The remaining parameters behave as designed.}
 Increasing $\tau$ raises the ApproxRatio toward that of \SingleStage{} and lowers the coverage toward that of \NonPrivOpt{} (Figure~\ref{fig:params-tau}), so $\tau$ sets the trade-off between score and coverage that Section~\ref{subsec:two-stages} leaves open.
-The equal budget split performs as well as every split that we tested (\ifpaper see the full version~\cite{fullversion}\else \Cref{app:exp-details}\fi).
-Decreasing $\lambda$ raises the number of distinct attributes per release from $2.1$ to $4.8$ without lowering the ApproxRatio (Figure~\ref{fig:params-lambda}), so $\lambda$ controls diversity at almost no cost.
+The equal budget split performs at least as well as every split that we tested (\ifpaper see the full version~\cite{fullversion}\else \Cref{app:exp-details}\fi).
+Decreasing $\lambda$ raises the number of distinct attributes per release from $2.1$ to $4.8$ barely lowering the ApproxRatio (Figure~\ref{fig:params-lambda}), so $\lambda$ controls diversity at almost no cost.
 The results are robust to the smoothing of representativeness, which is needed for the sensitivity bound rather than for quality.
 For $\alpha\in[0.001,0.03]$, the ApproxRatio stays within $0.03$ of its default value on every dataset, and larger values lower it by at most $0.06$ (\ifpaper see the full version~\cite{fullversion}\else Figure~\ref{fig:alpha} in \Cref{app:exp-details}\fi).
 
@@ -356,18 +356,18 @@ We keep the rule because it requires no data, whereas tuning $\gamma$ would cons
 \paratitle{More explanation attributes barely change the quality, but wide attributes attract the explanations.}
 \label{subsec:attrs}
 Adding an explanation attribute lowers the ApproxRatio by at most $0.03$, and adding all of them raises it most on ACSIncome and Tax, from $0.60$ to $0.75$ and from $0.40$ to $0.76$ (Figure~\ref{fig:attrs-quality}).
-Attributes with hundreds of values, however, attract most of the explanations. On ACSIncome, the place of birth and the state take $81\%$ of them, which grouping their values, as Erica does for occupations, would avoid.
+Attributes with many values, however, attract most of the explanations. On ACSIncome, the place of birth and the state take $81\%$ of them, which grouping their values, as Erica does for occupations, would avoid.
 
 % ---------------------------------------------------------------
 \subsection{Running Time}
 \label{subsec:scalability}
 
 Privacy adds no measurable running time, since \sys{} and \NonPrivPEEQ{} are within $1\%$ of each other on every pair and almost all of their time goes to the shared usefulness computation (Figures~\ref{fig:scalability} and~\ref{fig:attrs-time}).
-Figure~\ref{fig:scalability} shows three of the datasets, and the other three show the same trends (\ifpaper see the full version~\cite{fullversion}\else Figure~\ref{fig:scalability-all} in \Cref{app:exp-details}\fi).
-As Section~\ref{subsec:complexity-analysis} predicts, the time of \sys{} is linear in $N$ and $|\views|$ (median $R^2$ of $0.99$) and flat in $k$ and $|\Attrs|$.
-% TODO (Alon): the R^2 is from the notes of the preview run at the end of this file; please confirm it for the final run.
-At the defaults, \sys{} takes at most $0.6$\,s on 4 of the 6 datasets and $21$\,s on ACSIncome.
-\BatchPEEQ{} releases the same explanations about 7 times faster, which brings ACSIncome down to a few seconds.
+Figure~\ref{fig:scalability} shows three of the datasets, and the others show the same trends (\ifpaper see the full version~\cite{fullversion}\else Figure~\ref{fig:scalability-all} in \Cref{app:exp-details}\fi).
+As Section~\ref{subsec:complexity-analysis} predicts, the time of \sys{} is linear in $N$ and $|\views|$ (median $R^2$ of $0.98$) and flat in $k$ and $|\Attrs|$.
+% TODO (Alon): the R^2 is from the notes of the preview run at the end of this file; please confirm it for the final run. (addressed: 0.98 on the final run, results_all)
+At the defaults, \sys{} takes on average at most $0.6$\,s on 4 of the 6 datasets and $21$\,s on ACSIncome.
+\BatchPEEQ{} releases the same explanations about 7 times faster, bringing ACSIncome down to a few seconds.
 Where they finish, the exhaustive searches reach the same utility as greedy selection, as Proposition~\ref{prop:greedy-exact} predicts\ifpaper\else{} (Table~\ref{tab:quality-all})\fi, but they do not scale, and \ExhTopK{}, \ExhPEEQ{} and \ExhAll{} exceed the $30$-minute limit from $k=8$, $6$ and $3$, respectively.
 % Detailed numbers (preview run), left out of the text for space; the full run updates them.
 % ExhPEEQ (TopTauExhaustive, every candidate of the retained views; supplementary run results_toptau, 10 runs per point, the 40 pairs):

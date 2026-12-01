@@ -10,7 +10,7 @@ We now present the mechanism with which \sys{} optimizes the four measures of Se
 \paratitle{Selecting from all candidates at once.}
 A natural first attempt is to combine the four measures into one score, for instance their product, and to run $k$ rounds of private selection over the whole candidate space $\mathcal{E}$.
 This approach has two drawbacks.
-The first is cost, since the selection must build the histograms of $|\views|\cdot|\Attrs|$ candidates, more than ten thousand in the running example.
+The first is cost, since the selection must build the histograms of almost $|\views|\cdot|\Attrs|$ candidates, about ten thousand in the running example.
 The second is sensitivity.
 By the product rule, the change of a product includes the change of each factor multiplied by the \emph{value} of the others, so the sensitivity of the combined score is governed by the largest value that the view-level measures can take, which is close to $2$, whereas the differences between actual candidates are scaled by the values that these measures take on their views, for instance $0.068\cdot0.80\approx0.054$ for the Master's view of the running example.
 The noise of every round would thus double, while the differences that it has to resolve would shrink by more than an order of magnitude.
@@ -55,7 +55,7 @@ The noise of every round would thus double, while the differences that it has to
 
 \paratitle{Two stages.}
 Our solution rests on the observation that the four measures live at two levels.
-Representativeness and coverage depend on the view alone, whereas interestingness and diversity depend on the attribute.
+Representativeness and coverage depend on the view alone, whereas interestingness depends on the candidate and diversity on its attribute.
 \sys{} therefore selects in two stages, each a private mechanism of its own that is calibrated to the sensitivity of its own score.
 The \emph{view stage} scores each view by its \emph{usefulness}, the product of the two view-level measures,
 \begin{equation}
@@ -71,9 +71,9 @@ In round $i$, it scores a candidate $c=(p,A)$ by
 \widetilde{U}_i(D;c)=\HD_{\gamma}(D;p,A,Q_1,Q_2)\cdot \DivS(A,S_{i-1}),
 \label{eq:selection-utility}
 \end{equation}
-where $S_{i-1}$ is the set of explanations released in the first $i-1$ rounds, privately selects one candidate, and releases its two noisy histograms.
+where $S_{i-1}$ is the set of explanations released in the first $i-1$ rounds. It then privately selects one candidate and releases its two noisy histograms.
 The factor $\DivS$ is determined by what was already released, so it does not inflate the sensitivity.
-The split reduces the number of candidates from $|\views|\cdot|\Attrs|$ to $\tau\cdot|\Attrs|$, from $11{,}440$ to $150$ in the running example, and no score multiplies a view-level measure by a candidate-level one.
+The split reduces the number of candidates from $|\views|\cdot|\Attrs|$ to $\tau\cdot|\Attrs|$, from about ten thousand to at most $150$ in the running example, and no score multiplies a view-level measure by a candidate-level one.
 Its price is that the view stage ranks by usefulness, into which no interestingness score enters, so a view of moderate usefulness that hosts a very interesting explanation may be dropped. Section~\ref{subsec:quality} measures this loss.
 % We do not bound this loss analytically, and Section~\ref{subsec:quality} measures it.
 
@@ -87,7 +87,7 @@ We describe both, explain how their parameters are set, and trace them on the ru
 In addition to the inputs of Section~\ref{subsec:private-query-difference-setting}, the algorithm takes the diversity weight $\lambda$, the reference fraction $\alpha$ of Eq.~\eqref{eq:gammaR-rule}, and a public lower bound $\bar N$ on the size of the database, whose role we explain in Section~\ref{subsec:dp-proof}.
 % (addressed) \yuval{discuss, where is $\mathcal{A}_R$?}
 It splits the budget between view selection, explanation selection and histogram release (Line~1).
-The split is a parameter, and we use equal shares, which perform as well as the other splits that we tested (Section~\ref{subsec:quality}).
+The split is a parameter, and we use equal shares, which perform at least as well as the other splits that we tested (Section~\ref{subsec:quality}).
 After setting the constants $\gamma_R$, $\tau$ and $\gamma$ (Line~3, explained below), it computes the usefulness of every view (Line~4) and selects $\tau$ views with the one-shot top-$\tau$ mechanism~\cite{DurfeeRogers19} (Line~5), the only step of the view stage that draws on the privacy budget.
 The mechanism adds Gumbel noise of scale $2\tau\Delta/\epsilon_P$ to every score once and returns the $\tau$ views with the largest noisy scores, which is equivalent to $\tau$ rounds of the exponential mechanism without replacement at the cost of a single pass.
 The sensitivity $\Delta=4/\bar N$ that we pass is justified in Section~\ref{subsec:dp-proof}.
@@ -140,7 +140,7 @@ Each of the three steps receives a budget of $1/3$, and Eqs.~\eqref{eq:tau-rule}
 With $\bar N=N$, the view stage is calibrated to $4/\bar N\approx8\cdot10^{-5}$, so its Gumbel noise has scale $2\tau\Delta/\epsilon_P\approx0.007$.
 In one run, Algorithm~\ref{alg:main} retains $15$ of the $1{,}144$ views, among them the view $\texttt{education}=\texttt{Masters}$, which has a coverage of $0.068$ and a representativeness of $0.80$, and hence a usefulness of $0.054$, well above the noise.
 
-The first round of Algorithm~\ref{alg:topk} selects the Master's view with the attribute \texttt{occupation}, the candidate of Figure~\ref{fig:candidates}(a), and releases its two histograms with Laplace noise of scale $2k/\epsilon_H=30$.
+The first round of Algorithm~\ref{alg:topk} selects the Master's view with the attribute \texttt{occupation}, the candidate of Figure~\ref{fig:candidates-a}, and releases its two histograms with Laplace noise of scale $2k/\epsilon_H=30$.
 At this scale the large bars of an explanation remain legible and the small ones are dominated by the noise (see Figure~\ref{fig:case-a2}).
 %, as the release shown in Figure~\ref{fig:case-a2}
 %in Section~\ref{sec:usecase-results} illustrates.
@@ -171,7 +171,7 @@ of the highest utility among its candidates, and the released set $E$ satisfies 
 \end{proposition}
 
 The proofs of both propositions appear in \ifpaper the full version~\cite{fullversion}\else \Cref{app:greedy,app:proof-utility}\fi.
-With $\gamma$ set by Eq.~\eqref{eq:gamma-rule}, $\eta<1+\ln(k/\beta)/\ln(\tau|\Attrs|)$, so every round is within about two units of score of its best candidate ($\eta<1.92$ at the default setting for $\beta=0.05$).
+With $\gamma$ set by Eq.~\eqref{eq:gamma-rule}, $\eta<1+\ln(k/\beta)/\ln(\tau|\Attrs|)$, so every round is within about two units of score of its best candidate ($\eta<1.92$ in the running example for $\beta=0.05$).
 The bound is a worst case, and Section~\ref{subsec:quality} reports the loss that we observe.
 
 \subsection{Sensitivity, Privacy and Cost}
@@ -200,12 +200,12 @@ Smoothed representativeness may change by more on a small view, but in the produ
 The condition $N\ge1/\alpha$ only excludes databases of fewer than $100$ tuples for our choice of $\alpha$.
 
 \paratitle{The role of the public bound $\bar N$.}
-Under the unbounded relation, neighboring databases have different sizes, so a noise scale of $4/|D|$ would differ between them, whereas a privacy guarantee compares one and the same mechanism on both.
+Under the unbounded relation, neighboring databases have different sizes, so a sensitivity of $4/|D|$ would differ between them, whereas a privacy guarantee compares one and the same mechanism on both.
 Algorithm~\ref{alg:main} therefore calibrates the view stage to $4/\bar N$, where $\bar N\ge1/\alpha$ is a public lower bound on the size of the database that is fixed before $D$ is read.
 This assumption is weaker than a public database size, as in the bounded model of differential privacy~\cite{DBLP:series/synthesis/2016Li}.
 A looser bound only adds noise to the view stage, but the guarantee does not cover databases with fewer than $\bar N$ tuples.
 
-\begin{theorem}[\sys{} is Differentially Private]
+\begin{theorem}[\sys{} is differentially private]
 \label{thm:framework-dp}
 Algorithm~\ref{alg:topk} satisfies $(\epsilon_S+\epsilon_H)$-differential privacy.
 Given a public bound $\bar N\ge1/\alpha$ that is fixed before $D$ is read, Algorithm~\ref{alg:main} satisfies $\epsilon$-differential privacy over the databases of size at least $\bar N$.
