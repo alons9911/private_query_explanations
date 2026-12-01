@@ -73,7 +73,7 @@ In round $i$, it scores a candidate $c=(p,A)$ by
 \end{equation}
 where $S_{i-1}$ is the set of explanations released in the first $i-1$ rounds, privately selects one candidate, and releases its two noisy histograms.
 The factor $\DivS$ is determined by what was already released, so it does not inflate the sensitivity.
-The split reduces the number of candidates from $|\views|\cdot|\Attrs|$ to $\tau\cdot|\Attrs|$, from $10{,}520$ to $150$ in the running example, and no score multiplies a view-level measure by a candidate-level one.
+The split reduces the number of candidates from $|\views|\cdot|\Attrs|$ to $\tau\cdot|\Attrs|$, from $11{,}440$ to $150$ in the running example, and no score multiplies a view-level measure by a candidate-level one.
 Its price is that the view stage ranks by usefulness, into which no interestingness score enters, so a view of moderate usefulness that hosts a very interesting explanation may be dropped. Section~\ref{subsec:quality} measures this loss.
 % We do not bound this loss analytically, and Section~\ref{subsec:quality} measures it.
 
@@ -135,10 +135,10 @@ The measure also imposes an upper bound of about $m/b$ on a useful $\gamma$ for 
 
 \begin{example}[The algorithms on the running example]
 \label{ex:trace}
-Consider the queries of Example~\ref{ex:intro} on the full Adult dataset, where $N=48{,}842$, $|\views|=1{,}052$ and $|\Attrs|=10$, and let $k=5$, $\lambda=\tfrac12$ and $\epsilon=1$.
+Consider the queries of Example~\ref{ex:intro} on the full Adult dataset, where $N=48{,}842$, $|\views|=1{,}144$ and $|\Attrs|=10$, and let $k=5$, $\lambda=\tfrac12$ and $\epsilon=1$.
 Each of the three steps receives a budget of $1/3$, and Eqs.~\eqref{eq:tau-rule} and~\eqref{eq:gamma-rule} give $\tau=15$ and $\gamma\approx150$.
 With $\bar N=N$, the view stage is calibrated to $4/\bar N\approx8\cdot10^{-5}$, so its Gumbel noise has scale $2\tau\Delta/\epsilon_P\approx0.007$.
-In one run, Algorithm~\ref{alg:main} retains $15$ of the $1{,}052$ views, among them the view $\texttt{education}=\texttt{Masters}$, which has a coverage of $0.068$ and a representativeness of $0.80$, and hence a usefulness of $0.054$, well above the noise.
+In one run, Algorithm~\ref{alg:main} retains $15$ of the $1{,}144$ views, among them the view $\texttt{education}=\texttt{Masters}$, which has a coverage of $0.068$ and a representativeness of $0.80$, and hence a usefulness of $0.054$, well above the noise.
 
 The first round of Algorithm~\ref{alg:topk} selects the Master's view with the attribute \texttt{occupation}, the candidate of Figure~\ref{fig:candidates}(a), and releases its two histograms with Laplace noise of scale $2k/\epsilon_H=30$.
 At this scale the large bars of an explanation remain legible and the small ones are dominated by the noise (see Figure~\ref{fig:case-a2}).
