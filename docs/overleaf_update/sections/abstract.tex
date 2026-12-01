@@ -9,9 +9,9 @@ We consider query refinement, which minimally modifies the selection predicates 
 Under DP, %the analyst cannot inspect the tuples, and 
 an explanation computed from exact statistics would itself reveal information about individuals.
 % We present \sys{}, the first framework to explain the difference between the outputs of two queries under DP.
-% An explanation is a pair of privately released histograms of one attribute over the two outputs within a view, a conjunctive region of the data.
-We present \sys{}, the first framework to explain the difference between the population of two aggregate queries under DP.
-An explanation is a pair of privately released histograms of one attribute over the two population within a view, a conjunctive region of the data.
+% An explanation is a pair of privateסly released histograms of one attribute over the two outputs within a view, a conjunctive region of the data.
+We present \sys{}, the first framework to explain the difference between the populations of two aggregate queries under DP.
+An explanation is a pair of privately released histograms of one attribute over the two populations within a view, a conjunctive region of the data.
 We adapt four measures of explanation quality, representativeness, coverage, interestingness and diversity, to this setting, with sensitivities controlled by a public smoothing constant or shrinking with the database size.
 \sys{} privately selects representative views that cover both populations, then diverse explanations whose distributions differ most, and releases their histograms with noise.
 On six datasets and $70$ query pairs, a release at $\epsilon=1$ keeps $89\%$ of the utility of its noise-free counterpart, and selecting views first more than doubles the coverage of the explanations compared to selecting explanations directly.
