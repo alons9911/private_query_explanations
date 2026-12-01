@@ -361,13 +361,13 @@ Attributes with hundreds of values, however, attract most of the explanations. O
 \subsection{Running Time}
 \label{subsec:scalability}
 
-Privacy adds no measurable running time, since \sys{} and \NonPrivPEEQ{} are within $1\%$ of each other on every pair and almost all of their time goes to the usefulness computation that they share (Figures~\ref{fig:scalability} and~\ref{fig:attrs-time}).
+Privacy adds no measurable running time, since \sys{} and \NonPrivPEEQ{} are within $1\%$ of each other on every pair and almost all of their time goes to the shared usefulness computation (Figures~\ref{fig:scalability} and~\ref{fig:attrs-time}).
 Figure~\ref{fig:scalability} shows three of the datasets, and the other three show the same trends (\ifpaper see the full version~\cite{fullversion}\else Figure~\ref{fig:scalability-all} in \Cref{app:exp-details}\fi).
 As Section~\ref{subsec:complexity-analysis} predicts, the time of \sys{} is linear in $N$ and $|\views|$ (median $R^2$ of $0.99$) and flat in $k$ and $|\Attrs|$.
 % TODO (Alon): the R^2 is from the notes of the preview run at the end of this file; please confirm it for the final run.
 At the defaults, \sys{} takes at most $0.6$\,s on 4 of the 6 datasets and $21$\,s on ACSIncome.
 \BatchPEEQ{} releases the same explanations about 7 times faster, which brings ACSIncome down to a few seconds.
-Where they finish, the exhaustive searches reach the same utility as greedy selection, as Proposition~\ref{prop:greedy-exact} predicts\ifpaper\else{} (Table~\ref{tab:quality-all})\fi, but they do not scale, and \ExhTopK{}, \ExhPEEQ{} and \ExhAll{} exceed the $30$-minute limit from $k=8$, $k=6$ and $k=3$, respectively.
+Where they finish, the exhaustive searches reach the same utility as greedy selection, as Proposition~\ref{prop:greedy-exact} predicts\ifpaper\else{} (Table~\ref{tab:quality-all})\fi, but they do not scale, and \ExhTopK{}, \ExhPEEQ{} and \ExhAll{} exceed the $30$-minute limit from $k=8$, $6$ and $3$, respectively.
 % Detailed numbers (preview run), left out of the text for space; the full run updates them.
 % ExhPEEQ (TopTauExhaustive, every candidate of the retained views; supplementary run results_toptau, 10 runs per point, the 40 pairs):
 % k = 4: 0.8-29 s per pair (median 2.8 s); k = 5: 31-181 s (median 133 s); over the limit from k = 6 on every pair. At k = 5 against tau:

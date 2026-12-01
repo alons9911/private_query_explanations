@@ -6,10 +6,10 @@ We next position it with respect to three lines of work.
 \paratitle{Explanations under differential privacy.}
 DPXPlain~\cite{TaoGMR22} explains the gap between two noisy group aggregates by privately selected predicates, and DPClustX~\cite{DPClustX} explains clusters by privately selected attributes and their noisy histograms.
 We follow their recipe of private selection over low-sensitivity scores and a noisy release.
-Different from both, \sys{} explains the difference between two query outputs that may overlap, be nested, or reach a region of the data from one side only, and its measures and their sensitivity analysis are designed for this comparison (see also Section~\ref{subsec:ext-contrast}).
+Unlike both, \sys{} explains the difference between two query outputs that may overlap, be nested, or reach a region of the data from one side only, and its measures and their sensitivity are designed for this comparison (see also Section~\ref{subsec:ext-contrast}).
 Private query systems~\cite{mcsherry2009,JNS18,JNHS20,GeHIM19} and private explanations of machine-learning models~\cite{PatelSZ22} do not explain query outputs.
 Private synthetic data~\cite{McKennaMSM22} is fitted to low-order marginals chosen in advance, whereas our histograms are higher-order marginals.
-Our smoothing follows private decision-tree induction~\cite{FriedmanSchuster10} and, unlike smooth sensitivity~\cite{NissimRS07} and propose-test-release~\cite{DworkLei09}, preserves pure $\epsilon$-differential privacy.
+Our smoothing follows private decision-tree induction~\cite{FriedmanSchuster10} and, unlike smooth sensitivity~\cite{NissimRS07} and propose-test-release~\cite{DworkLei09}, preserves pure $\epsilon$-DP.
 
 
 
