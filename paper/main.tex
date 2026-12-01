@@ -279,6 +279,7 @@
 \ifpaper\else
 \balance\clearpage\nobalance  % balance the last page of references before the appendix
 \appendix
+\setlength{\emergencystretch}{1.5em}  % lets TeX loosen a line of the appendix instead of letting it stick out
 \input{sections/appendix}
 \clearpage  % flush the appendix floats before the final page is balanced
 \fi
