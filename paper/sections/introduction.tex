@@ -2,7 +2,7 @@
 \label{sec:introduction}
 
 Organizations increasingly analyze data about people, such as census, medical and financial records, under differential privacy (DP)~\cite{DMNS2006,TheAlgFoundDP2014}, which guarantees that what is released changes only slightly when the record of any one person is added to or removed from the database.
-The U.S.\ Census Bureau adopted DP for the 2020 Census~\cite{Abowd18}, \added{and private query systems answer and explore aggregate SQL queries under it~\cite{mcsherry2009,JNS18,JNHS20,GeHIM19}.}
+The U.S.\ Census Bureau adopted DP for the 2020 Census~\cite{Abowd18}, and private query systems answer and explore aggregate SQL queries under it~\cite{mcsherry2009,JNS18,JNHS20,GeHIM19}.
 The guarantee comes at a price for the analyst, who receives noisy aggregates and can no longer inspect the data to understand an answer, which has motivated explanations that are themselves released under DP~\cite{TaoGMR22,DPClustX}.
 
 
@@ -10,22 +10,22 @@ The guarantee comes at a price for the analyst, who receives noisy aggregates an
 
 
 
-In this paper, we study private explanations in the context of \emph{query refinement}, which adjusts a query by minimally modifying its selection predicates so that its \added{\emph{output}, the set of tuples it returns,} satisfies a given set of constraints~\cite{LMSJ23,SSAD22,CSSM24,MLJ22,HacohenMS25,CampbellSM24}.
+In this paper, we study private explanations in the context of \emph{query refinement}, which adjusts a query by minimally modifying its selection predicates so that its \emph{output}, the set of tuples it returns, satisfies a given set of constraints~\cite{LMSJ23,SSAD22,CSSM24,MLJ22,HacohenMS25,CampbellSM24}.
 % For example, when a query selects the candidates for interviews, scholarships or loans, or the population of a study, its output is often required to represent demographic groups adequately~\cite{SYJ18,AsudehJJ19,ICDE23,barocas-hardt-narayanan}.
-For example, when a query \added{selects} the candidates for interviews, scholarships or loans, or the population of a study, \added{its output} is often required to represent demographic groups adequately~\cite{SYJ18,AsudehJJ19,ICDE23,barocas-hardt-narayanan}.
+For example, when a query selects the candidates for interviews, scholarships or loans, or the population of a study, its output is often required to represent demographic groups adequately~\cite{SYJ18,AsudehJJ19,ICDE23,barocas-hardt-narayanan}.
 % Queries over data about people are often required to return an output with a prescribed composition.
 % Early work relaxed queries that return too few answers and refined them to meet cardinality constraints~\cite{chu1994structured,muslea2005online,KoudasLTV06,MK09}, and why-not questions ask how to change a query so that missing answers appear~\cite{CJ09,tran2010conquer, CMR23}.
 % More recently, the constraints express diversity and fairness: when a query selects the candidates for interviews, scholarships or loans, or the population of a study, its output is expected to represent demographic groups adequately~\cite{SYJ18,AsudehJJ19,ICDE23,barocas-hardt-narayanan}, and refinement systems minimally modify the selection predicates of the query until it does~\cite{LMSJ23,ERICA,SSAD22,CSSM24,MLJ22,HacohenMS25, CampbellSM24}.
 % The analyst then continues with the refined query instead of the original.
 % Although the change to the query is minimal, the refined query may select a substantially different population, so a conclusion drawn from its output may reflect who is selected rather than a real effect.
-\added{Under DP, the analyst cannot see the output itself, and instead receives noisy aggregates over it. We therefore consider aggregate queries whose selection predicate is refined, and call the value they compute over the output their \emph{result}.}
-Although the change to the query is minimal, the refined query may \added{select} a substantially different population, so a conclusion drawn from its \added{result} may reflect who is \added{counted} rather than a real effect.
+Under DP, the analyst cannot see the output itself, and instead receives noisy aggregates over it. We therefore consider aggregate queries whose selection predicate is refined, and call the value they compute over the output their \emph{result}.
+Although the change to the query is minimal, the refined query may select a substantially different population, so a conclusion drawn from its result may reflect who is counted rather than a real effect.
 % Refinement systems return only the refined query, and under DP the analyst cannot inspect the tuples, which leads to our question.
 % % \emph{How does the population selected by the refined query differ from the original one, and how can we explain this difference without exposing individuals?}
 % \emph{\added{How does the population behind the result of the refined query differ from that of the original query}, and how can we explain this difference without exposing individuals?}
 % \yuval{start the running example here?}
 Refinement systems return only the refined query, which leads to our question.
-\emph{\added{How does the output of the refined query differ from that of the original query}, and how can we explain this difference without exposing individuals?}
+\emph{How does the output of the refined query differ from that of the original query, and how can we explain this difference without exposing individuals?}
 
 \begin{figure}[t]
 \centering
@@ -90,8 +90,8 @@ On the records of Figure~\ref{fig:intro-records}, $Q_1$ selects tuples $1$, $2$ 
 % NOTE: the counts and percentages below are those of pair A2 in
 % Section~\ref{sec:usecase-results}; keep the two in sync.
 On the full dataset, the two changed conditions remove $2{,}181$ of the $3{,}055$ people selected by $Q_1$, all of them Bachelor's degree holders, and add $1{,}579$ Master's degree holders who work $30$ to $49$ hours a week, so that only $874$ people are selected by both queries.
-Figure~\ref{fig:candidates} shows two differences that neither the queries nor their aggregate values reveal\added{, in the form in which our framework releases them}. Among Master's degree holders, the occupational mix shifts towards professional-specialty roles (\added{Figure~\ref{fig:candidates-a}}), and the Bachelor's degree holders are removed altogether (\added{Figure~\ref{fig:candidates-b}}).
-\added{The histograms are released with noise, because exact histograms can disclose information about the few people in a small region.}% of the database.}
+Figure~\ref{fig:candidates} shows two differences that neither the queries nor their aggregate values reveal, in the form in which our framework releases them. Among Master's degree holders, the occupational mix shifts towards professional-specialty roles (Figure~\ref{fig:candidates-a}), and the Bachelor's degree holders are removed altogether (Figure~\ref{fig:candidates-b}).
+The histograms are released with noise, because exact histograms can disclose information about the few people in a small region.% of the database.}
 \end{example}
 % Placed here so that the float lands at the top of page 2, next to Example~\ref{ex:intro}.
 \begin{figure}[t]
@@ -100,22 +100,22 @@ Figure~\ref{fig:candidates} shows two differences that neither the queries nor t
 \includegraphics[width=\linewidth]{figures/candidates.pdf}%
 \begin{subfigure}{0pt}\phantomsubcaption\label{fig:candidates-a}\end{subfigure}%
 \begin{subfigure}{0pt}\phantomsubcaption\label{fig:candidates-b}\end{subfigure}
-\caption{The outputs of $Q_1$ and $Q_2$ of Example~\ref{ex:intro} by \texttt{occupation} on the full Adult dataset, among (a)~Master's degree holders, whom both queries select, and (b)~Bachelor's degree holders, whom only $Q_1$ selects. \added{Bars are the histograms that \sys{} releases (Laplace noise of scale $30$ per bar), and ticks are the real values.}}
+\caption{The outputs of $Q_1$ and $Q_2$ of Example~\ref{ex:intro} by \texttt{occupation} on the full Adult dataset, among (a)~Master's degree holders, whom both queries select, and (b)~Bachelor's degree holders, whom only $Q_1$ selects. Bars are the histograms that \sys{} releases (Laplace noise of scale $30$ per bar), and ticks are the real values.}
 \label{fig:candidates}
 \end{figure}
 % (addressed) \ag{Alon: please regenerate Figure~\ref{fig:candidates} as a compact single-column vector figure that shows the noisy histograms that \sys{} releases instead of the exact counts, and update the last sentence of its caption accordingly.}
 % Previous version (figure*, exact counts): \includegraphics[width=\linewidth]{figures/candidates.png}; caption ended "Counts are exact, and \sys{} releases such pairs of histograms with noise." 
 
-To our knowledge, no prior work has focused on explaining how the outputs of two \added{aggregate} queries differ under DP.
-DPXPlain~\cite{TaoGMR22} explains why the aggregate value of one group exceeds that of another\added{, not how the two groups differ}, DPClustX~\cite{DPClustX} characterizes the clusters produced by a clustering algorithm, \added{and non-private explanation methods require access to the exact data (Section~\ref{sec:related}).}
+To our knowledge, no prior work has focused on explaining how the outputs of two aggregate queries differ under DP.
+DPXPlain~\cite{TaoGMR22} explains why the aggregate value of one group exceeds that of another, not how the two groups differ, DPClustX~\cite{DPClustX} characterizes the clusters produced by a clustering algorithm, and non-private explanation methods require access to the exact data (Section~\ref{sec:related}).
 The problem raises three challenges.
 First, much of the change may lie in regions of the data that only one output reaches, such as the Bachelor's degree holders in Example~\ref{ex:intro}.
 There, the measures used in prior work break down, since a distance between the distributions of an attribute in the two outputs~\cite{SeeDB,FEDEX} is undefined and a support that counts only tuples of both outputs is zero.
 % First, much of the change may lie in regions of the data that only one output reaches, for instance a group that the refinement removes from the output altogether, and the measures used in prior work break down there: a distance between the distributions of an attribute in the two outputs~\cite{SeeDB,FEDEX} is undefined, and a support that counts only tuples of both outputs is zero.
 Second, these measures are ratios over the sizes of the groups being compared, which can be small.
-A single tuple can then move them by about half of their range however large the database is, \added{which forces a private mechanism to add noise of the same order.}
+A single tuple can then move them by about half of their range however large the database is, which forces a private mechanism to add noise of the same order.
 % ; a private selection mechanism calibrates its noise to this worst case, which limits its ability to separate good candidates from poor ones.
-Third, explanation frameworks typically combine several quality criteria as a product, whose sensitivity depends on the values of its factors as well as on how much each can change\added{, so the noise must be calibrated to the largest value a factor can take}.
+Third, explanation frameworks typically combine several quality criteria as a product, whose sensitivity depends on the values of its factors as well as on how much each can change, so the noise must be calibrated to the largest value a factor can take.
 
 
 % and such a combination is costly under DP, since a product's sensitivity depends on the values of its factors, not only on how much each can change.
@@ -124,17 +124,17 @@ Third, explanation frameworks typically combine several quality criteria as a pr
 We present \sys{}, a framework for explaining the difference between two query outputs under $\epsilon$-DP.
 A trusted server holds the database, receives both queries, and releases only the explanations (Figure~\ref{fig:framework}).
 An explanation consists of a \emph{view}, a conjunction of a few conditions that selects a region of the database, and an attribute.
-It is released as the two noisy histograms of the attribute over the two outputs restricted to the view, so it says where the outputs differ and in what respect,  \added{even} when only one of them reaches the view.
+It is released as the two noisy histograms of the attribute over the two outputs restricted to the view, so it says where the outputs differ and in what respect,  even when only one of them reaches the view.
 % also when only one of them reaches the view.
 %To rank candidate explanations, we adapt four criteria from the explanation literature, interestingness, representativeness, coverage and diversity, to a pair of outputs, and smooth them so that their sensitivity is low.
 %\sys{} then selects in two private stages: it first retains a small set of views by representativeness and coverage, which do not depend on the attribute, and then selects explanations from the retained views by interestingness, discounting attributes that were already used, and releases their histograms with Laplace noise.
-\added{To address the three challenges, \sys{} (1) scores each bin of a histogram relative to the population of its view, which is defined even then, (2) smooths its scores with public constants so that a single tuple changes them little, and (3) selects views and explanations in two stages so that no score multiplies a measure of a view by a measure of a candidate.}
+To address the three challenges, \sys{} (1) scores each bin of a histogram relative to the population of its view, which is defined even then, (2) smooths its scores with public constants so that a single tuple changes them little, and (3) selects views and explanations in two stages so that no score multiplies a measure of a view by a measure of a candidate.
 \sys{} explains how the output behind a query result changes, not how much each change contributes to the result.
 % \added{To address the three challenges, \sys{} scores each bin of a histogram relative to the population of its view, which is defined also when only one output reaches the view, smooths its scores with public constants so that a single tuple changes them little, and selects views and explanations in two stages so that no score multiplies a measure of a view by a measure of a candidate.
 % \sys{} thus explains how the population behind a query result changes, and not how much each change contributes to the result.}
 % Removed (the example now ends on the released histograms of Figure~\ref{fig:candidates}): For the queries of Example~\ref{ex:intro}, Figure~\ref{fig:case-a2} in Section~\ref{sec:usecase-results} shows \added{two} explanations of one release at $\epsilon=1$, including the occupational shift of Figure~\ref{fig:candidates}(a).
 % Although we focus on refinement, \sys{} applies to any two selection queries over the same database.
-Although we focus on refinement, \sys{} applies to any two \added{aggregate} queries over the same database\added{, since it depends only on their selection predicates}.
+Although we focus on refinement, \sys{} applies to any two aggregate queries over the same database, since it depends only on their selection predicates.
 
 % \begin{example}[Refinement on the Adult dataset]
 % % \label{ex:intro}
@@ -192,18 +192,17 @@ Although we focus on refinement, \sys{} applies to any two \added{aggregate} que
 
 \paragraph{Contributions.}
 \begin{itemize}[leftmargin=*]
-\item We formalize the problem of explaining the difference between the outputs of a query and its refinement \added{under DP} (Section~\ref{subsec:private-query-difference-setting}).
-\item We adapt four criteria from the explanation literature \added{(representativeness, coverage, interestingness and diversity)} to a pair of outputs. We show that their classical forms have a sensitivity that does not decrease with the size of the database, and give smoothed forms whose sensitivity is \added{bounded by a public smoothing constant for a candidate and decreases as $O(1/N)$ with the database size $N$ for a view} (Sections~\ref{sec:explanation-quality} and~\ref{subsec:dp-proof}).
+\item We formalize the problem of explaining the difference between the outputs of a query and its refinement under DP (Section~\ref{subsec:private-query-difference-setting}).
+\item We adapt four criteria from the explanation literature (representativeness, coverage, interestingness and diversity) to a pair of outputs. We show that their classical forms have a sensitivity that does not decrease with the size of the database, and give smoothed forms whose sensitivity is bounded by a public smoothing constant for a candidate and decreases as $O(1/N)$ with the database size $N$ for a view (Sections~\ref{sec:explanation-quality} and~\ref{subsec:dp-proof}).
 % \item We adapt four criteria from the explanation literature, interestingness, representativeness, coverage and diversity, to a pair of outputs. We show that their classical forms have a sensitivity that does not decrease with the size of the database, and give smoothed forms of sensitivity $1/(1+\gamma)$ for a candidate and at most $4/N$ for a view (Sections~\ref{sec:explanation-quality} and~\ref{subsec:dp-proof}).
 % \item We define measures of explanation quality for a pair of outputs, show that the forms used in prior work have a global sensitivity that does not decrease with the size of the database, and give smoothed forms whose sensitivity is $1/(1+\gamma)$ for the interestingness of a candidate and at most $4/N$ for the score of a view (Sections~\ref{sec:explanation-quality} and~\ref{subsec:dp-proof}).
-\item We present a two-stage algorithm that first retains a few views by representativeness and coverage, then selects diverse explanations from them by interestingness, and releases their histograms with Laplace noise (Section~\ref{sec:solution}). It satisfies $\epsilon$-DP for databases \added{above a public minimum size}, and without noise its second stage is optimal over the retained candidates.
+\item We present a two-stage algorithm that first retains a few views by representativeness and coverage, then selects diverse explanations from them by interestingness, and releases their histograms with Laplace noise (Section~\ref{sec:solution}). It satisfies $\epsilon$-DP for databases above a public minimum size, and without noise its second stage is optimal over the retained candidates.
 % It satisfies $\epsilon$-DP for databases of at least a public size $\bar N$, and without noise its second stage is optimal over the retained candidates.
 % \item We present a two-stage algorithm that selects views, then explanations, and releases noisy histograms (Section~\ref{sec:solution}). It satisfies $\epsilon$-DP on databases of at least a public size $\bar N$ and derives its parameters from public quantities; without noise, its second stage is optimal for the set-level objective over the retained candidates.
 % NOTE: numbers from Section~\ref{subsec:quality}; update after the experiments are rerun.
 % \item We discuss two extensions of the model (Section~\ref{sec:extension}): contrasts between the groups of a group-by query~\cite{TaoGMR22} and consistent query answering~\cite{arenas1999,bertossi2011}, where the second output is not a selection.
-\item \added{We show that the analysis tightens for group contrasts of a group-by query~\cite{TaoGMR22}, whose outputs are disjoint (Section~\ref{sec:extension}).}
-% \item \added{We show that the analysis tightens for contrasts between the groups of a group-by query~\cite{TaoGMR22}, whose outputs are disjoint (Section~\ref{sec:extension}).}
-\item \added{We evaluate \sys{} on 6 datasets, $36$ query refinements and $34$ contrasts between groups (Section~\ref{sec:experiments}). At $\epsilon=1$, \sys{} keeps $89\%$ of the utility of its noise-free counterpart, and its view stage doubles the coverage of the explanations at no measurable cost in running time.}
+\item We extend \sys{} to contrasts between groups, such as men and women~\cite{TaoGMR22}, whose disjoint outputs need less noise (Section~\ref{sec:extension}).
+\item We evaluate \sys{} on 6 datasets and $70$ query pairs ($36$ query refinements and $34$ contrasts between groups) (Section~\ref{sec:experiments}). At $\epsilon=1$, \sys{} keeps $89\%$ of the utility of its noise-free counterpart, and its view stage doubles the coverage of the explanations at no measurable cost in running time.
 % \alon{addressed} \ag{Alon: align this item with the reframed Section~\ref{sec:experiments}, which reports $86\%$ of the utility of \NonPrivPEEQ{} as the cost of privacy and $72\%$ of \NonPrivOpt{} with twice the coverage as the cost of the view stage.}
 % Previous version: \item We evaluate \sys{} on six datasets and $44$ query pairs (Section~\ref{sec:experiments}). At $\epsilon=1$ it reaches $0.91$--$0.96$ of the best non-private selection over the same candidate views on three of the datasets and, for pairs of selection queries, agrees with it on $72$--$87\%$ of the explained attributes; small differences and small databases remain harder.
 % (addressed) \ag{Alon: please align this item with Section~\ref{sec:experiments}, which now reports $60\%$ of the best non-private selection averaged over the pairs, remove the $17$ contrast pairs from the counts since there will be no contrast experiments, and note that ``where the second output is not a selection'' in the previous item applies only to consistent query answering.}

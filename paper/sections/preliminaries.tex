@@ -25,21 +25,21 @@ $P_{T,A}(v) = H_{T,A}(v)/|T|$.
 
 \paragraph{Queries.}
 % We consider queries that select tuples of $D$ by a Boolean predicate and possibly aggregate them,
-We consider \added{aggregate queries of the form}
+We consider aggregate queries of the form
 \[
 \texttt{SELECT } agg(A)
 \texttt{ FROM } D
 \texttt{ WHERE } \varphi ,
 \]
-where $agg \in \{\texttt{COUNT},\texttt{SUM},\texttt{AVG}\}$ and $\varphi$\added{, the \emph{selection predicate},} is a Boolean combination of \emph{atomic conditions}, which are comparisons such as $A \leq c$ or $A \geq c$, equalities $A = v$, and set memberships $A \in S$.
+where $agg \in \{\texttt{COUNT},\texttt{SUM},\texttt{AVG}\}$ and $\varphi$, the \emph{selection predicate}, is a Boolean combination of \emph{atomic conditions}, which are comparisons such as $A \leq c$ or $A \geq c$, equalities $A = v$, and set memberships $A \in S$.
 % Our explanations describe the \emph{population} that a query selects rather than the scalar that it may return, since it is the population whose composition changes when a query is refined.
 % We therefore identify a query $Q$ with its selection and write
-\added{The query computes its \emph{result} over the population of tuples that satisfy $\varphi$, which we call its \emph{output} and write}
+The query computes its \emph{result} over the population of tuples that satisfy $\varphi$, which we call its \emph{output} and write
 \[
 Q(D) \;=\; \sigma_{\varphi}(D) \;=\; \{t \in D \mid \varphi(t)=\texttt{true}\} .
 \]
 % for the \emph{output} of $Q$ on $D$.
-\added{Our explanations describe the output and not the result, since it is the population whose composition changes when a query is refined.}
+Our explanations describe the output and not the result, since it is the population whose composition changes when a query is refined.
 
 \paragraph{Views.}
 Explanation frameworks commonly localize a change to a subpopulation that is defined by a predicate~\cite{FEDEX,TaoGMR22,wu2013}, and so do we.
@@ -49,7 +49,7 @@ It is also given two public sets of attributes, which may overlap. These are the
 % The two sets are chosen independently and may overlap or coincide, as they do in our experiments; 
 An attribute that a view predicate constrains is used neither as an explanation attribute nor as a reference attribute for that view.
 
-\added{Outputs} and views are both selections over $D$, so evaluating a query inside a view amounts to intersecting the two:
+Outputs and views are both selections over $D$, so evaluating a query inside a view amounts to intersecting the two:
 \begin{equation}
 Q(p(D)) \;=\; \sigma_{\varphi\wedge p}(D) \;=\; Q(D)\cap p(D)\;\subseteq\; p(D).
 \label{eq:view-restriction}

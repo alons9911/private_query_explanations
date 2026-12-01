@@ -65,7 +65,7 @@ The upper end of the interval gives a bound that the sensitivity analysis uses, 
 \label{cor:rep-upper}
 For every view predicate $p$ with $m=|\pD|$,
 \begin{equation}
-\Rep_{\gamma_R}(p,D\added{,\mathcal{A}_R})\;\le\;1-\frac{\gamma_R}{2(m+\gamma_R)} .
+\Rep_{\gamma_R}(p,D,\mathcal{A}_R)\;\le\;1-\frac{\gamma_R}{2(m+\gamma_R)} .
 \label{eq:rep-upper}
 \end{equation}
 For $\gamma_R=\alpha N$, the right-hand side is at most $\frac{2+\alpha}{2(1+\alpha)}<1$, with equality when the view is the whole database.
@@ -128,7 +128,7 @@ Equality holds at $o_1=o_2=m=N$, that is when the view is the whole database and
 \begin{proof}
 Let $w_j=\lambda^{\,j-1}$. We prove (1)~that the score of Line~5 is the marginal gain of its candidate in $F_w$, and (2)~that the greedy algorithm maximises $F_w$ over the subsets of $\mathcal{E}'$ of size $k$, for every non-increasing $w$.
 
-(1) In a given round all candidates carrying an attribute $A$ share the factor $\added{\DivS(A,\mathcal{E}_{\mathrm{out}})}$, and every round selects a candidate of the highest score, so whenever a round selects from that group it selects the member of largest $\HD_\gamma$; after $c$ selections from $A$ the members taken are therefore its $c$ highest-scoring ones.
+(1) In a given round all candidates carrying an attribute $A$ share the factor $\DivS(A,\mathcal{E}_{\mathrm{out}})$, and every round selects a candidate of the highest score, so whenever a round selects from that group it selects the member of largest $\HD_\gamma$; after $c$ selections from $A$ the members taken are therefore its $c$ highest-scoring ones.
 Every remaining candidate of $A$ thus scores no higher than any already taken, so adding it places it at rank $c+1$ of its group and leaves the ranks of the existing members unchanged.
 The group term of Eq.~\eqref{eq:set-objective} gains exactly $w_{c+1}h=\lambda^{c}h$, which is the score of Line~5, and no other group term changes.
 
@@ -427,7 +427,7 @@ The pair $(H^1,H^2)$ has $L_1$-sensitivity at most $2$, and the difference $H^1-
 \end{lemma}
 
 \begin{proof}
-Since \added{the outputs of} $Q_1$ and $Q_2$ are selections, one added tuple joins at most one bin of $A$, and it may be selected by both queries, by one of them, or by neither.
+Since the outputs of $Q_1$ and $Q_2$ are selections, one added tuple joins at most one bin of $A$, and it may be selected by both queries, by one of them, or by neither.
 It therefore changes each of the two histograms in at most one coordinate and by at most $1$, which gives $2$ for the pair.
 For the difference, the affected coordinate changes by $d_1-d_2$ with $d_1,d_2\in\{0,1\}$, so by at most $1$, and all other coordinates are unchanged.
 \end{proof}
@@ -573,7 +573,7 @@ The question is then the pair of queries $Q_1$ and $Q_2$ that compute the same a
 
 \begin{example}
 \label{ex:contrast}
-DPXPlain's default question on its extract of the Current Population Survey asks why men have a higher average total income (\texttt{INCTOT}) than women; $Q_1$ \added{computes this average over} the men and $Q_2$ \added{over} the women.
+DPXPlain's default question on its extract of the Current Population Survey asks why men have a higher average total income (\texttt{INCTOT}) than women; $Q_1$ computes this average over the men and $Q_2$ over the women.
 An explanation for this pair is, for instance, a view on a range of low incomes together with an attribute such as the employment status, whose two histograms show how the men and the women in this range differ in number and in employment.
 \end{example}
 
@@ -588,7 +588,7 @@ Because of the noise, the observed order of the two values may not hold in the d
 
 \paragraph{Other questions.}
 % A comparison of a group with all the others is the pair $Q_1=\sigma_{\varphi\wedge A_{gb}=g_1}$ and $Q_2=\sigma_{\varphi\wedge A_{gb}\neq g_1}$, whose conditions are again mutually exclusive, so Proposition~\ref{prop:contrast-sensitivity} applies to it as well.
-A comparison of a group with all the others is the pair \added{of queries whose outputs are} $\sigma_{\varphi\wedge A_{gb}=g_1}(D)$ and $\sigma_{\varphi\wedge A_{gb}\neq g_1}(D)$, whose \added{selection predicates} are again mutually exclusive, so Proposition~\ref{prop:contrast-sensitivity} applies to it as well.
+A comparison of a group with all the others is the pair of queries whose outputs are $\sigma_{\varphi\wedge A_{gb}=g_1}(D)$ and $\sigma_{\varphi\wedge A_{gb}\neq g_1}(D)$, whose selection predicates are again mutually exclusive, so Proposition~\ref{prop:contrast-sensitivity} applies to it as well.
 
 \paragraph{Reading aggregate values from a release.}
 The released histograms relate an explanation to the aggregate by post-processing, at no privacy cost. The bars of a group in a view sum to an estimate of its \texttt{COUNT} in the view, and when the attribute of the candidate is $A_{agg}$, its histogram gives estimates of the \texttt{SUM} and the \texttt{AVG} of the group in the view, exactly up to the noise if $A_{agg}$ is categorical and up to the width of the buckets otherwise.
@@ -600,7 +600,7 @@ An \texttt{AVG} question concerns instead the \emph{shares} of the two groups th
 Normalising each histogram by the size of its group would bring back the ratios of Proposition~\ref{prop:sensitivity-itemized}.
 A remedy that keeps the sensitivity low is to name the larger group $Q_1$ and to weight the counts of $Q_2$ by a public constant $\rho\ge1$ that approximates $|Q_1(D)|/|Q_2(D)|$, for example the ratio of the noisy group counts when these were released.
 The numerator of every bin in Eq.~\eqref{eq:hd-definition} becomes $|\hist{\Qone(\pD)}{A}(v)-\rho\,\hist{\Qtwo(\pD)}{A}(v)|$, which for an exact $\rho$ is $|Q_1(D)|$ times the difference between the shares of the two groups that fall in the bin.
-The sensitivity of the resulting score is at most $\rho/(1+\gamma)$, for any two \added{aggregate} queries.
+The sensitivity of the resulting score is at most $\rho/(1+\gamma)$, for any two aggregate queries.
 Indeed, in the notation of the proof of Lemma~\ref{lem:hd-sensitivity}, the numerators are now $x=|q_1-\rho q_2|$ and $x'=|q_1'-\rho q_2'|$, so that $0\le x\le\rho n$ and $|x'-x|\le|\delta_1-\rho\delta_2|\le\rho$.
 The two chains of that proof become
 \[
@@ -667,14 +667,14 @@ MEPS~\cite{meps-hc181} holds the $35{,}427$ respondents of the 2015 Medical Expe
 Missing and out-of-domain values are mapped to dedicated bins, and Table~\ref{tab:attributes} lists the attributes of every dataset.
 
 \paratitle{Query pairs.}
-\added{The experiments use $36$ refinements and $34$ contrasts between groups (Tables~\ref{tab:pairs} and~\ref{tab:pairs-contrasts}), and every query of a dataset computes the average of the same outcome attribute.}
-\added{Among the refinements, the} 10 pairs on ACSIncome~\cite{LMSJ23} use the \added{selection predicates}, constraints and minimal refinements of the Erica experiments\added{, whose queries do not aggregate, with the average income as their aggregate}.
-For the other $26$ \added{refinements}, a base query has at most two conditions and an output of at least $1{,}500$ tuples, and a constraint asks for a minimum share of a group that lies between its share in the base query and its share in the data.
+The experiments use $36$ refinements and $34$ contrasts between groups (Tables~\ref{tab:pairs} and~\ref{tab:pairs-contrasts}), and every query of a dataset computes the average of the same outcome attribute.
+Among the refinements, the 10 pairs on ACSIncome~\cite{LMSJ23} use the selection predicates, constraints and minimal refinements of the Erica experiments, whose queries do not aggregate, with the average income as their aggregate.
+For the other $26$ refinements, a base query has at most two conditions and an output of at least $1{,}500$ tuples, and a constraint asks for a minimum share of a group that lies between its share in the base query and its share in the data.
 The refined query is a minimal refinement in the sense of Erica, so no other refinement that satisfies the constraint is closer to $Q_1$ in every condition, and we compute it with our implementation of Erica's search.
-\added{In a contrast, $Q_1$ and $Q_2$ select two groups defined by one attribute, such as men and women, so their outputs are disjoint.
+In a contrast, $Q_1$ and $Q_2$ select two groups defined by one attribute, such as men and women, so their outputs are disjoint.
 The $15$ contrasts on ACSIncome pose the group comparisons of DPXPlain~\cite{TaoGMR22} with the attributes of ACSIncome, and the $19$ on the other datasets compare groups in the same way.
 The attribute that defines the groups is excluded from the views and from $\Attrs$, together with the attributes that the schema declares to determine it or to be derived from it (\texttt{relationship} for \texttt{gender} and \texttt{maritalStatus} in Adult, \texttt{RELP} and \texttt{MAR} for each other in ACSIncome, and the exemptions for marital status and children in Tax).
-Otherwise such an attribute would restate the definition of the groups and take over the explanations of the contrast.}
+Otherwise such an attribute would restate the definition of the groups and take over the explanations of the contrast.
 % Healthcare, out of the experiments (2026-11-29):
 % We measure quality only when both outputs hold more than $1{,}000$ tuples.
 % Below that size neither stage can work, since on Healthcare a refinement changes at most $26$ tuples, so every candidate scores $\HD_\gamma\le26/\gamma\approx0.18$, far below the resolution of about one unit that the selection achieves (Eq.~\eqref{eq:gamma-rule}).
@@ -691,15 +691,15 @@ Otherwise such an attribute would restate the definition of the groups and take 
 % In each run all methods run one after the other on the same machine, and each machine runs four single-process jobs at a time.
 % A point that reaches the limit of $30$ minutes is run three times, and \ExhAll{} runs only when the rate of its first block of sets shows that it can finish within the limit.
 
-\added{\paratitle{Timing protocol.}
+\paratitle{Timing protocol.}
 A running time covers the statistics, the selection and the release, after the data is loaded and the two queries are evaluated.
 In each run all methods run one after the other on the same machine, and each machine runs four single-process jobs at a time.
-A point that reaches the limit of $30$ minutes is run three times, and \ExhAll{} runs only when the rate of its first block of sets shows that it can finish within the limit.}
+A point that reaches the limit of $30$ minutes is run three times, and \ExhAll{} runs only when the rate of its first block of sets shows that it can finish within the limit.
 
 \paratitle{Accuracy of the view stage.}
 We run the view stage alone with $\epsilon_P$ from $0.01$ to $10$ and measure the fraction of the $\tau$ retained views that belong to the exact top-$\tau$ by usefulness (Figure~\ref{fig:view-stage}).
 % At the default $\epsilon_P=1/3$ this overlap is $0.83$ to $0.95$ on every dataset but MEPS, where it is $0.72$.
-At the default $\epsilon_P=1/3$ this overlap is \added{between $0.84$ on MEPS and $0.96$ on ACSIncome and Tax}.
+At the default $\epsilon_P=1/3$ this overlap is between $0.84$ on MEPS and $0.96$ on ACSIncome and Tax.
 This is because the noise of the view stage scales with the sensitivity $4/\bar N$ for every pair of a dataset, whereas usefulness shrinks with the outputs, so the views of a pair with small outputs are harder to tell apart.
 
 \begin{figure}[t]
@@ -709,10 +709,10 @@ This is because the noise of the view stage scales with the sensitivity $4/\bar 
 \label{fig:view-stage}
 \end{figure}
 
-\added{\paratitle{Budget split.}
+\paratitle{Budget split.}
 Figure~\ref{fig:split} varies the share of the budget that goes to the view stage.
 % The equal split is as good as any split that we tried, and only view-stage shares of $10\%$ or less lower the ApproxRatio, to $0.57$ at $10\%$ and $0.50$ at $5\%$ against $0.63$ at the default, because the view stage then retains fewer of the exact top-$\tau$ views (Figure~\ref{fig:view-stage}).
-The equal split is as good as any split that we tried, and only view-stage shares of $10\%$ or less lower the ApproxRatio, to $0.64$ at $10\%$ and $0.61$ at $5\%$ against $0.67$ at the default, because the view stage then retains fewer of the exact top-$\tau$ views (Figure~\ref{fig:view-stage}).}
+The equal split is as good as any split that we tried, and only view-stage shares of $10\%$ or less lower the ApproxRatio, to $0.64$ at $10\%$ and $0.61$ at $5\%$ against $0.67$ at the default, because the view stage then retains fewer of the exact top-$\tau$ views (Figure~\ref{fig:view-stage}).
 
 \begin{figure}[t]
 \centering
@@ -721,13 +721,13 @@ The equal split is as good as any split that we tried, and only view-stage share
 \label{fig:split}
 \end{figure}
 
-\added{\paratitle{Smoothing of representativeness.}
+\paratitle{Smoothing of representativeness.}
 We rerun \sys{} at the defaults with $\gamma_R=\alpha N$ for $\alpha\in\{0.001,0.003,0.01,0.03,0.1,1\}$, with $40$ runs per pair and value, on the $36$ refinements and the $34$ contrasts between groups (Figure~\ref{fig:alpha}).
 For $\alpha$ from $0.001$ to $0.03$, the ApproxRatio of every dataset stays within $0.03$ of its value at the default $\alpha=0.01$ (Figure~\ref{fig:alpha-ratio}).
 Larger values lower it on ACSIncome, from $0.62$ to $0.57$ at $\alpha=0.1$, and on Tax at $\alpha=1$, from $0.52$ to $0.47$.
 The views that \sys{} explains stay as large and as representative.
 Their coverage stays at $0.25$, and their representativeness at the default smoothing, $\Rep_{N/100}$, at $0.91$ (Figures~\ref{fig:alpha-cov} and~\ref{fig:alpha-rep}).
-With the smoothing of the run, $\Rep_{\alpha N}$ falls to $0.62$ at $\alpha=1$, because a larger $\gamma_R$ moves every score towards the neutral value $\tfrac12$ (Proposition~\ref{prop:rep-range}).}
+With the smoothing of the run, $\Rep_{\alpha N}$ falls to $0.62$ at $\alpha=1$, because a larger $\gamma_R$ moves every score towards the neutral value $\tfrac12$ (Proposition~\ref{prop:rep-range}).
 
 \begin{figure*}[t]
 \centering
@@ -750,8 +750,8 @@ With the smoothing of the run, $\Rep_{\alpha N}$ falls to $0.62$ at $\alpha=1$, 
 \label{fig:alpha}
 \end{figure*}
 
-\added{\paratitle{Running time on all datasets.}
-Figure~\ref{fig:scalability-all} repeats Figure~\ref{fig:scalability} for all six datasets.}
+\paratitle{Running time on all datasets.}
+Figure~\ref{fig:scalability-all} repeats Figure~\ref{fig:scalability} for all six datasets.
 
 \begin{figure*}[t]
 \centering
@@ -761,7 +761,7 @@ Figure~\ref{fig:scalability-all} repeats Figure~\ref{fig:scalability} for all si
 \end{figure*}
 
 \paratitle{Case studies.}
-Figure~\ref{fig:cases-all} shows all five explanations of the first release of each of the \added{four} case studies of Section~\ref{sec:usecase-results}.
+Figure~\ref{fig:cases-all} shows all five explanations of the first release of each of the four case studies of Section~\ref{sec:usecase-results}.
 
 % \begin{figure*}[t]
 % \centering

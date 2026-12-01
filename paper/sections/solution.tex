@@ -20,12 +20,12 @@ The noise of every round would thus double, while the differences that it has to
 \caption{\sys{}}
 \label{alg:main}
 \begin{algorithmic}[1]
-\Require Private dataset $D$; queries $Q_1,Q_2$; views $\mathcal{P}$; explanation \added{and reference} attributes $\Attrs\added{,\mathcal{A}_R}$; explanations $k$; diversity $\lambda$; budget $\epsilon$; reference fraction $\alpha$; public size bound \added{$1/\alpha\le\bar N\le|D|$}
+\Require Private dataset $D$; queries $Q_1,Q_2$; views $\mathcal{P}$; explanation and reference attributes $\Attrs,\mathcal{A}_R$; explanations $k$; diversity $\lambda$; budget $\epsilon$; reference fraction $\alpha$; public size bound $1/\alpha\le\bar N\le|D|$
 \Ensure $k$ differentially private explanation histograms
 \State $\epsilon_P,\epsilon_S,\epsilon_H \gets \epsilon/3,\ \epsilon/3,\ \epsilon/3$ \Comment{see text}
 \State \textbf{/* Private view selection */}
 \State $\gamma_R\gets\alpha|D|$;\ \ $\tau\gets\min(3k,|\mathcal{P}|)$;\ \ $\gamma\gets 2\ln(\tau|\Attrs|)\,k/\epsilon_S$
-\State $u_{use}(p)\gets \Use(p,Q_1,Q_2,D\added{,\mathcal{A}_R})$
+\State $u_{use}(p)\gets \Use(p,Q_1,Q_2,D,\mathcal{A}_R)$
 \State $\widehat{\mathcal{P}}\gets \textsc{OneShotTop-}\tau(\mathcal{P},u_{use},\epsilon_P,\Delta{=}\tfrac{4}{\bar N})$
 \Comment{$\epsilon_P$-DP}
 \State $\mathcal{E}_{\mathrm{out}}\gets \textsc{Find-Top-$k$-Expl}(D,Q_1,Q_2,\widehat{\mathcal{P}},$
@@ -40,10 +40,10 @@ The noise of every round would thus double, while the differences that it has to
 \begin{algorithmic}[1]
 \Require $D$; $Q_1,Q_2$; selected views $\widehat{\mathcal{P}}$; attributes $\Attrs$; $k$; smoothing $\gamma$; diversity $\lambda$; budgets $\epsilon_S,\epsilon_H$
 \State $\mathcal{E}_{\mathrm{out}}\gets\emptyset$;\ \ $\epsilon_i \gets \epsilon_S/k$
-\State \added{$\widehat{\mathcal{E}}\gets\{(p,A)\in\widehat{\mathcal{P}}\times\Attrs: A\notin\mathrm{attr}(p)\}$}
+\State $\widehat{\mathcal{E}}\gets\{(p,A)\in\widehat{\mathcal{P}}\times\Attrs: A\notin\mathrm{attr}(p)\}$
 \For{$i\gets 1$ to $k$}
-  \State $C_i \gets \{(p,A)\in\added{\widehat{\mathcal{E}}}:\ (p,A,\cdot,\cdot)\notin\mathcal{E}_{\mathrm{out}}\}$
-  \State $u_i(p,A)\gets \HD_{\gamma}(D;p,A,Q_1,Q_2)\cdot \added{\DivS(A,\mathcal{E}_{\mathrm{out}})}$
+  \State $C_i \gets \{(p,A)\in\widehat{\mathcal{E}}:\ (p,A,\cdot,\cdot)\notin\mathcal{E}_{\mathrm{out}}\}$
+  \State $u_i(p,A)\gets \HD_{\gamma}(D;p,A,Q_1,Q_2)\cdot \DivS(A,\mathcal{E}_{\mathrm{out}})$
   \State $(p_i,A_i)\gets \ExpMech(C_i,u_i,\epsilon_i,\Delta{=}\tfrac{1}{1+\gamma})$
   \State $H^1_i\gets \hist{Q_1(p_i(D))}{A_i}$;\ \ $H^2_i\gets \hist{Q_2(p_i(D))}{A_i}$
   \State $\hat H^j_i\gets H^j_i+\Lap(2k/\epsilon_H)$ \textbf{for} $j=1,2$
@@ -59,7 +59,7 @@ Representativeness and coverage depend on the view alone, whereas interestingnes
 \sys{} therefore selects in two stages, each a private mechanism of its own that is calibrated to the sensitivity of its own score.
 The \emph{view stage} scores each view by its \emph{usefulness}, the product of the two view-level measures,
 \begin{equation}
-\Use(p,Q_1,Q_2,D\added{,\mathcal{A}_R})= \Rep_{\gamma_R}(p,D\added{,\mathcal{A}_R})\cdot \Cov(p,Q_1,Q_2,D),
+\Use(p,Q_1,Q_2,D,\mathcal{A}_R)= \Rep_{\gamma_R}(p,D,\mathcal{A}_R)\cdot \Cov(p,Q_1,Q_2,D),
 \label{eq:usefulness-proxy}
 \end{equation}
 and privately retains the $\tau$ most useful views.
@@ -88,7 +88,7 @@ In addition to the inputs of Section~\ref{subsec:private-query-difference-settin
 % (addressed) \yuval{discuss, where is $\mathcal{A}_R$?}
 It splits the budget between view selection, explanation selection and histogram release (Line~1).
 The split is a parameter, and we use equal shares, which perform as well as the other splits that we tested (Section~\ref{subsec:quality}).
-After setting the constants $\gamma_R$, $\tau$ and $\gamma$ (Line~3, explained below), it computes the usefulness of every view (Line~4) and selects $\tau$ views with the one-shot top-$\tau$ mechanism~\cite{DurfeeRogers19} (Line~5), the only step of \added{the view stage} that draws on the privacy budget.
+After setting the constants $\gamma_R$, $\tau$ and $\gamma$ (Line~3, explained below), it computes the usefulness of every view (Line~4) and selects $\tau$ views with the one-shot top-$\tau$ mechanism~\cite{DurfeeRogers19} (Line~5), the only step of the view stage that draws on the privacy budget.
 The mechanism adds Gumbel noise of scale $2\tau\Delta/\epsilon_P$ to every score once and returns the $\tau$ views with the largest noisy scores, which is equivalent to $\tau$ rounds of the exponential mechanism without replacement at the cost of a single pass.
 The sensitivity $\Delta=4/\bar N$ that we pass is justified in Section~\ref{subsec:dp-proof}.
 
@@ -97,7 +97,7 @@ Each of the $k$ rounds receives a share $\epsilon_S/k$ of the selection budget.
 A round forms its candidates from every retained view and every explanation attribute that the view does not constrain, excluding those that were already released (Line~4).
 All retained views take part in every round.
 Narrowing the pool would risk excluding the best remaining candidate, whereas the exponential mechanism pays for a larger pool only logarithmically in its size.
-The round scores each candidate by the utility of Eq.~\eqref{eq:selection-utility} (Line~5), selects one with the exponential mechanism (Line~6), releases its two histograms with Laplace noise of scale $2k/\epsilon_H$ (Lines~7 and~8), and \added{adds the explanation to $\mathcal{E}_{\mathrm{out}}$, which is what makes $\DivS$ discount its attribute in the next rounds} (Line~9).
+The round scores each candidate by the utility of Eq.~\eqref{eq:selection-utility} (Line~5), selects one with the exponential mechanism (Line~6), releases its two histograms with Laplace noise of scale $2k/\epsilon_H$ (Lines~7 and~8), and adds the explanation to $\mathcal{E}_{\mathrm{out}}$, which is what makes $\DivS$ discount its attribute in the next rounds (Line~9).
 
 \paratitle{Setting $\tau$ and $\gamma$.}
 Rather than leaving the number $\tau$ of retained views and the smoothing constant $\gamma$ to the analyst, the algorithm derives both from public quantities.
@@ -144,7 +144,7 @@ The first round of Algorithm~\ref{alg:topk} selects the Master's view with the a
 At this scale the large bars of an explanation remain legible and the small ones are dominated by the noise (see Figure~\ref{fig:case-a2}).
 %, as the release shown in Figure~\ref{fig:case-a2}
 %in Section~\ref{sec:usecase-results} illustrates.
-\added{The explanation then joins $\mathcal{E}_{\mathrm{out}}$}, so in the second round every candidate on \texttt{occupation} counts at half of its score, which moves the second explanation to a different attribute.
+The explanation then joins $\mathcal{E}_{\mathrm{out}}$, so in the second round every candidate on \texttt{occupation} counts at half of its score, which moves the second explanation to a different attribute.
 \end{example}
 
 \paratitle{Quality of the per-round selection.}
@@ -215,11 +215,11 @@ The proof appears in \ifpaper the full version~\cite{fullversion}\else \Cref{app
 The view stage is $\epsilon_P$-differentially private by the guarantee of the one-shot top-$\tau$ mechanism~\cite{DurfeeRogers19} at sensitivity $4/\bar N$.
 Every round of the explanation stage applies the exponential mechanism at sensitivity $1/(1+\gamma)$ and the Laplace mechanism to a pair of histograms of $L_1$-sensitivity $2$, and adaptive composition (Theorem~\ref{thm:sequential-composition}) adds the budgets up to~$\epsilon$.
 
-\added{\paratitle{Scope of the guarantee.}
+\paratitle{Scope of the guarantee.}
 Theorem~\ref{thm:framework-dp} protects the presence of every individual in $D$ in everything that \sys{} releases.
 % , namely the selected views, the selected attributes and the noisy histograms.
 It treats as public the schema and the attribute domains, the view predicates $\views$, the explanation and reference attributes, the parameters, and the bound $\bar N$, all of which are fixed before $D$ is read.
-It also requires $Q_2$ to be fixed independently of $D$, as when the analyst writes it or computes it from previously released DP statistics (post-processing), or to be produced by an $\epsilon_{\mathrm{ref}}$-DP refinement mechanism, in which case sequential composition (Theorem~\ref{thm:sequential-composition}) gives $\epsilon_{\mathrm{ref}}+\epsilon$ in total.}
+It also requires $Q_2$ to be fixed independently of $D$, as when the analyst writes it or computes it from previously released DP statistics (post-processing), or to be produced by an $\epsilon_{\mathrm{ref}}$-DP refinement mechanism, in which case sequential composition (Theorem~\ref{thm:sequential-composition}) gives $\epsilon_{\mathrm{ref}}+\epsilon$ in total.
 % It also requires the two queries to be fixed independently of $D$, or $Q_2$ to be produced under differential privacy.
 % This holds when the analyst writes $Q_2$, when $Q_2$ is computed from statistics that were already released under differential privacy, which is post-processing, and when a differentially private refinement mechanism produces $Q_2$.
 % In the first two cases the guarantee is $\epsilon$, and when an $\epsilon_{\mathrm{ref}}$-differentially private mechanism produces $Q_2$, sequential composition (Theorem~\ref{thm:sequential-composition}) gives $\epsilon_{\mathrm{ref}}+\epsilon$ for the refined query and its explanations together.}

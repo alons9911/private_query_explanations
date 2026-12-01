@@ -8,7 +8,7 @@ Section~\ref{sec:solution} then shows how good explanations are selected and rel
 \label{subsec:private-query-difference-setting}
 
 \paratitle{Setting.}
-A trusted server holds a private database $D$ and receives two related queries $Q_1$ and $Q_2$ over it\added{, which differ in their selection predicates}.
+A trusted server holds a private database $D$ and receives two related queries $Q_1$ and $Q_2$ over it, which differ in their selection predicates.
 The analyst wants to know \emph{where in the data the two outputs differ, and in what respect}.
 In the running example (Example~\ref{ex:intro}), the two outputs share only $874$ of their tuples, and the analyst wants to know which populations the refinement removed, which it added, and how it reshaped those it kept.
 Since $D$ is private, the answer has to be released under differential privacy.
@@ -16,11 +16,11 @@ Since $D$ is private, the answer has to be released under differential privacy.
 \paratitle{Query refinement.}
 We focus on pairs in which $Q_2$ is a \emph{refinement} of $Q_1$.
 Here, the output of $Q_1$ violates constraints on its composition, such as bounds on the number or the fraction of output tuples that belong to a group.
-The query $Q_2$ is obtained by relaxing, tightening, removing or replacing atomic conditions of \added{the selection predicate of} $Q_1$ so that its output satisfies these constraints, typically with a minimal change to the predicate~\cite{MK09,LMSJ23,ERICA,CSSM24}.
+The query $Q_2$ is obtained by relaxing, tightening, removing or replacing atomic conditions of the selection predicate of $Q_1$ so that its output satisfies these constraints, typically with a minimal change to the predicate~\cite{MK09,LMSJ23,ERICA,CSSM24}.
 Example~\ref{ex:intro} is of this kind.
 We treat the refinement mechanism as a black box.
 % The model uses only the fact that both queries are selections over $D$, so it applies equally to two groups of a table that the analyst wishes to compare~\cite{BayPazzani01,TaoGMR22} (Section~\ref{subsec:ext-contrast}) and to two versions of a query written by hand.
-The model uses only the \added{outputs of the two queries}, so it applies equally to two groups of a table that the analyst wishes to compare~\cite{BayPazzani01,TaoGMR22} (Section~\ref{subsec:ext-contrast}) and to two versions of a query written by hand.
+The model uses only the outputs of the two queries, so it applies equally to two groups of a table that the analyst wishes to compare~\cite{BayPazzani01,TaoGMR22} (Section~\ref{subsec:ext-contrast}) and to two versions of a query written by hand.
 % Section~\ref{subsec:ext-cqa} discusses outputs that are not selections.
 %For a view $p$, we write $Q_i(\pD)$ for the output of $Q_i$ restricted to the view, which equals $Q_i(D)\cap\pD$ (Eq.~\eqref{eq:view-restriction}).
 
@@ -74,7 +74,7 @@ We call such a view \emph{one-sided}.
 
 Figure~\ref{fig:candidates} shows the same two candidates on the full dataset.
 They illustrate two kinds of change.
-\added{Figure~\ref{fig:candidates-a}} shows a shift inside a region that both outputs reach, and \added{Figure~\ref{fig:candidates-b}} shows a region that disappears from the output as a whole.
+Figure~\ref{fig:candidates-a} shows a shift inside a region that both outputs reach, and Figure~\ref{fig:candidates-b} shows a region that disappears from the output as a whole.
 \end{example}
 
 What the analyst receives for a selected candidate is a noisy version of its two histograms.
@@ -158,7 +158,7 @@ For a single attribute $A$,
 \Rep^A_{\gamma_R}(p,D)=1-\frac{1}{2}\sum_{v\in\Dom(A)}\left|\frac{c^A_v}{N}-\frac{d^A_v}{m+\gamma_R}\right| ,
 \label{eq:representativeness-proxy}
 \end{equation}
-and $\Rep_{\gamma_R}(p,D\added{,\mathcal{A}_R})$ is the average of $\Rep^A_{\gamma_R}(p,D)$ over $A\in\mathcal{A}_R(p)=\mathcal{A}_R\setminus\mathrm{attr}(p)$, the reference attributes that $p$ does not constrain.
+and $\Rep_{\gamma_R}(p,D,\mathcal{A}_R)$ is the average of $\Rep^A_{\gamma_R}(p,D)$ over $A\in\mathcal{A}_R(p)=\mathcal{A}_R\setminus\mathrm{attr}(p)$, the reference attributes that $p$ does not constrain.
 \end{definition}
 
 Intuitively, smoothing scales the profile of $A$ in the view by its \emph{fidelity} $\theta=m/(m+\gamma_R)$.
