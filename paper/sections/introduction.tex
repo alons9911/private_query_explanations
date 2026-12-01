@@ -107,7 +107,7 @@ The histograms are released with noise, because exact histograms can disclose in
 % Previous version (figure*, exact counts): \includegraphics[width=\linewidth]{figures/candidates.png}; caption ended "Counts are exact, and \sys{} releases such pairs of histograms with noise." 
 
 To our knowledge, no prior work has focused on explaining how the outputs of two aggregate queries differ under DP.
-DPXPlain~\cite{TaoGMR22} explains why the aggregate value of one group exceeds that of another, not how the two groups differ; DPClustX~\cite{DPClustX} characterizes the clusters produced by a clustering algorithm; and non-private explanation methods require access to the exact data (Section~\ref{sec:related}).
+DPXPlain~\cite{TaoGMR22} explains why the aggregate value of one group exceeds that of another, not how the two groups differ. DPClustX~\cite{DPClustX} characterizes the clusters produced by a clustering algorithm, and non-private explanation methods require access to the exact data (Section~\ref{sec:related}).
 The problem raises three challenges.
 First, much of the change may lie in regions of the data that only one output reaches, such as the Bachelor's degree holders in Example~\ref{ex:intro}.
 There, the measures used in prior work break down, since a distance between the distributions of an attribute in the two outputs~\cite{SeeDB,FEDEX} is undefined and a support that counts only tuples of both outputs is zero.
