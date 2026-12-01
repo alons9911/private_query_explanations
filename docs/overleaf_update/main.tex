@@ -270,8 +270,8 @@
 %  This work was supported by the [...] Research Fund of [...] (Number [...]). Additional funding was provided by [...] and [...]. We also thank [...] for contributing [...].
 % \end{acks}
 
-% References start on a new page, and their last page is balanced between the two columns.
-\clearpage
+% References start on a new page in the conference version (in the full version they follow the conclusion), and their last page is balanced between the two columns.
+\ifpaper\clearpage\fi
 \balance
 \bibliographystyle{ACM-Reference-Format}
 \bibliography{sections/bibliography}
